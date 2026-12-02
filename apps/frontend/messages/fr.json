@@ -9,7 +9,9 @@
     "myCourses": "Mes cours",
     "teach": "Enseigner",
     "admin": "Admin",
-    "groups": "Groupes"
+    "groups": "Groupes",
+    "manageCourses": "Cours",
+    "users": "Utilisateurs"
   },
   "footer": {
     "rights": "© {year} · Tous droits réservés",
@@ -60,6 +62,13 @@
       "subtitle": "Créez un compte gratuit. Cinq minutes, votre première leçon est déjà là.",
       "primary": "Commencer maintenant",
       "secondary": "Rejoindre avec un code"
+    },
+    "landing": {
+      "facts": {
+        "openSource": "Open-source",
+        "license": "GPL v3",
+        "selfHosted": "Self-hébergé"
+      }
     }
   },
   "login": {
@@ -132,6 +141,18 @@
       "quoteRole": "Head of Learning · Atelier 89",
       "streakLabel": "Série du jour",
       "streakValue": "14 jours"
+    },
+    "slide": {
+      "label": "Glissez pour confirmer",
+      "confirmed": "C'est parti"
+    },
+    "aside": {
+      "subline": "Apprenez à votre rythme, sur une instance que vous maîtrisez de bout en bout.",
+      "facts": {
+        "openSource": "Open-source",
+        "license": "GPL v3",
+        "selfHosted": "Self-hébergé"
+      }
     }
   },
   "instance": {
@@ -198,7 +219,8 @@
       "image": "Image",
       "table": "Tableau",
       "quiz": "Quiz",
-      "sandbox": "Sandbox"
+      "sandbox": "Sandbox",
+      "callout": "Encadré"
     },
     "tone": {
       "neutral": "Note",
@@ -290,7 +312,25 @@
       "minutes": "Min"
     },
     "deleteBlock": "Supprimer le bloc",
-    "dragHandle": "Déplacer le bloc"
+    "dragHandle": "Déplacer le bloc",
+    "publish": "Enregistrer et publier",
+    "saveDraft": "Enregistrer le brouillon",
+    "unpublish": "Dépublier",
+    "viewPublic": "Voir la page publique",
+    "addBlock": "Ajouter un bloc",
+    "more": "Plus",
+    "moveUp": "Monter le bloc",
+    "moveDown": "Descendre le bloc",
+    "start": {
+      "title": "Par où commencer ?",
+      "lead": "Importez un cours déjà rédigé, ou composez le vôtre bloc par bloc.",
+      "importTitle": "Importer un fichier",
+      "importDesc": "Chargez un cours au format JSON (.json). Son contenu et ses informations remplaceront ce cours.",
+      "importButton": "Choisir un fichier",
+      "composeTitle": "Composer à la main",
+      "composeDesc": "Partez d'une page vierge et ajoutez vos blocs : titres, paragraphes, quiz, code…",
+      "composeButton": "Commencer à écrire"
+    }
   },
   "adminSettings": {
     "kicker": "ADMIN · PARAMÈTRES",
@@ -511,7 +551,9 @@
       "statsCompletion": "% taux de complétion",
       "notFound": "Cours introuvable",
       "notFoundDesc": "Ce cours n'existe pas, n'est pas publié ou ne vous est pas accessible.",
-      "backToCatalog": "Retour au catalogue"
+      "backToCatalog": "Retour au catalogue",
+      "save": "Enregistrer le cours",
+      "saved": "Cours enregistré"
     },
     "reader": {
       "kicker": "Lecture",
@@ -543,7 +585,10 @@
     },
     "search": "Rechercher un cours",
     "empty": "Aucun cours pour l'instant.",
-    "emptyFiltered": "Aucun cours ne correspond à votre recherche."
+    "emptyFiltered": "Aucun cours ne correspond à votre recherche.",
+    "results": "{count, plural, =0 {Aucun cours} one {# cours} other {# cours}}",
+    "allCategories": "Toutes",
+    "by": "Par {author}"
   },
   "studentHome": {
     "kicker": "{date}",
@@ -807,6 +852,70 @@
         "copyCode": "Copier",
         "createError": "Erreur lors de la création."
       }
+    },
+    "kpi": {
+      "publishedDrafts": "{published} publiés · {drafts} brouillons",
+      "users": "Utilisateurs",
+      "disabled": "{count} désactivés",
+      "active": "{count} actifs",
+      "catalogHealth": "Santé du catalogue",
+      "usersByRole": "Utilisateurs par rôle",
+      "published": "Publiés",
+      "drafts": "Brouillons",
+      "archived": "Archivés"
+    },
+    "superAdmin": {
+      "kicker": "SUPER-ADMIN",
+      "title": "Instance & branding · {name}",
+      "manageRoles": "Gérer les rôles",
+      "signupOpen": "Inscriptions ouvertes",
+      "signupClosed": "Inscriptions fermées"
     }
+  },
+  "theme": {
+    "toggleTo": "Passer en mode {mode}",
+    "light": "clair",
+    "dark": "sombre"
+  },
+  "learn": {
+    "greeting": "Bonjour {name},",
+    "continueWithCourse": "Reprenons là où vous vous êtes arrêté.",
+    "startSomething": "Prêt·e à démarrer quelque chose de nouveau ?",
+    "statInProgress": "En cours",
+    "statCompleted": "Terminés",
+    "statBookmarks": "Favoris",
+    "resumeTitle": "Reprendre",
+    "allCourses": "Tous mes cours",
+    "resumeEmpty": "Rien en cours",
+    "resumeEmptyDesc": "Choisissez un cours et démarrez votre série aujourd'hui.",
+    "browseCta": "Voir le catalogue",
+    "resumeCta": "Reprendre",
+    "discoverTitle": "Découvrir",
+    "discoverDesc": "Cours publiés et ceux assignés à vos groupes.",
+    "discoverEmpty": "Aucun cours disponible pour l'instant.",
+    "openCta": "Ouvrir",
+    "groupsTitle": "Mes groupes"
+  },
+  "studio": {
+    "kicker": "Studio · {name}",
+    "title": "Vos cours et groupes.",
+    "description": "Créez, publiez et assignez des cours aux groupes que vous animez.",
+    "newCourse": "Nouveau cours",
+    "generateAi": "Générer avec l'IA",
+    "soon": "bientôt",
+    "statCourses": "Mes cours",
+    "statPublished": "Publiés",
+    "statDrafts": "Brouillons",
+    "statGroups": "Groupes animés",
+    "myCoursesTitle": "Mes cours",
+    "manageAll": "Tout gérer",
+    "noCourses": "Aucun cours",
+    "noCoursesDesc": "Créez votre premier cours pour commencer.",
+    "groupsTitle": "Groupes que j'anime",
+    "noGroups": "Vous n'animez aucun groupe pour l'instant.",
+    "curriculumLink": "Curriculum",
+    "membersLink": "Membres",
+    "settingsTitle": "Réglages éditeur",
+    "maxBlocks": "Blocs max par page"
   }
 }
