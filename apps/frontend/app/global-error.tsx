@@ -1,15 +1,15 @@
 "use client";
 
-import { Outfit } from "next/font/google";
-
-const outfit = Outfit({ subsets: ["latin"], weight: ["400", "500", "600"] });
+const SYSTEM_FONT_STACK =
+  'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 
 export default function GlobalError() {
   return (
-    <html lang="en" className={outfit.className}>
+    <html lang="en">
       <body
         style={{
           margin: 0,
+          fontFamily: SYSTEM_FONT_STACK,
           minHeight: "100vh",
           display: "flex",
           alignItems: "center",
