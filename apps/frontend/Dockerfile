@@ -1,14 +1,18 @@
+ARG PNPM_VERSION=9.15.0
+
 # Install dependencies
 FROM node:20-alpine AS deps
+ARG PNPM_VERSION
 WORKDIR /app
-RUN npm install -g pnpm
+RUN npm install -g pnpm@${PNPM_VERSION}
 COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile
 
 # Build
 FROM node:20-alpine AS build
+ARG PNPM_VERSION
 WORKDIR /app
-RUN npm install -g pnpm
+RUN npm install -g pnpm@${PNPM_VERSION}
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
