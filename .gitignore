@@ -76,5 +76,9 @@ logs/
 tmp/
 temp/
 
+# node_modules/
+.node_modules/
+.pnpm-store/
+
 # have to be delete
 codestar-draft-design/
