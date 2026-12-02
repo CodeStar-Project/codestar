@@ -9,8 +9,8 @@ import com.codestar.backend.dto.settings.UpdateBrandingRequestDto;
 import com.codestar.backend.dto.settings.UpdateSettingsRequestDto;
 import com.codestar.backend.exception.ApiException;
 import com.codestar.backend.repository.IAppSettingRepository;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import jakarta.annotation.PostConstruct;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -147,7 +147,7 @@ public class SettingsService {
         BrandingDto merged = merge(getBranding(), patch);
         try {
             put(KEY_BRANDING, objectMapper.writeValueAsString(merged), userId);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             throw ApiException.badRequest("Cannot persist branding: " + e.getMessage());
         }
         audit.event("branding.update")
