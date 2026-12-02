@@ -175,10 +175,13 @@ export interface InstanceSettings {
   aiMaxTokens: number;
   aiTemperature: number;
   aiApiKeySet: boolean;
+  /** Course builder: max blocks per page. */
+  maxBlocksPerPage?: number;
 }
 
 /** Partial patch payload for PATCH /api/v1/settings (only changed fields). */
 export interface UpdateSettingsPayload {
+  maxBlocksPerPage?: number;
   signupOpen?: boolean;
   mediaUserQuotaMb?: number;
   mediaInstanceQuotaMb?: number;

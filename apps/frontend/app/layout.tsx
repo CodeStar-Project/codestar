@@ -1,12 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Fraunces,
-  Instrument_Serif,
-  Inter,
-  JetBrains_Mono,
-  Outfit,
-} from "next/font/google";
-import { cookies } from "next/headers";
+import { Outfit, Instrument_Serif } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 
@@ -14,100 +7,101 @@ import { getMe } from "@/app/actions/auth";
 import { getInstanceBranding } from "@/app/actions/instance";
 import { AuthProvider } from "@/components/auth-provider";
 import { BrandingProvider } from "@/components/branding-provider";
-import { ThemeProvider } from "@/components/theme-provider";
-import { ThemeScript } from "@/components/theme-script";
 import { MeshBackground } from "@/components/ui/mesh-background";
-import { brandingThemeCss } from "@/lib/branding-css";
+import { themeTokensToVars } from "@/lib/branding-css";
 import { SITE_URL } from "@/lib/site";
-import { DEFAULT_THEME, isTheme, resolveTheme, THEME_COOKIE } from "@/lib/theme";
+import type { InstanceBranding } from "@/lib/types";
+
+/**
+ * Branding color tokens injected in <head> so saved branding overrides the
+ * globals.css defaults. `html[data-theme]` selectors win over `:root`, and the
+ * light/dark split keeps both modes correct.
+ */
+function brandingStyle(branding: InstanceBranding): string {
+  const vars = (o: Record<string, string>) =>
+    Object.entries(o)
+      .map(([k, v]) => `${k}:${v};`)
+      .join("");
+  const soft = (pct: string) =>
+    `color-mix(in srgb, ${branding.accent} ${pct}, transparent)`;
+  return [
+    `html[data-theme]{--color-accent-raw:${branding.accent};}`,
+    `html[data-theme="light"]{${vars(themeTokensToVars(branding.theme.light))}--color-accent-soft-raw:${soft("16%")};}`,
+    `html[data-theme="dark"]{${vars(themeTokensToVars(branding.theme.dark))}--color-accent-soft-raw:${soft("24%")};}`,
+  ].join("");
+}
 
 import "./globals.css";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  display: "swap",
-});
 
 const outfit = Outfit({
   variable: "--font-outfit",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
   display: "swap",
 });
 
 const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument",
+  variable: "--font-instrument-serif",
   subsets: ["latin"],
   weight: ["400"],
   style: ["normal", "italic"],
   display: "swap",
 });
 
+const baseMetadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Codestar — Open-source e-learning, hosted by you",
+    template: "%s · Codestar",
+  },
+  description:
+    "Codestar is an open-source e-learning platform under GPL v3. Self-host your instance via Docker. Your data never leaves your server.",
+  applicationName: "Codestar",
+  keywords: [
+    "open-source e-learning",
+    "self-hosted LMS",
+    "GPL v3 learning platform",
+    "Moodle alternative",
+    "educational data sovereignty",
+    "Docker LMS",
+    "block course editor",
+    "learner leaderboard",
+    "Codestar",
+  ],
+  authors: [
+    { name: "Codestar Project", url: "https://github.com/CodeStar-Project" },
+  ],
+  creator: "Codestar Project",
+  publisher: "Codestar Project",
+  category: "education",
+  alternates: { canonical: SITE_URL },
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "Codestar",
+    title: "Codestar — Sovereign e-learning, on your servers",
+    description:
+      "Open-source e-learning platform, self-hosted via Docker, under GPL v3. Your data stays with you.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Codestar — Sovereign e-learning",
+    description:
+      "Open-source e-learning platform, hosted by you, under GPL v3.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
+  icons: { icon: "/favicon.ico" },
+};
+
+// Favicon (and title) follow the saved branding.
 export async function generateMetadata(): Promise<Metadata> {
   const branding = await getInstanceBranding();
-  const title = branding.metaTitle ?? `${branding.name} — ${branding.tagline}`;
-  const description = branding.metaDescription ?? branding.tagline;
-
   return {
-    metadataBase: new URL(SITE_URL),
-    title: {
-      default: title,
-      template: `%s · ${branding.name}`,
-    },
-    description,
-    applicationName: branding.name,
-    keywords: [
-      "open-source e-learning",
-      "self-hosted LMS",
-      "GPL v3 learning platform",
-      "Moodle alternative",
-      "educational data sovereignty",
-      "Docker LMS",
-      "block course editor",
-      "learner leaderboard",
-      branding.name,
-    ],
-    authors: [
-      { name: "Codestar Project", url: "https://github.com/CodeStar-Project" },
-    ],
-    creator: "Codestar Project",
-    publisher: "Codestar Project",
-    category: "education",
-    alternates: { canonical: SITE_URL },
-    openGraph: {
-      type: "website",
-      url: SITE_URL,
-      siteName: branding.name,
-      title,
-      description,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: { index: true, follow: true, "max-image-preview": "large" },
-    },
+    ...baseMetadata,
     icons: { icon: branding.favicon ?? "/favicon.ico" },
   };
 }
@@ -138,44 +132,32 @@ const jsonLd = {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const [locale, messages, branding, me, cookieStore] = await Promise.all([
+  const [locale, messages, branding, me] = await Promise.all([
     getLocale(),
     getMessages(),
     getInstanceBranding(),
     getMe(),
-    cookies(),
   ]);
-
-  const themeCookie = cookieStore.get(THEME_COOKIE)?.value;
-  const theme = isTheme(themeCookie) ? themeCookie : DEFAULT_THEME;
-  const resolvedTheme = resolveTheme(theme);
 
   return (
     <html
       lang={locale}
-      data-theme={resolvedTheme}
-      className={`${inter.variable} ${fraunces.variable} ${jetbrainsMono.variable} ${outfit.variable} ${instrumentSerif.variable} h-full antialiased`}
+      data-theme="light"
+      className={`${outfit.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
+      <head>
+        <style dangerouslySetInnerHTML={{ __html: brandingStyle(branding) }} />
+      </head>
       <body className="min-h-full flex flex-col bg-bg-base text-text font-sans">
-        {/* Branding tokens (accent, theme colors, fonts) override globals.css
-            for both light/dark. React hoists this <style> to <head>; the
-            html[data-theme] selectors win by specificity regardless of order. */}
-        <style
-          id="branding-theme"
-          dangerouslySetInnerHTML={{ __html: brandingThemeCss(branding) }}
-        />
-        <ThemeScript />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <MeshBackground />
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <ThemeProvider initialTheme={theme} initialResolved={resolvedTheme}>
-            <BrandingProvider branding={branding}>
-              <AuthProvider initialUser={me}>{children}</AuthProvider>
-            </BrandingProvider>
-          </ThemeProvider>
+          <BrandingProvider branding={branding}>
+            <AuthProvider initialUser={me}>{children}</AuthProvider>
+          </BrandingProvider>
         </NextIntlClientProvider>
       </body>
     </html>
