@@ -183,7 +183,7 @@ export function CourseEditor({
     initialPages.length > 0 ? initialPages.map(toDraftPage) : [emptyPage()]
   );
   const [currentPageId, setCurrentPageId] = useState<string>(
-    () => (initialPages[0]?.id ?? null) ?? ""
+    () => initialPages[0]?.id ?? ""
   );
   const [title, setTitle] = useState(initialTitle);
   const [status, setStatus] = useState<CourseStatus>(initialStatus);
