@@ -85,7 +85,7 @@ jobs:
     # Created before the steps, reachable at localhost:5432, destroyed with the runner.
     services:
       postgres:
-        image: postgres:16-alpine
+        image: postgres:18-alpine
         env:
           POSTGRES_USER: codestar
           POSTGRES_PASSWORD: codestar
