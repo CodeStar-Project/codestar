@@ -17,7 +17,7 @@ default:
 # ── Frontend ─────────────────────────────────────────────────
 frontend:
   stage: build
-  image: node:20-alpine
+  image: node:26-alpine
   rules:
     - changes: [apps/frontend/**/*]
   cache:
@@ -25,7 +25,7 @@ frontend:
       files: [apps/frontend/pnpm-lock.yaml]
     paths: [apps/frontend/.pnpm-store]
   before_script:
-    - corepack enable && corepack prepare pnpm@9.15.0 --activate
+    - npm install -g pnpm@9.15.0  # corepack is no longer bundled since Node 25
     - cd apps/frontend
     - pnpm config set store-dir .pnpm-store
     - pnpm install --frozen-lockfile
@@ -37,7 +37,7 @@ frontend:
 # ── Backend ──────────────────────────────────────────────────
 backend:
   stage: build
-  image: maven:3.9-eclipse-temurin-17
+  image: maven:3.10-eclipse-temurin-17
   rules:
     - changes: [apps/backend/**/*]
   cache:

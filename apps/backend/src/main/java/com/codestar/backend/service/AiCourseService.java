@@ -5,8 +5,8 @@ import com.codestar.backend.dto.ai.GenerateCourseRequestDto;
 import com.codestar.backend.dto.course.CourseBlockType;
 import com.codestar.backend.dto.course.CoursePayloadDto;
 import com.codestar.backend.exception.ApiException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import org.springframework.core.io.ResourceLoader;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -170,7 +170,7 @@ public class AiCourseService {
     private CoursePayloadDto parseAndValidate(UUID userId, String rawJson, String requestedLevel) {
         try {
             JsonNode root = objectMapper.readTree(rawJson);
-            String content = root.at("/choices/0/message/content").asText();
+            String content = root.at("/choices/0/message/content").asString();
             CoursePayloadDto dto = objectMapper.readValue(content, CoursePayloadDto.class);
             normalizeLevel(dto, requestedLevel);
             validateStructure(dto);

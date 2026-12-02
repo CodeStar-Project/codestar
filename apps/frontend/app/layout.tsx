@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit, Instrument_Serif } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 
 import { getMe } from "@/app/actions/auth";
 import { getInstanceBranding } from "@/app/actions/instance";
+import { instrumentSerif, outfit } from "@/app/fonts";
 import { AuthProvider } from "@/components/auth-provider";
 import { BrandingProvider } from "@/components/branding-provider";
 import { MeshBackground } from "@/components/ui/mesh-background";
@@ -32,21 +32,6 @@ function brandingStyle(branding: InstanceBranding): string {
 }
 
 import "./globals.css";
-
-const outfit = Outfit({
-  variable: "--font-outfit",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
-  display: "swap",
-});
-
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
 
 const baseMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),

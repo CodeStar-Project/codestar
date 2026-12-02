@@ -9,7 +9,9 @@
     "myCourses": "My courses",
     "teach": "Teach",
     "admin": "Admin",
-    "groups": "Groups"
+    "groups": "Groups",
+    "manageCourses": "Courses",
+    "users": "Users"
   },
   "footer": {
     "rights": "© {year} · All rights reserved",
@@ -60,6 +62,13 @@
       "subtitle": "Create a free account. Five minutes, your first lesson is already waiting.",
       "primary": "Get started",
       "secondary": "Join with a code"
+    },
+    "landing": {
+      "facts": {
+        "openSource": "Open-source",
+        "license": "GPL v3",
+        "selfHosted": "Self-hosted"
+      }
     }
   },
   "login": {
@@ -132,6 +141,18 @@
       "quoteRole": "Head of Learning · Atelier 89",
       "streakLabel": "Today's streak",
       "streakValue": "14 days"
+    },
+    "slide": {
+      "label": "Slide to confirm",
+      "confirmed": "Here we go"
+    },
+    "aside": {
+      "subline": "Learn at your own pace, on an instance you control end to end.",
+      "facts": {
+        "openSource": "Open-source",
+        "license": "GPL v3",
+        "selfHosted": "Self-hosted"
+      }
     }
   },
   "instance": {
@@ -198,7 +219,8 @@
       "image": "Image",
       "table": "Table",
       "quiz": "Quiz",
-      "sandbox": "Sandbox"
+      "sandbox": "Sandbox",
+      "callout": "Callout"
     },
     "tone": {
       "neutral": "Note",
@@ -290,7 +312,25 @@
       "minutes": "Min"
     },
     "deleteBlock": "Delete block",
-    "dragHandle": "Move block"
+    "dragHandle": "Move block",
+    "publish": "Save & publish",
+    "saveDraft": "Save draft",
+    "unpublish": "Unpublish",
+    "viewPublic": "View public page",
+    "addBlock": "Add block",
+    "more": "More",
+    "moveUp": "Move block up",
+    "moveDown": "Move block down",
+    "start": {
+      "title": "Where to begin?",
+      "lead": "Import a ready-made course, or compose your own block by block.",
+      "importTitle": "Import a file",
+      "importDesc": "Upload a course as JSON (.json). Its content and details will replace this course.",
+      "importButton": "Choose a file",
+      "composeTitle": "Compose by hand",
+      "composeDesc": "Start from a blank page and add your blocks: headings, paragraphs, quizzes, code…",
+      "composeButton": "Start writing"
+    }
   },
   "adminSettings": {
     "kicker": "ADMIN · SETTINGS",
@@ -511,7 +551,9 @@
       "statsCompletion": "% completion rate",
       "notFound": "Course not found",
       "notFoundDesc": "This course does not exist, is not published, or is not accessible to you.",
-      "backToCatalog": "Back to catalog"
+      "backToCatalog": "Back to catalog",
+      "save": "Save course",
+      "saved": "Course saved"
     },
     "reader": {
       "kicker": "Reading",
@@ -543,7 +585,10 @@
     },
     "search": "Search a course",
     "empty": "No course yet.",
-    "emptyFiltered": "No course matches your search."
+    "emptyFiltered": "No course matches your search.",
+    "results": "{count, plural, =0 {No course} one {# course} other {# courses}}",
+    "allCategories": "All",
+    "by": "By {author}"
   },
   "studentHome": {
     "kicker": "{date}",
@@ -807,6 +852,70 @@
         "copyCode": "Copy",
         "createError": "Failed to create the code."
       }
+    },
+    "kpi": {
+      "publishedDrafts": "{published} published · {drafts} drafts",
+      "users": "Users",
+      "disabled": "{count} disabled",
+      "active": "{count} active",
+      "catalogHealth": "Catalog health",
+      "usersByRole": "Users by role",
+      "published": "Published",
+      "drafts": "Drafts",
+      "archived": "Archived"
+    },
+    "superAdmin": {
+      "kicker": "SUPER-ADMIN",
+      "title": "Instance & branding · {name}",
+      "manageRoles": "Manage roles",
+      "signupOpen": "Signups open",
+      "signupClosed": "Signups closed"
     }
+  },
+  "theme": {
+    "toggleTo": "Switch to {mode} mode",
+    "light": "light",
+    "dark": "dark"
+  },
+  "learn": {
+    "greeting": "Hi {name},",
+    "continueWithCourse": "Let's pick up where you left off.",
+    "startSomething": "Ready to start something new?",
+    "statInProgress": "In progress",
+    "statCompleted": "Completed",
+    "statBookmarks": "Bookmarks",
+    "resumeTitle": "Resume",
+    "allCourses": "All my courses",
+    "resumeEmpty": "Nothing in progress",
+    "resumeEmptyDesc": "Pick a course and start your streak today.",
+    "browseCta": "Browse catalog",
+    "resumeCta": "Resume",
+    "discoverTitle": "Discover",
+    "discoverDesc": "Published courses and those assigned to your groups.",
+    "discoverEmpty": "No course available yet.",
+    "openCta": "Open",
+    "groupsTitle": "My groups"
+  },
+  "studio": {
+    "kicker": "Studio · {name}",
+    "title": "Your courses and groups.",
+    "description": "Author, publish and assign courses to the groups you teach.",
+    "newCourse": "New course",
+    "generateAi": "Generate with AI",
+    "soon": "soon",
+    "statCourses": "My courses",
+    "statPublished": "Published",
+    "statDrafts": "Drafts",
+    "statGroups": "Groups taught",
+    "myCoursesTitle": "My courses",
+    "manageAll": "Manage all",
+    "noCourses": "No course yet",
+    "noCoursesDesc": "Create your first course to get started.",
+    "groupsTitle": "Groups I teach",
+    "noGroups": "You don't teach any group yet.",
+    "curriculumLink": "Curriculum",
+    "membersLink": "Members",
+    "settingsTitle": "Editor settings",
+    "maxBlocks": "Max blocks per page"
   }
 }

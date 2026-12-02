@@ -12,7 +12,7 @@ import com.codestar.backend.config.JwtProperties;
 import org.springframework.stereotype.Component;
 
 import java.nio.charset.StandardCharsets;
-import java.security.Key;
+import javax.crypto.SecretKey;
 import java.util.Date;
 import java.util.UUID;
 
@@ -25,7 +25,7 @@ public class JwtUtils {
     private final String secret;
     private final long expiration;
 
-    private Key key;
+    private SecretKey key;
 
     public JwtUtils(JwtProperties props) {
         this.secret = props.secret();
@@ -47,21 +47,21 @@ public class JwtUtils {
     public String generateToken(User user) {
         Date now = new Date();
         return Jwts.builder()
-                .setSubject(user.getId().toString())
+                .subject(user.getId().toString())
                 .claim("email", user.getEmail())
                 .claim("role", user.getRole().name())
-                .setIssuedAt(now)
-                .setExpiration(new Date(now.getTime() + expiration))
+                .issuedAt(now)
+                .expiration(new Date(now.getTime() + expiration))
                 .signWith(key)
                 .compact();
     }
 
     public Claims parse(String token) throws JwtException {
-        Jws<Claims> jws = Jwts.parserBuilder()
-                .setSigningKey(key)
+        Jws<Claims> jws = Jwts.parser()
+                .verifyWith(key)
                 .build()
-                .parseClaimsJws(token);
-        return jws.getBody();
+                .parseSignedClaims(token);
+        return jws.getPayload();
     }
 
     public UUID getUserIdFromToken(String token) {

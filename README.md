@@ -23,7 +23,7 @@ Three services orchestrated by `docker-compose.yml` at the root :
 
 | Service | Image | Port |
 |---|---|---|
-| `postgres` | `postgres:16-alpine` | 5432 |
+| `postgres` | `postgres:18-alpine` | 5432 |
 | `backend` | Build multi-stage Maven → JRE 17 alpine | 8080 |
 | `frontend` | Build multi-stage Next.js standalone | 3000 |
 
