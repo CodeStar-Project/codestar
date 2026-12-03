@@ -17,7 +17,6 @@
 #     the app containers by their service/container names.
 # ─────────────────────────────────────────────────────────────
 services:
-
   # ── Metrics store ──────────────────────────────────────────
   prometheus:
     image: prom/prometheus:v3.16.0
@@ -26,7 +25,7 @@ services:
     command:
       - "--config.file=/etc/prometheus/prometheus.yml"
       - "--storage.tsdb.path=/prometheus"
-      - "--storage.tsdb.retention.time=15d"   # retention decided: 15 days
+      - "--storage.tsdb.retention.time=15d" # retention decided: 15 days
       - "--web.enable-lifecycle"
     volumes:
       - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
