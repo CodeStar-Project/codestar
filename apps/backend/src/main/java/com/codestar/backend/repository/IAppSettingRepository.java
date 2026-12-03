@@ -1,18 +1,14 @@
 package com.codestar.backend.repository;
 
 import com.codestar.backend.model.AppSetting;
+import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import java.util.UUID;
-
 public interface IAppSettingRepository extends JpaRepository<AppSetting, String> {
 
-    /**
-     * Atomic insert-or-update on the {@code key} primary key.
-     */
     @Modifying
     @Query(value = """
             INSERT INTO app_settings (key, value, updated_at, updated_by)

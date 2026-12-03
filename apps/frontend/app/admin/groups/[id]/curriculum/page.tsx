@@ -2,11 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 
-import {
-  getAllCourses,
-  getMyAuthoredCourses,
-  getPublishedCourses,
-} from "@/app/actions/courses";
+import { getAllCourses, getMyAuthoredCourses, getPublishedCourses } from "@/app/actions/courses";
 import { getCurriculum, getGroup, getMyGroups } from "@/app/actions/groups";
 import { AdminBreadcrumb, AdminShell } from "@/components/admin/admin-shell";
 import { CurriculumPicker } from "@/components/admin/curriculum-picker";
@@ -38,9 +34,7 @@ export default async function CurriculumPage({ params }: PageProps) {
 
   const merged = new Map<string, CourseSummary>();
   for (const c of [...allList, ...current]) merged.set(c.id, c);
-  const allCourses = [...merged.values()].sort((a, b) =>
-    a.title.localeCompare(b.title, locale)
-  );
+  const allCourses = [...merged.values()].sort((a, b) => a.title.localeCompare(b.title, locale));
 
   return (
     <AdminShell>
@@ -89,10 +83,7 @@ async function resolveGroupName(id: string, admin: boolean): Promise<string | nu
 }
 
 async function mergeForTeacher(): Promise<CourseSummary[]> {
-  const [pub, mine] = await Promise.all([
-    getPublishedCourses(),
-    getMyAuthoredCourses(),
-  ]);
+  const [pub, mine] = await Promise.all([getPublishedCourses(), getMyAuthoredCourses()]);
   const map = new Map<string, CourseSummary>();
   for (const c of [...pub, ...mine]) map.set(c.id, c);
   return [...map.values()];

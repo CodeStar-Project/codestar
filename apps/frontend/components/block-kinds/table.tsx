@@ -10,7 +10,6 @@ import { getMatrix, getStrArray } from "./utils";
 const MAX_COLS = 12;
 const MAX_ROWS = 100;
 
-/** Reshape rows to exactly `cols` columns (pad/truncate) — keeps payload rectangular. */
 function rectangular(rows: string[][], cols: number): string[][] {
   return rows.map((row) => {
     const next = row.slice(0, cols);
@@ -78,13 +77,16 @@ export const TableModule: BlockKindModule = {
     };
     const addColumn = () => {
       if (cols >= MAX_COLS) return;
-      commit([...header, ""], rows.map((row) => [...row, ""]));
+      commit(
+        [...header, ""],
+        rows.map((row) => [...row, ""]),
+      );
     };
     const removeColumn = (i: number) => {
       if (cols <= 1) return;
       commit(
         header.filter((_, idx) => idx !== i),
-        rows.map((row) => row.filter((_, idx) => idx !== i))
+        rows.map((row) => row.filter((_, idx) => idx !== i)),
       );
     };
     const addRow = () => {
@@ -92,7 +94,10 @@ export const TableModule: BlockKindModule = {
       commit(header, [...rows, Array(cols).fill("")]);
     };
     const removeRow = (r: number) =>
-      commit(header, rows.filter((_, idx) => idx !== r));
+      commit(
+        header,
+        rows.filter((_, idx) => idx !== r),
+      );
 
     return (
       <div className="space-y-3">
@@ -164,7 +169,13 @@ export const TableModule: BlockKindModule = {
             </tbody>
           </table>
         </div>
-        <GlassButton type="button" variant="glass" size="sm" onClick={addRow} disabled={rows.length >= MAX_ROWS}>
+        <GlassButton
+          type="button"
+          variant="glass"
+          size="sm"
+          onClick={addRow}
+          disabled={rows.length >= MAX_ROWS}
+        >
           <PlusIcon size={14} />
           {t("field.addRow")}
         </GlassButton>

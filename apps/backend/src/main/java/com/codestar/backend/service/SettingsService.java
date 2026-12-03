@@ -9,26 +9,23 @@ import com.codestar.backend.dto.settings.UpdateBrandingRequestDto;
 import com.codestar.backend.dto.settings.UpdateSettingsRequestDto;
 import com.codestar.backend.exception.ApiException;
 import com.codestar.backend.repository.IAppSettingRepository;
-import tools.jackson.core.JacksonException;
-import tools.jackson.databind.ObjectMapper;
 import jakarta.annotation.PostConstruct;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentMap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
-
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ConcurrentMap;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 /**
- * Single source of truth for runtime-configurable settings.
- *
- * <p>An in-memory cache mirrors the table; it is warmed at boot and refreshed on every write.
+ * An in-memory cache mirrors the table; it is warmed at boot and refreshed on every write.
  */
 @Service
 public class SettingsService {
@@ -56,7 +53,13 @@ public class SettingsService {
 
     private static final Object PENDING_KEY = new Object();
 
-    public SettingsService(IAppSettingRepository repository, AuditLogger audit, ObjectMapper objectMapper, SignupProperties signupDefaults, MediaProperties mediaDefaults, AiProperties aiDefaults) {
+    public SettingsService(
+            IAppSettingRepository repository,
+            AuditLogger audit,
+            ObjectMapper objectMapper,
+            SignupProperties signupDefaults,
+            MediaProperties mediaDefaults,
+            AiProperties aiDefaults) {
         this.repository = repository;
         this.audit = audit;
         this.objectMapper = objectMapper;
@@ -131,10 +134,13 @@ public class SettingsService {
     @Transactional
     public SettingsDto update(UpdateSettingsRequestDto req, UUID userId) {
         if (req.getSignupOpen() != null) put(KEY_SIGNUP_OPEN, String.valueOf(req.getSignupOpen()), userId);
-        if (req.getMediaUserQuotaMb() != null) put(KEY_MEDIA_USER_QUOTA_MB, String.valueOf(req.getMediaUserQuotaMb()), userId);
-        if (req.getMediaInstanceQuotaMb() != null) put(KEY_MEDIA_INSTANCE_QUOTA_MB, String.valueOf(req.getMediaInstanceQuotaMb()), userId);
+        if (req.getMediaUserQuotaMb() != null)
+            put(KEY_MEDIA_USER_QUOTA_MB, String.valueOf(req.getMediaUserQuotaMb()), userId);
+        if (req.getMediaInstanceQuotaMb() != null)
+            put(KEY_MEDIA_INSTANCE_QUOTA_MB, String.valueOf(req.getMediaInstanceQuotaMb()), userId);
         if (req.getAiApiUrl() != null) put(KEY_AI_API_URL, req.getAiApiUrl().trim(), userId);
-        if (req.getAiApiKey() != null && !req.getAiApiKey().isBlank()) put(KEY_AI_API_KEY, req.getAiApiKey().trim(), userId);
+        if (req.getAiApiKey() != null && !req.getAiApiKey().isBlank())
+            put(KEY_AI_API_KEY, req.getAiApiKey().trim(), userId);
         if (req.getAiModel() != null) put(KEY_AI_MODEL, req.getAiModel().trim(), userId);
         if (req.getAiMaxTokens() != null) put(KEY_AI_MAX_TOKENS, String.valueOf(req.getAiMaxTokens()), userId);
         if (req.getAiTemperature() != null) put(KEY_AI_TEMPERATURE, String.valueOf(req.getAiTemperature()), userId);
@@ -179,12 +185,14 @@ public class SettingsService {
         if (patch == null) return cur;
         BrandingDto.ThemeDto base = cur != null ? cur : BrandingDto.DEFAULT.theme();
         return new BrandingDto.ThemeDto(
-                mergeTokens(base.light(), patch.light(), BrandingDto.DEFAULT.theme().light()),
-                mergeTokens(base.dark(), patch.dark(), BrandingDto.DEFAULT.theme().dark())
-            );
+                mergeTokens(
+                        base.light(), patch.light(), BrandingDto.DEFAULT.theme().light()),
+                mergeTokens(
+                        base.dark(), patch.dark(), BrandingDto.DEFAULT.theme().dark()));
     }
 
-    private static BrandingDto.ThemeTokens mergeTokens(BrandingDto.ThemeTokens cur, BrandingDto.ThemeTokens patch, BrandingDto.ThemeTokens fallback) {
+    private static BrandingDto.ThemeTokens mergeTokens(
+            BrandingDto.ThemeTokens cur, BrandingDto.ThemeTokens patch, BrandingDto.ThemeTokens fallback) {
         if (patch == null) return cur;
         BrandingDto.ThemeTokens b = cur != null ? cur : fallback;
         return new BrandingDto.ThemeTokens(
@@ -236,7 +244,8 @@ public class SettingsService {
     @SuppressWarnings("unchecked")
     private String rawValue(String key) {
         if (TransactionSynchronizationManager.isSynchronizationActive()) {
-            Map<String, String> staged = (Map<String, String>) TransactionSynchronizationManager.getResource(PENDING_KEY);
+            Map<String, String> staged =
+                    (Map<String, String>) TransactionSynchronizationManager.getResource(PENDING_KEY);
             if (staged != null && staged.containsKey(key)) {
                 return staged.get(key);
             }

@@ -1,5 +1,4 @@
-# Loki — single-binary, filesystem storage. Sized for a small VPS.
-# Retention decided: 7 days (168h). The compactor deletes older chunks.
+# Loki: single-binary, filesystem storage. Sized for a small VPS.
 auth_enabled: false
 
 server:
@@ -29,7 +28,7 @@ schema_config:
         period: 24h
 
 limits_config:
-  retention_period: 168h        # 7 days
+  retention_period: 168h
   reject_old_samples: true
   reject_old_samples_max_age: 168h
   ingestion_rate_mb: 8

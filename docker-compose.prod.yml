@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────
-# Production overlay — adds the Caddy reverse proxy (automatic HTTPS).
+# Production overlay: adds the Caddy reverse proxy (automatic HTTPS).
 #
 # Usage:
 #   docker compose -f docker-compose.yml -f docker-compose.prod.yml up --build -d
@@ -18,12 +18,12 @@ services:
     ports:
       - "80:80"
       - "443:443"
-      - "443:443/udp"   # HTTP/3 (QUIC)
+      - "443:443/udp" # HTTP/3 (QUIC)
     environment:
       DOMAIN: ${DOMAIN}
     volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data       # certificates & ACME account (persisted)
+      - ./infra/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data # certificates & ACME account (persisted)
       - caddy_config:/config
     networks:
       - codestar-net

@@ -2,12 +2,11 @@ package com.codestar.backend.dto.group;
 
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
-
 import java.util.List;
 import java.util.UUID;
 
 /**
- * Full curriculum replacement for a group — the request lists the courses
+ * Full curriculum replacement for a group: the request lists the courses
  * to keep, anything else is removed.
  */
 public class UpdateCurriculumRequestDto {
@@ -18,6 +17,11 @@ public class UpdateCurriculumRequestDto {
 
     public UpdateCurriculumRequestDto() {}
 
-    public List<UUID> getCourseIds() { return courseIds; }
-    public void setCourseIds(List<UUID> courseIds) { this.courseIds = courseIds; }
+    public List<UUID> getCourseIds() {
+        return courseIds;
+    }
+
+    public void setCourseIds(List<UUID> courseIds) {
+        this.courseIds = courseIds;
+    }
 }

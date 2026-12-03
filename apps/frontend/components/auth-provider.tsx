@@ -1,7 +1,6 @@
 "use client";
 
 /**
- * Contexte d'authentification côté client.
  * Initial state injecté par le RootLayout (server) via `getMe()`.
  * Pour rafraîchir : appeler `router.refresh()` après une mutation auth
  * (les server actions le font déjà via `revalidatePath`).
@@ -39,10 +38,9 @@ export function AuthProvider({ initialUser, children }: AuthProviderProps) {
         startTransition(() => router.refresh());
       },
     }),
-    [initialUser, router]
+    [initialUser, router],
   );
 
-  // pending non exposé pour l'instant — disponible si besoin futur.
   void pending;
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

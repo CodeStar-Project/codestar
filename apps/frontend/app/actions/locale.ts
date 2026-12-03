@@ -1,9 +1,5 @@
 "use server";
 
-/**
- * Change the locale via `LOCALE_COOKIE`.
-*/
-
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 
@@ -14,7 +10,7 @@ export async function setLocaleAction(value: string) {
   const cookieStore = await cookies();
   cookieStore.set(LOCALE_COOKIE, value, {
     path: "/",
-    maxAge: 60 * 60 * 24 * 365, // 1 year
+    maxAge: 60 * 60 * 24 * 365,
     sameSite: "lax",
     httpOnly: false,
   });

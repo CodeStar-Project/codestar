@@ -1,16 +1,5 @@
 "use client";
 
-/**
- * SlideToConfirm — on valide en faisant glisser la poignée jusqu'au bout,
- * au lieu d'un simple clic. Fantaisie maîtrisée : geste volontaire, retour
- * élastique si on relâche trop tôt, état « confirmé » puis chargement.
- *
- * Accessibilité :
- * - la poignée est un bouton focusable (rôle slider) ;
- * - au clavier : ←/→ déplacent, Entrée/Espace confirment directement ;
- * - `prefers-reduced-motion` → bascule en bouton plein classique (1 clic).
- */
-
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
@@ -20,7 +9,6 @@ interface SlideToConfirmProps {
   onConfirm: () => void;
   label: string;
   confirmedLabel: string;
-  /** Libellé accessible de l'action (ex. « Créer mon compte »). */
   ariaLabel: string;
   loading?: boolean;
   disabled?: boolean;
@@ -37,33 +25,14 @@ function usePrefersReducedMotion() {
       return () => m.removeEventListener("change", cb);
     },
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-    () => false
+    () => false,
   );
 }
 
 const Spinner = () => (
-  <svg
-    className="animate-spin"
-    width="20"
-    height="20"
-    viewBox="0 0 24 24"
-    fill="none"
-    aria-hidden
-  >
-    <circle
-      cx="12"
-      cy="12"
-      r="9"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeOpacity="0.3"
-    />
-    <path
-      d="M21 12a9 9 0 0 1-9 9"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-    />
+  <svg className="animate-spin" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
+    <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2.5" strokeOpacity="0.3" />
+    <path d="M21 12a9 9 0 0 1-9 9" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
   </svg>
 );
 
@@ -95,7 +64,7 @@ export function SlideToConfirm({
 
   // Après une tentative, on réarme la poignée si on est toujours là
   // (échec de validation / d'auth). En cas de succès, le composant est
-  // démonté par la navigation — aucun reset visible.
+  // démonté par la navigation : aucun reset visible.
   React.useEffect(() => {
     if (!confirmed || loading) return;
     const id = window.setTimeout(() => {
@@ -114,10 +83,7 @@ export function SlideToConfirm({
     const rect = track.getBoundingClientRect();
     const usable = rect.width - rect.height; // largeur moins la poignée
     if (usable <= 0) return 0;
-    return Math.min(
-      1,
-      Math.max(0, (clientX - rect.left - rect.height / 2) / usable)
-    );
+    return Math.min(1, Math.max(0, (clientX - rect.left - rect.height / 2) / usable));
   };
 
   const onPointerDown = (e: React.PointerEvent) => {
@@ -137,7 +103,7 @@ export function SlideToConfirm({
   const endDrag = () => {
     if (!dragging) return;
     setDragging(false);
-    if (!confirmedRef.current) setProgress(0); // retour élastique
+    if (!confirmedRef.current) setProgress(0);
   };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -158,7 +124,6 @@ export function SlideToConfirm({
     }
   };
 
-  // ── Fallback mouvement réduit : bouton plein classique ──
   if (reduce) {
     return (
       <button
@@ -170,7 +135,7 @@ export function SlideToConfirm({
           "inline-flex h-14 w-full items-center justify-center gap-2 rounded-full font-medium",
           "bg-[color:var(--color-accent)] text-[color:var(--color-accent-fg)]",
           "disabled:pointer-events-none disabled:opacity-50",
-          className
+          className,
         )}
       >
         {loading ? <Spinner /> : confirmed ? confirmedLabel : label}
@@ -188,24 +153,22 @@ export function SlideToConfirm({
         "relative h-14 w-full select-none overflow-hidden rounded-full",
         "border border-[color:var(--glass-border)] bg-[color:var(--glass-bg-strong)] backdrop-blur-md",
         locked && !confirmed && "opacity-50",
-        className
+        className,
       )}
       onPointerMove={onPointerMove}
       onPointerUp={endDrag}
       onPointerLeave={endDrag}
       onPointerCancel={endDrag}
     >
-      {/* Remplissage accent qui suit la poignée. */}
       <div
         className={cn(
           "fx-track-flow absolute inset-y-0 left-0 rounded-full",
-          settle && "transition-[width] duration-300 ease-out"
+          settle && "transition-[width] duration-300 ease-out",
         )}
         style={{ width: `calc(${pct}% + 3.5rem)` }}
         aria-hidden
       />
 
-      {/* Libellé centré, qui s'efface à mesure qu'on glisse. */}
       <span
         className="pointer-events-none absolute inset-0 flex items-center justify-center pl-8 text-[0.95rem] font-medium text-text-soft"
         style={{ opacity: confirmed ? 0 : 1 - progress * 1.4 }}
@@ -221,7 +184,6 @@ export function SlideToConfirm({
         {confirmedLabel}
       </span>
 
-      {/* Poignée. */}
       <button
         type="button"
         role="slider"
@@ -238,7 +200,7 @@ export function SlideToConfirm({
           "bg-[color:var(--color-accent)] text-[color:var(--color-accent-fg)] shadow-md",
           "touch-none cursor-grab active:cursor-grabbing",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-accent)] focus-visible:ring-offset-2",
-          settle && "transition-[left] duration-300 ease-out"
+          settle && "transition-[left] duration-300 ease-out",
         )}
         style={{ left: `calc(${pct}% * 0.86 + 0.25rem)` }}
       >

@@ -24,9 +24,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
-/**
- * authentification endpoints
- */
 @RestController
 @RequestMapping("/api/v1/auth")
 public class AuthController {
@@ -39,7 +36,14 @@ public class AuthController {
     private final AuditLogger audit;
     private final SettingsService settingsService;
 
-    public AuthController(IUserRepository userRepository, JwtUtils jwtUtils, PasswordEncoder passwordEncoder, InvitationService invitationService, GroupService groupService, SettingsService settingsService, AuditLogger audit) {
+    public AuthController(
+            IUserRepository userRepository,
+            JwtUtils jwtUtils,
+            PasswordEncoder passwordEncoder,
+            InvitationService invitationService,
+            GroupService groupService,
+            SettingsService settingsService,
+            AuditLogger audit) {
         this.userRepository = userRepository;
         this.jwtUtils = jwtUtils;
         this.passwordEncoder = passwordEncoder;
@@ -52,7 +56,8 @@ public class AuthController {
     @PostMapping("/login")
     public ResponseEntity<ApiResponseDto<LoginResponseDto>> login(@Valid @RequestBody LoginRequestDto request) {
         String normalizedEmail = Emails.normalize(request.getEmail());
-        User user = userRepository.findByEmail(normalizedEmail)
+        User user = userRepository
+                .findByEmail(normalizedEmail)
                 .filter(User::isActive)
                 .filter(u -> passwordEncoder.matches(request.getPassword(), u.getPasswordHash()))
                 .orElseThrow(() -> {
@@ -73,13 +78,15 @@ public class AuthController {
             throw ApiException.conflict("Your email is already linked with an account.");
         }
 
-        boolean hasCode = request.getInvitationCode() != null && !request.getInvitationCode().isBlank();
+        boolean hasCode = request.getInvitationCode() != null
+                && !request.getInvitationCode().isBlank();
         if (!settingsService.isSignupOpen() && !hasCode) {
             audit.event("auth.register_refused").warn();
             throw ApiException.badRequest("Registration closed — an invitation code is required.");
         }
 
-        User user = new User(normalizedEmail, passwordEncoder.encode(request.getPassword()), request.getDisplayName(), Role.STUDENT);
+        User user = new User(
+                normalizedEmail, passwordEncoder.encode(request.getPassword()), request.getDisplayName(), Role.STUDENT);
         user = userRepository.save(user);
 
         if (hasCode) {
@@ -87,15 +94,20 @@ public class AuthController {
         }
 
         String token = jwtUtils.generateToken(user);
-        audit.event("auth.register").field("userId", user.getId()).field("role", user.getRole().name()).log();
-        return ResponseEntity.status(HttpStatus.CREATED).body(new ApiResponseDto<>(true, "Account created", new LoginResponseDto(token, "Bearer")));
+        audit.event("auth.register")
+                .field("userId", user.getId())
+                .field("role", user.getRole().name())
+                .log();
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(new ApiResponseDto<>(true, "Account created", new LoginResponseDto(token, "Bearer")));
     }
 
     @GetMapping("/me")
     public ResponseEntity<ApiResponseDto<MeResponseDto>> me(@AuthenticationPrincipal AuthenticatedUser principal) {
         if (principal == null) throw ApiException.unauthorized("Unauthenticated");
 
-        User user = userRepository.findById(principal.getId())
+        User user = userRepository
+                .findById(principal.getId())
                 .orElseThrow(() -> ApiException.unauthorized("Unable to find the user"));
 
         MeResponseDto body = new MeResponseDto(
@@ -109,10 +121,6 @@ public class AuthController {
         return ResponseEntity.ok(new ApiResponseDto<>(true, "OK", body));
     }
 
-    // TODO v2
-    /**
-     * Logout stateless : avec JWT, la déconnexion serveur nécessite une blacklist symétrie + futur durcissement.
-     */
     @PostMapping("/logout")
     public ResponseEntity<ApiResponseDto<Void>> logout() {
         return ResponseEntity.noContent().build();

@@ -40,7 +40,7 @@ export default async function StudioPage() {
   const drafts = courses.filter((c) => c.status === "DRAFT").length;
   const teachingGroups = groups.filter((g) => g.roleInGroup === "TEACHER");
   const recent = [...courses].sort(
-    (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+    (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
   );
 
   return (
@@ -70,21 +70,9 @@ export default async function StudioPage() {
       />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard
-          label={t("statCourses")}
-          value={courses.length}
-          icon={<BookIcon size={18} />}
-        />
-        <StatCard
-          label={t("statPublished")}
-          value={published}
-          icon={<CheckIcon size={18} />}
-        />
-        <StatCard
-          label={t("statDrafts")}
-          value={drafts}
-          icon={<PencilIcon size={18} />}
-        />
+        <StatCard label={t("statCourses")} value={courses.length} icon={<BookIcon size={18} />} />
+        <StatCard label={t("statPublished")} value={published} icon={<CheckIcon size={18} />} />
+        <StatCard label={t("statDrafts")} value={drafts} icon={<PencilIcon size={18} />} />
         <StatCard
           label={t("statGroups")}
           value={teachingGroups.length}
@@ -93,7 +81,6 @@ export default async function StudioPage() {
       </div>
 
       <div className="mt-12 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-        {/* My courses */}
         <section>
           <div className="mb-4 flex items-end justify-between">
             <h2 className="font-display text-xl tracking-tight text-text md:text-2xl">
@@ -128,17 +115,13 @@ export default async function StudioPage() {
           )}
         </section>
 
-        {/* Teaching groups + settings peek */}
         <section className="space-y-8">
           <div>
             <h2 className="mb-4 font-display text-xl tracking-tight text-text md:text-2xl">
               {t("groupsTitle")}
             </h2>
             {teachingGroups.length === 0 ? (
-              <GlassCard
-                variant="plain"
-                className="p-6 text-center text-text-soft"
-              >
+              <GlassCard variant="plain" className="p-6 text-center text-text-soft">
                 {t("noGroups")}
               </GlassCard>
             ) : (
@@ -148,12 +131,8 @@ export default async function StudioPage() {
                     <GlassCard variant="default">
                       <GlassCardContent className="flex flex-wrap items-center justify-between gap-3 p-4">
                         <div className="min-w-0">
-                          <div className="truncate font-medium text-text">
-                            {g.name}
-                          </div>
-                          <div className="text-[0.8rem] text-muted">
-                            {g.slug}
-                          </div>
+                          <div className="truncate font-medium text-text">{g.name}</div>
+                          <div className="text-[0.8rem] text-muted">{g.slug}</div>
                         </div>
                         <div className="flex flex-wrap items-center gap-3 text-[0.85rem]">
                           <Link
@@ -179,25 +158,15 @@ export default async function StudioPage() {
               </ul>
             )}
           </div>
-
         </section>
       </div>
     </AdminShell>
   );
 }
 
-function AuthoredCourse({
-  course,
-  locale,
-}: {
-  course: CourseSummary;
-  locale: "fr" | "en";
-}) {
+function AuthoredCourse({ course, locale }: { course: CourseSummary; locale: "fr" | "en" }) {
   return (
-    <Link
-      href={`/admin/courses/${course.id}`}
-      className="block focus-visible:outline-none"
-    >
+    <Link href={`/admin/courses/${course.id}`} className="block focus-visible:outline-none">
       <GlassCard variant="default" interactive>
         <GlassCardContent className="flex items-center justify-between gap-3 p-4">
           <div className="min-w-0">
@@ -212,10 +181,7 @@ function AuthoredCourse({
               />
             </div>
           </div>
-          <PencilIcon
-            size={16}
-            className="hidden shrink-0 text-muted sm:block"
-          />
+          <PencilIcon size={16} className="hidden shrink-0 text-muted sm:block" />
         </GlassCardContent>
       </GlassCard>
     </Link>

@@ -7,7 +7,7 @@
 
 Open-source &amp; self-hosted e-learning platform template to build yours easly.
 
-## Backend 
+## Backend
 
 Java
 
@@ -21,11 +21,11 @@ Next.js
 
 Three services orchestrated by `docker-compose.yml` at the root :
 
-| Service | Image | Port |
-|---|---|---|
-| `postgres` | `postgres:18-alpine` | 5432 |
-| `backend` | Build multi-stage Maven → JRE 17 alpine | 8080 |
-| `frontend` | Build multi-stage Next.js standalone | 3000 |
+| Service    | Image                                   | Port |
+| ---------- | --------------------------------------- | ---- |
+| `postgres` | `postgres:18-alpine`                    | 5432 |
+| `backend`  | Build multi-stage Maven → JRE 17 alpine | 8080 |
+| `frontend` | Build multi-stage Next.js standalone    | 3000 |
 
 The backend waits for PostgreSQL to be healthy before starting (health check). Data is persisted in a named Docker volume.
 
@@ -47,7 +47,7 @@ docker compose up --build -d
 
 The application is accessible at `http://localhost:3000`, and the API at `http://localhost:8080`.
 
-### Commandes utiles
+### Useful commands
 
 ```bash
 docker compose logs -f # follow logs in real-time
@@ -59,14 +59,19 @@ docker compose down -v # stop + delete database
 With `make` (Linux / Mac) :
 
 ```bash
-make prod # build + strat everything
+make # list every target
+make up # build + start everything locally (no Caddy)
+make prod # production stack, with Caddy (same as install.sh)
 make dev # development mode (frontend hot-reload, DB Docker)
 make logs # real-time logs
 make down # stop everything
-make clean # stop + delete volumes
+make clean # stop + delete volumes (asks for confirmation)
+make check # what the CI runs: format, lint, type-check, tests, build
 ```
 
 ### Development Mode
+
+Toolchain (Java 25, Node 26, pnpm 12, lefthook) pinned in `mise.toml`: install [mise](https://mise.jdx.dev), then run `mise install` and `lefthook install` once.
 
 Run only the database in Docker, and the apps locally:
 

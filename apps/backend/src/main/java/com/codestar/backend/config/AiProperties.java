@@ -19,5 +19,4 @@ public record AiProperties(
         @Positive int rateLimitCapacity,
         @Positive int rateLimitRefillPerMinute,
         @Positive long rateLimitIdleTtlMinutes,
-        @Positive long rateLimitSweepMs
-) {}
+        @Positive long rateLimitSweepMs) {}

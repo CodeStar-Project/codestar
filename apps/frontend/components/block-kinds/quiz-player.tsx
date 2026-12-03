@@ -15,17 +15,7 @@ interface QuizPlayerProps {
   explanation?: string;
 }
 
-/**
- * Interactive quiz block for the reader. Reveals correctness against
- * `correctIndex` on selection. XP awarding is v3 (hand-off §11.1).
- */
-export function QuizPlayer({
-  id,
-  question,
-  options,
-  correctIndex,
-  explanation,
-}: QuizPlayerProps) {
+export function QuizPlayer({ id, question, options, correctIndex, explanation }: QuizPlayerProps) {
   const t = useTranslations("courseBuilder");
   const [picked, setPicked] = useState<number | null>(null);
   const answered = picked !== null;
@@ -53,7 +43,7 @@ export function QuizPlayer({
                   showCorrect &&
                     "border-[color:var(--color-success)] bg-[color:color-mix(in_oklab,var(--color-success)_15%,transparent)] text-text",
                   showWrong &&
-                    "border-[color:var(--color-danger)] bg-[color:color-mix(in_oklab,var(--color-danger)_15%,transparent)] text-text"
+                    "border-[color:var(--color-danger)] bg-[color:color-mix(in_oklab,var(--color-danger)_15%,transparent)] text-text",
                 )}
               >
                 <span>{opt}</span>
@@ -71,7 +61,9 @@ export function QuizPlayer({
       {answered && (
         <div
           className="mt-4 text-[0.9rem] font-medium"
-          style={{ color: isCorrect ? "var(--color-success)" : "var(--color-danger)" }}
+          style={{
+            color: isCorrect ? "var(--color-success)" : "var(--color-danger)",
+          }}
           role="status"
         >
           {isCorrect ? t("quiz.correct") : t("quiz.wrong")}

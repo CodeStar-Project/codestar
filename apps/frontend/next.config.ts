@@ -8,10 +8,6 @@ dotenv.config({ path: path.resolve(process.cwd(), "../../.env") });
 
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
-// TODO v2: add CSP (tuned source list with nonces) + HSTS.
-/**
- * Baseline security headers applied to every response.
- */
 const SECURITY_HEADERS = [
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },

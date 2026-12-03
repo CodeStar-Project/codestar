@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────
-# Monitoring overlay — Prometheus + Grafana + Loki stack.
+# Monitoring overlay: Prometheus + Grafana + Loki stack.
 #
 # Usage (always combined with the base, prod optional):
 #   docker compose \
@@ -7,7 +7,7 @@
 #     -f docker-compose.prod.yml \
 #     -f docker-compose.monitoring.yml up -d
 #
-# The app runs perfectly WITHOUT this file — monitoring is opt-in.
+# The app runs perfectly WITHOUT this file: monitoring is opt-in.
 #
 # Security model (same as the rest of the stack):
 #   • No service is published to the Internet.
@@ -17,45 +17,41 @@
 #     the app containers by their service/container names.
 # ─────────────────────────────────────────────────────────────
 services:
-
-  # ── Metrics store ──────────────────────────────────────────
   prometheus:
-    image: prom/prometheus:v2.53.0
+    image: prom/prometheus:v3.16.0
     container_name: codestar-prometheus
     restart: unless-stopped
     command:
       - "--config.file=/etc/prometheus/prometheus.yml"
       - "--storage.tsdb.path=/prometheus"
-      - "--storage.tsdb.retention.time=15d"   # retention decided: 15 days
+      - "--storage.tsdb.retention.time=15d"
       - "--web.enable-lifecycle"
     volumes:
-      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./infra/monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prometheus_data:/prometheus
     networks:
       - codestar-net
 
-  # ── Logs store ─────────────────────────────────────────────
   loki:
-    image: grafana/loki:3.1.0
+    image: grafana/loki:3.7.11
     container_name: codestar-loki
     restart: unless-stopped
     command: "-config.file=/etc/loki/loki-config.yml"
     volumes:
-      - ./monitoring/loki/loki-config.yml:/etc/loki/loki-config.yml:ro
+      - ./infra/monitoring/loki/loki-config.yml:/etc/loki/loki-config.yml:ro
       - loki_data:/loki
     networks:
       - codestar-net
 
-  # ── Log collector (containers' stdout → Loki) ──────────────
   promtail:
-    image: grafana/promtail:3.1.0
+    image: grafana/promtail:3.6.11
     container_name: codestar-promtail
     restart: unless-stopped
     depends_on:
       - loki
     command: "-config.file=/etc/promtail/promtail-config.yml"
     volumes:
-      - ./monitoring/promtail/promtail-config.yml:/etc/promtail/promtail-config.yml:ro
+      - ./infra/monitoring/promtail/promtail-config.yml:/etc/promtail/promtail-config.yml:ro
       # Container logs + Docker socket for service discovery & labels.
       - /var/lib/docker/containers:/var/lib/docker/containers:ro
       - /var/run/docker.sock:/var/run/docker.sock:ro
@@ -63,9 +59,8 @@ services:
     networks:
       - codestar-net
 
-  # ── Host metrics (CPU / RAM / disk of the VPS) ─────────────
   node-exporter:
-    image: prom/node-exporter:v1.8.1
+    image: prom/node-exporter:v1.13.1
     container_name: codestar-node-exporter
     restart: unless-stopped
     command:
@@ -76,9 +71,8 @@ services:
     networks:
       - codestar-net
 
-  # ── Per-container metrics (CPU / RAM / net per service) ────
   cadvisor:
-    image: gcr.io/cadvisor/cadvisor:v0.49.1
+    image: ghcr.io/google/cadvisor:0.61.1
     container_name: codestar-cadvisor
     restart: unless-stopped
     privileged: true
@@ -93,9 +87,8 @@ services:
     networks:
       - codestar-net
 
-  # ── Dashboards (SSH-tunnel access only) ────────────────────
   grafana:
-    image: grafana/grafana:11.1.0
+    image: grafana/grafana:13.3.2
     container_name: codestar-grafana
     restart: unless-stopped
     depends_on:
@@ -108,8 +101,8 @@ services:
       GF_USERS_ALLOW_SIGN_UP: "false"
       GF_AUTH_ANONYMOUS_ENABLED: "false"
     volumes:
-      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
-      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - ./infra/monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
       - grafana_data:/var/lib/grafana
     ports:
       # Loopback only. Tunnel in: ssh -L 3000:localhost:3001 user@vps

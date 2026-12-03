@@ -3,11 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 
-/* ============================================================
-   GlassInput — glass-styled <input>, <textarea>, <select>
-   Always pair with a visible <GlassLabel /> (a11y).
-   For password fields, use type="password" + autoComplete handled by parent.
-   ============================================================ */
+/* Always pair with a visible <GlassLabel /> (a11y). */
 
 const glassFieldVariants = cva(
   [
@@ -32,15 +28,12 @@ const glassFieldVariants = cva(
     defaultVariants: {
       size: "md",
     },
-  }
+  },
 );
 
 type FieldSize = NonNullable<VariantProps<typeof glassFieldVariants>["size"]>;
 
-/* ---- Input ---- */
-
-export interface GlassInputProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
+export interface GlassInputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
   size?: FieldSize;
 }
 
@@ -52,14 +45,14 @@ const GlassInput = React.forwardRef<HTMLInputElement, GlassInputProps>(
       className={cn(glassFieldVariants({ size }), className)}
       {...props}
     />
-  )
+  ),
 );
 GlassInput.displayName = "GlassInput";
 
-/* ---- Textarea ---- */
-
-export interface GlassTextareaProps
-  extends Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, "size"> {
+export interface GlassTextareaProps extends Omit<
+  React.TextareaHTMLAttributes<HTMLTextAreaElement>,
+  "size"
+> {
   size?: FieldSize;
 }
 
@@ -71,18 +64,18 @@ const GlassTextarea = React.forwardRef<HTMLTextAreaElement, GlassTextareaProps>(
       className={cn(
         glassFieldVariants({ size }),
         "h-auto py-3 leading-relaxed resize-y min-h-[6rem]",
-        className
+        className,
       )}
       {...props}
     />
-  )
+  ),
 );
 GlassTextarea.displayName = "GlassTextarea";
 
-/* ---- Select ---- */
-
-export interface GlassSelectProps
-  extends Omit<React.SelectHTMLAttributes<HTMLSelectElement>, "size"> {
+export interface GlassSelectProps extends Omit<
+  React.SelectHTMLAttributes<HTMLSelectElement>,
+  "size"
+> {
   size?: FieldSize;
 }
 
@@ -94,7 +87,7 @@ const GlassSelect = React.forwardRef<HTMLSelectElement, GlassSelectProps>(
         className={cn(
           glassFieldVariants({ size }),
           "appearance-none pr-10 cursor-pointer",
-          className
+          className,
         )}
         {...props}
       >
@@ -117,11 +110,9 @@ const GlassSelect = React.forwardRef<HTMLSelectElement, GlassSelectProps>(
         />
       </svg>
     </div>
-  )
+  ),
 );
 GlassSelect.displayName = "GlassSelect";
-
-/* ---- Label / helper / error ---- */
 
 const GlassLabel = React.forwardRef<
   HTMLLabelElement,
@@ -129,10 +120,7 @@ const GlassLabel = React.forwardRef<
 >(({ className, children, required, ...props }, ref) => (
   <label
     ref={ref}
-    className={cn(
-      "block text-[0.8rem] font-medium text-text-soft mb-1.5",
-      className
-    )}
+    className={cn("block text-[0.8rem] font-medium text-text-soft mb-1.5", className)}
     {...props}
   >
     {children}
@@ -149,11 +137,7 @@ const GlassFieldHelper = React.forwardRef<
   HTMLParagraphElement,
   React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, ...props }, ref) => (
-  <p
-    ref={ref}
-    className={cn("mt-1.5 text-[0.78rem] text-muted", className)}
-    {...props}
-  />
+  <p ref={ref} className={cn("mt-1.5 text-[0.78rem] text-muted", className)} {...props} />
 ));
 GlassFieldHelper.displayName = "GlassFieldHelper";
 
@@ -169,7 +153,7 @@ const GlassFieldError = React.forwardRef<
       aria-live="polite"
       className={cn(
         "mt-1.5 text-[0.78rem] font-medium text-[color:var(--color-danger)]",
-        className
+        className,
       )}
       {...props}
     >
@@ -178,8 +162,6 @@ const GlassFieldError = React.forwardRef<
   );
 });
 GlassFieldError.displayName = "GlassFieldError";
-
-/* ---- Field wrapper ---- */
 
 interface GlassFieldProps extends React.HTMLAttributes<HTMLDivElement> {
   label?: React.ReactNode;
@@ -190,10 +172,7 @@ interface GlassFieldProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const GlassField = React.forwardRef<HTMLDivElement, GlassFieldProps>(
-  (
-    { className, label, htmlFor, required, helper, error, children, ...props },
-    ref
-  ) => (
+  ({ className, label, htmlFor, required, helper, error, children, ...props }, ref) => (
     <div ref={ref} className={cn("w-full", className)} {...props}>
       {label && (
         <GlassLabel htmlFor={htmlFor} required={required}>
@@ -207,7 +186,7 @@ const GlassField = React.forwardRef<HTMLDivElement, GlassFieldProps>(
         <GlassFieldHelper>{helper}</GlassFieldHelper>
       ) : null}
     </div>
-  )
+  ),
 );
 GlassField.displayName = "GlassField";
 

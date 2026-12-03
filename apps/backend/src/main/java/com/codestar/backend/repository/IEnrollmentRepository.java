@@ -2,20 +2,20 @@ package com.codestar.backend.repository;
 
 import com.codestar.backend.model.Enrollment;
 import com.codestar.backend.model.EnrollmentId;
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import java.math.BigDecimal;
-import java.util.List;
-import java.util.UUID;
-
 public interface IEnrollmentRepository extends JpaRepository<Enrollment, EnrollmentId> {
 
     List<Enrollment> findByIdUserIdOrderByLastActivityAtDesc(UUID userId);
 
-    List<Enrollment> findByIdUserIdInAndIdCourseIdIn(java.util.Collection<UUID> userIds, java.util.Collection<UUID> courseIds);
+    List<Enrollment> findByIdUserIdInAndIdCourseIdIn(
+            java.util.Collection<UUID> userIds, java.util.Collection<UUID> courseIds);
 
     @Modifying
     @Query(value = """
@@ -32,5 +32,9 @@ public interface IEnrollmentRepository extends JpaRepository<Enrollment, Enrollm
                 END,
                 last_activity_at = NOW()
             """, nativeQuery = true)
-    int upsertProgress(@Param("userId") UUID userId, @Param("courseId") UUID courseId, @Param("progress") BigDecimal progress, @Param("lastBlockId") UUID lastBlockId);
+    int upsertProgress(
+            @Param("userId") UUID userId,
+            @Param("courseId") UUID courseId,
+            @Param("progress") BigDecimal progress,
+            @Param("lastBlockId") UUID lastBlockId);
 }

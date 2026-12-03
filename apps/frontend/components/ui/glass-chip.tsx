@@ -12,8 +12,7 @@ const glassChipVariants = cva(
   {
     variants: {
       variant: {
-        default:
-          "bg-[color:var(--glass-bg)] text-text-soft hover:text-text",
+        default: "bg-[color:var(--glass-bg)] text-text-soft hover:text-text",
         accent:
           "bg-[color:var(--color-accent-soft)] text-[color:var(--color-accent)] border-[color:color-mix(in_oklab,var(--color-accent)_25%,transparent)]",
         success:
@@ -22,8 +21,7 @@ const glassChipVariants = cva(
           "bg-[color:color-mix(in_oklab,var(--color-warning)_18%,transparent)] text-[color:color-mix(in_oklab,var(--color-warning)_75%,#5a3300)] border-[color:color-mix(in_oklab,var(--color-warning)_30%,transparent)]",
         danger:
           "bg-[color:color-mix(in_oklab,var(--color-danger)_18%,transparent)] text-[color:color-mix(in_oklab,var(--color-danger)_75%,#4a0010)] border-[color:color-mix(in_oklab,var(--color-danger)_30%,transparent)]",
-        outline:
-          "bg-transparent text-text-soft border-[color:var(--glass-border)]",
+        outline: "bg-transparent text-text-soft border-[color:var(--glass-border)]",
       },
       size: {
         sm: "px-2.5 py-0.5 text-[0.7rem]",
@@ -40,20 +38,18 @@ const glassChipVariants = cva(
       size: "md",
       interactive: false,
     },
-  }
+  },
 );
 
 export interface GlassChipProps
-  extends Omit<React.HTMLAttributes<HTMLSpanElement>, "size">,
+  extends
+    Omit<React.HTMLAttributes<HTMLSpanElement>, "size">,
     VariantProps<typeof glassChipVariants> {
   asButton?: boolean;
 }
 
 const GlassChip = React.forwardRef<HTMLElement, GlassChipProps>(
-  (
-    { className, variant, size, interactive, asButton = false, ...props },
-    ref
-  ) => {
+  ({ className, variant, size, interactive, asButton = false, ...props }, ref) => {
     if (asButton) {
       return (
         <button
@@ -65,7 +61,7 @@ const GlassChip = React.forwardRef<HTMLElement, GlassChipProps>(
               size,
               interactive: interactive ?? true,
             }),
-            className
+            className,
           )}
           {...(props as React.ButtonHTMLAttributes<HTMLButtonElement>)}
         />
@@ -74,14 +70,11 @@ const GlassChip = React.forwardRef<HTMLElement, GlassChipProps>(
     return (
       <span
         ref={ref as React.Ref<HTMLSpanElement>}
-        className={cn(
-          glassChipVariants({ variant, size, interactive }),
-          className
-        )}
+        className={cn(glassChipVariants({ variant, size, interactive }), className)}
         {...props}
       />
     );
-  }
+  },
 );
 GlassChip.displayName = "GlassChip";
 

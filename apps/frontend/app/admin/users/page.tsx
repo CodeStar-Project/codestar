@@ -23,9 +23,10 @@ export default async function AdminUsersPage() {
     getAllUsers(),
   ]);
 
-  const roleLabels = Object.fromEntries(
-    ROLE_KEYS.map((r) => [r, tRoles(r)])
-  ) as Record<Role, string>;
+  const roleLabels = Object.fromEntries(ROLE_KEYS.map((r) => [r, tRoles(r)])) as Record<
+    Role,
+    string
+  >;
 
   return (
     <AdminShell>

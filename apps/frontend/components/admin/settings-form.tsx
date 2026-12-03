@@ -10,11 +10,7 @@ import { GlassField, GlassInput } from "@/components/ui/glass-input";
 const MIN = 1;
 const MAX = 1000;
 
-export function SettingsForm({
-  initialMaxBlocksPerPage,
-}: {
-  initialMaxBlocksPerPage: number;
-}) {
+export function SettingsForm({ initialMaxBlocksPerPage }: { initialMaxBlocksPerPage: number }) {
   const t = useTranslations("adminSettings");
   const tErr = useTranslations("errors");
   const [value, setValue] = useState(String(initialMaxBlocksPerPage));

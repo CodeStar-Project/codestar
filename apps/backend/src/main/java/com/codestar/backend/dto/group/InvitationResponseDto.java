@@ -11,5 +11,4 @@ public record InvitationResponseDto(
         int usedCount,
         OffsetDateTime expiresAt,
         OffsetDateTime createdAt,
-        OffsetDateTime revokedAt
-) {}
+        OffsetDateTime revokedAt) {}

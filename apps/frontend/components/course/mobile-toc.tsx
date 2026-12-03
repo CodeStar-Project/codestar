@@ -43,12 +43,7 @@ export function MobileToc({ blocks, label, triggerLabel }: MobileTocProps) {
         {triggerLabel}
       </GlassButton>
       {open && (
-        <div
-          role="dialog"
-          aria-modal
-          aria-label={label}
-          className="fixed inset-0 z-50 lg:hidden"
-        >
+        <div role="dialog" aria-modal aria-label={label} className="fixed inset-0 z-50 lg:hidden">
           <button
             aria-label="Close"
             onClick={() => setOpen(false)}

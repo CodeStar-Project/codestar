@@ -35,9 +35,7 @@ export default async function MyCoursesPage() {
   for (const c of published) courseById.set(c.id, c);
   for (const list of curricula) for (const c of list) courseById.set(c.id, c);
 
-  const enrollmentMap = new Map<string, Enrollment>(
-    enrollments.map((e) => [e.courseId, e])
-  );
+  const enrollmentMap = new Map<string, Enrollment>(enrollments.map((e) => [e.courseId, e]));
 
   const inProgress: Row[] = [];
   const completed: Row[] = [];
@@ -51,7 +49,7 @@ export default async function MyCoursesPage() {
   inProgress.sort(
     (a, b) =>
       new Date(b.enrollment!.lastActivityAt).getTime() -
-      new Date(a.enrollment!.lastActivityAt).getTime()
+      new Date(a.enrollment!.lastActivityAt).getTime(),
   );
 
   const assignedFromGroups = new Map<string, CourseSummary>();
@@ -124,9 +122,7 @@ function Section({
 }) {
   return (
     <section className="mt-12 first:mt-0">
-      <h2 className="mb-5 font-display text-2xl tracking-tight text-text md:text-3xl">
-        {title}
-      </h2>
+      <h2 className="mb-5 font-display text-2xl tracking-tight text-text md:text-3xl">{title}</h2>
       {rows.length === 0 ? (
         <EmptyState icon={<BookIcon size={20} />} title={empty} />
       ) : (
@@ -135,11 +131,7 @@ function Section({
             <li key={course.id}>
               <CourseCard
                 course={course}
-                href={
-                  readerLink
-                    ? `/courses/${course.slug}/read`
-                    : `/courses/${course.slug}`
-                }
+                href={readerLink ? `/courses/${course.slug}/read` : `/courses/${course.slug}`}
                 progress={enrollment?.progress ?? undefined}
                 variant={variant}
                 ctaLabel={cta}

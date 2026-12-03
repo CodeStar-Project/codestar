@@ -2,15 +2,10 @@ package com.codestar.backend.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
-
 import java.io.Serializable;
 import java.util.Objects;
 import java.util.UUID;
 
-/**
- * Composite key of {@link GroupMembership} -> (user_id, group_id)
- * N:N users <=> group
- */
 @Embeddable
 public class GroupMembershipId implements Serializable {
 
@@ -27,11 +22,21 @@ public class GroupMembershipId implements Serializable {
         this.groupId = groupId;
     }
 
-    public UUID getUserId() { return userId; }
-    public void setUserId(UUID userId) { this.userId = userId; }
+    public UUID getUserId() {
+        return userId;
+    }
 
-    public UUID getGroupId() { return groupId; }
-    public void setGroupId(UUID groupId) { this.groupId = groupId; }
+    public void setUserId(UUID userId) {
+        this.userId = userId;
+    }
+
+    public UUID getGroupId() {
+        return groupId;
+    }
+
+    public void setGroupId(UUID groupId) {
+        this.groupId = groupId;
+    }
 
     @Override
     public boolean equals(Object o) {

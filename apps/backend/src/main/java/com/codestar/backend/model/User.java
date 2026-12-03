@@ -2,14 +2,10 @@ package com.codestar.backend.model;
 
 import com.codestar.backend.utils.Emails;
 import jakarta.persistence.*;
-import org.hibernate.annotations.CreationTimestamp;
-
 import java.time.OffsetDateTime;
 import java.util.UUID;
+import org.hibernate.annotations.CreationTimestamp;
 
-/**
- * CodeStar user (learner, teacher, admin) - {@code users}.
- */
 @Entity
 @Table(name = "users")
 public class User {
@@ -48,24 +44,55 @@ public class User {
         this.role = role != null ? role : Role.STUDENT;
     }
 
-    public UUID getId() { return id; }
+    public UUID getId() {
+        return id;
+    }
 
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = Emails.normalize(email); }
+    public String getEmail() {
+        return email;
+    }
 
-    public String getPasswordHash() { return passwordHash; }
-    public void setPasswordHash(String passwordHash) { this.passwordHash = passwordHash; }
+    public void setEmail(String email) {
+        this.email = Emails.normalize(email);
+    }
 
-    public String getDisplayName() { return displayName; }
-    public void setDisplayName(String displayName) { this.displayName = displayName; }
+    public String getPasswordHash() {
+        return passwordHash;
+    }
 
-    public Role getRole() { return role; }
-    public void setRole(Role role) { this.role = role; }
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
+    }
 
-    public OffsetDateTime getCreatedAt() { return createdAt; }
+    public String getDisplayName() {
+        return displayName;
+    }
 
-    public OffsetDateTime getDisabledAt() { return disabledAt; }
-    public void setDisabledAt(OffsetDateTime disabledAt) { this.disabledAt = disabledAt; }
+    public void setDisplayName(String displayName) {
+        this.displayName = displayName;
+    }
 
-    public boolean isActive() { return disabledAt == null; }
+    public Role getRole() {
+        return role;
+    }
+
+    public void setRole(Role role) {
+        this.role = role;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public OffsetDateTime getDisabledAt() {
+        return disabledAt;
+    }
+
+    public void setDisabledAt(OffsetDateTime disabledAt) {
+        this.disabledAt = disabledAt;
+    }
+
+    public boolean isActive() {
+        return disabledAt == null;
+    }
 }

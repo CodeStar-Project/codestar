@@ -30,9 +30,7 @@ export default async function CoursesCatalogPage() {
   for (const c of [...published, ...groupCourses.values()]) {
     all.set(c.id, c);
   }
-  const allList = [...all.values()].sort((a, b) =>
-    a.title.localeCompare(b.title, locale)
-  );
+  const allList = [...all.values()].sort((a, b) => a.title.localeCompare(b.title, locale));
 
   return (
     <StudentShell maxWidth="wide">
@@ -42,11 +40,7 @@ export default async function CoursesCatalogPage() {
         description={t("description")}
         className="mb-10"
       />
-      <CatalogGrid
-        allCourses={allList}
-        groupCourseIds={[...groupCourses.keys()]}
-        locale={locale}
-      />
+      <CatalogGrid allCourses={allList} groupCourseIds={[...groupCourses.keys()]} locale={locale} />
     </StudentShell>
   );
 }

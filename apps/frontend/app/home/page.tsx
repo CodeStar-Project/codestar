@@ -11,10 +11,7 @@ import { CourseCard } from "@/components/course/course-card";
 import { EmptyState } from "@/components/course/empty-state";
 import { StudentShell } from "@/components/course/student-shell";
 import { GlassButton } from "@/components/ui/glass-button";
-import {
-  GlassCard,
-  GlassCardContent,
-} from "@/components/ui/glass-card";
+import { GlassCard, GlassCardContent } from "@/components/ui/glass-card";
 import { ArrowRightIcon, BookIcon, FlameIcon } from "@/components/ui/icons";
 import { parseProgress } from "@/lib/format";
 import type { CourseSummary, Enrollment } from "@/lib/types";
@@ -32,9 +29,7 @@ export default async function StudentHomePage() {
     getMyBookmarks(),
   ]);
 
-  const curriculaLists = await Promise.all(
-    groups.map((g) => getCurriculum(g.id))
-  );
+  const curriculaLists = await Promise.all(groups.map((g) => getCurriculum(g.id)));
   const curriculumMap = new Map<string, CourseSummary>();
   for (const list of curriculaLists) {
     for (const c of list) curriculumMap.set(c.id, c);
@@ -54,14 +49,12 @@ export default async function StudentHomePage() {
     .sort(
       (a, b) =>
         new Date(b.enrollment.lastActivityAt).getTime() -
-        new Date(a.enrollment.lastActivityAt).getTime()
+        new Date(a.enrollment.lastActivityAt).getTime(),
     )
     .slice(0, 3);
 
   const enrolledIds = new Set(enrollments.map((e) => e.courseId));
-  const discover = [...curriculumMap.values()]
-    .filter((c) => !enrolledIds.has(c.id))
-    .slice(0, 6);
+  const discover = [...curriculumMap.values()].filter((c) => !enrolledIds.has(c.id)).slice(0, 6);
 
   const dateLabel = new Date().toLocaleDateString(locale, {
     weekday: "short",
@@ -104,9 +97,7 @@ export default async function StudentHomePage() {
                 <div className="text-[0.72rem] uppercase tracking-[0.14em] text-muted">
                   {t("statXp")}
                 </div>
-                <div className="font-display text-[1.6rem] leading-none text-text">
-                  {xpTotal}
-                </div>
+                <div className="font-display text-[1.6rem] leading-none text-text">{xpTotal}</div>
               </div>
             </div>
             <div className="h-10 w-px bg-[color:var(--glass-border)]" aria-hidden />
@@ -114,9 +105,7 @@ export default async function StudentHomePage() {
               <div className="text-[0.72rem] uppercase tracking-[0.14em] text-muted">
                 {t("statRank")}
               </div>
-              <div className="font-display text-[1.6rem] leading-none text-text">
-                {rank}
-              </div>
+              <div className="font-display text-[1.6rem] leading-none text-text">{rank}</div>
             </div>
             <div className="ml-auto text-[0.85rem] text-muted">
               {bookmarks.length > 0 && (
@@ -174,9 +163,7 @@ export default async function StudentHomePage() {
             <h2 className="font-display text-2xl tracking-tight text-text md:text-3xl">
               {t("discoverTitle")}
             </h2>
-            <p className="mt-1 text-[0.95rem] text-text-soft">
-              {t("discoverDesc")}
-            </p>
+            <p className="mt-1 text-[0.95rem] text-text-soft">{t("discoverDesc")}</p>
           </div>
           <GlassButton asChild variant="ghost" size="sm">
             <Link href="/courses">

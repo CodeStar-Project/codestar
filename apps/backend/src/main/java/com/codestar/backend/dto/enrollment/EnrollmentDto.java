@@ -11,5 +11,4 @@ public record EnrollmentDto(
         UUID lastBlockId,
         OffsetDateTime startedAt,
         OffsetDateTime completedAt,
-        OffsetDateTime lastActivityAt
-) {}
+        OffsetDateTime lastActivityAt) {}

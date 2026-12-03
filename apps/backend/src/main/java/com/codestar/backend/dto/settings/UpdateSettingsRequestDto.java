@@ -36,27 +36,67 @@ public class UpdateSettingsRequestDto {
 
     public UpdateSettingsRequestDto() {}
 
-    public Boolean getSignupOpen() { return signupOpen; }
-    public void setSignupOpen(Boolean signupOpen) { this.signupOpen = signupOpen; }
+    public Boolean getSignupOpen() {
+        return signupOpen;
+    }
 
-    public Long getMediaUserQuotaMb() { return mediaUserQuotaMb; }
-    public void setMediaUserQuotaMb(Long mediaUserQuotaMb) { this.mediaUserQuotaMb = mediaUserQuotaMb; }
+    public void setSignupOpen(Boolean signupOpen) {
+        this.signupOpen = signupOpen;
+    }
 
-    public Long getMediaInstanceQuotaMb() { return mediaInstanceQuotaMb; }
-    public void setMediaInstanceQuotaMb(Long mediaInstanceQuotaMb) { this.mediaInstanceQuotaMb = mediaInstanceQuotaMb; }
+    public Long getMediaUserQuotaMb() {
+        return mediaUserQuotaMb;
+    }
 
-    public String getAiApiUrl() { return aiApiUrl; }
-    public void setAiApiUrl(String aiApiUrl) { this.aiApiUrl = aiApiUrl; }
+    public void setMediaUserQuotaMb(Long mediaUserQuotaMb) {
+        this.mediaUserQuotaMb = mediaUserQuotaMb;
+    }
 
-    public String getAiApiKey() { return aiApiKey; }
-    public void setAiApiKey(String aiApiKey) { this.aiApiKey = aiApiKey; }
+    public Long getMediaInstanceQuotaMb() {
+        return mediaInstanceQuotaMb;
+    }
 
-    public String getAiModel() { return aiModel; }
-    public void setAiModel(String aiModel) { this.aiModel = aiModel; }
+    public void setMediaInstanceQuotaMb(Long mediaInstanceQuotaMb) {
+        this.mediaInstanceQuotaMb = mediaInstanceQuotaMb;
+    }
 
-    public Integer getAiMaxTokens() { return aiMaxTokens; }
-    public void setAiMaxTokens(Integer aiMaxTokens) { this.aiMaxTokens = aiMaxTokens; }
+    public String getAiApiUrl() {
+        return aiApiUrl;
+    }
 
-    public Double getAiTemperature() { return aiTemperature; }
-    public void setAiTemperature(Double aiTemperature) { this.aiTemperature = aiTemperature; }
+    public void setAiApiUrl(String aiApiUrl) {
+        this.aiApiUrl = aiApiUrl;
+    }
+
+    public String getAiApiKey() {
+        return aiApiKey;
+    }
+
+    public void setAiApiKey(String aiApiKey) {
+        this.aiApiKey = aiApiKey;
+    }
+
+    public String getAiModel() {
+        return aiModel;
+    }
+
+    public void setAiModel(String aiModel) {
+        this.aiModel = aiModel;
+    }
+
+    public Integer getAiMaxTokens() {
+        return aiMaxTokens;
+    }
+
+    public void setAiMaxTokens(Integer aiMaxTokens) {
+        this.aiMaxTokens = aiMaxTokens;
+    }
+
+    public Double getAiTemperature() {
+        return aiTemperature;
+    }
+
+    public void setAiTemperature(Double aiTemperature) {
+        this.aiTemperature = aiTemperature;
+    }
 }

@@ -1,8 +1,3 @@
-/**
- * Footer figé — mention "Built on Codestar" non retirable (licence GPLv3).
- * Spec : hand-off §2 + §6 Écran 1.
- */
-
 import { getTranslations } from "next-intl/server";
 
 import { getInstanceBranding } from "@/app/actions/instance";
@@ -12,10 +7,7 @@ import { LocaleSwitcher } from "@/components/locale-switcher";
 const CODESTAR_REPO = "https://github.com/CodeStar-Project";
 
 export async function SiteFooter() {
-  const [t, branding] = await Promise.all([
-    getTranslations("footer"),
-    getInstanceBranding(),
-  ]);
+  const [t, branding] = await Promise.all([getTranslations("footer"), getInstanceBranding()]);
   const year = new Date().getFullYear();
 
   return (
@@ -25,9 +17,7 @@ export async function SiteFooter() {
           <BrandMark size={26} logo={branding.logo} accent={branding.accent} />
           <div className="flex flex-col">
             <span className="font-semibold text-text">{branding.name}</span>
-            <span className="text-[0.78rem] text-muted">
-              {t("rights", { year })}
-            </span>
+            <span className="text-[0.78rem] text-muted">{t("rights", { year })}</span>
           </div>
         </div>
 
@@ -50,7 +40,7 @@ export async function SiteFooter() {
           <LocaleSwitcher />
 
           {/*
-            MENTION FIGÉE — imposée par licence GPLv3.
+            MENTION FIGÉE : imposée par licence GPLv3.
             Ne pas masquer, retirer ou rendre conditionnelle.
           */}
           <a
@@ -62,8 +52,7 @@ export async function SiteFooter() {
           >
             <BrandMark size={14} />
             <span>
-              {t("builtOn")}{" "}
-              <span className="font-semibold text-text">Codestar</span>
+              {t("builtOn")} <span className="font-semibold text-text">Codestar</span>
             </span>
           </a>
         </div>

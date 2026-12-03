@@ -2,14 +2,7 @@ import type { CourseBlockKind } from "@/lib/types";
 
 import { CalloutModule } from "./callout";
 import { CodeModule } from "./code";
-import {
-  H1Module,
-  H2Module,
-  H3Module,
-  H4Module,
-  H5Module,
-  H6Module,
-} from "./heading";
+import { H1Module, H2Module, H3Module, H4Module, H5Module, H6Module } from "./heading";
 import { ImageModule } from "./image";
 import { ParagraphModule } from "./paragraph";
 import { QuizModule } from "./quiz";
@@ -48,7 +41,7 @@ export function defaultPayloadFor(kind: CourseBlockKind): Record<string, unknown
 
 export function normalizePayload(
   kind: CourseBlockKind,
-  payload: Record<string, unknown>
+  payload: Record<string, unknown>,
 ): Record<string, unknown> {
   const mod = BLOCK_REGISTRY[kind];
   if (mod?.normalize) return mod.normalize(payload);

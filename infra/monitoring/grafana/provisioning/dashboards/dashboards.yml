@@ -1,4 +1,3 @@
-# Loads every dashboard JSON dropped in /var/lib/grafana/dashboards.
 apiVersion: 1
 
 providers:

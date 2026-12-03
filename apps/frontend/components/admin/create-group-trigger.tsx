@@ -1,10 +1,11 @@
 "use client";
 
-// Button that opens the create-group modal.
-
 import { useState } from "react";
 
-import { CreateGroupModal, type CreateGroupModalLabels } from "@/components/admin/create-group-modal";
+import {
+  CreateGroupModal,
+  type CreateGroupModalLabels,
+} from "@/components/admin/create-group-modal";
 import { GlassButton } from "@/components/ui/glass-button";
 
 interface CreateGroupTriggerProps {

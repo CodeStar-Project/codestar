@@ -71,7 +71,7 @@ Phase v1 **terminée**, phase v2 **largement avancée** (cours, progression, boo
 
 | Couche | Choix | Notes |
 |---|---|---|
-| Backend | Spring Boot **3.4** / Java 17 | Spring Security + Flyway + jjwt. |
+| Backend | Spring Boot **4.2** / Java 25 | Spring Security + Flyway + jjwt. |
 | DB | PostgreSQL 18 | Migrations Flyway. **JSONB** pour `payload` des blocs. |
 | Frontend | **Next.js (App Router, fork interne)** | ⚠️ voir gotcha ci-dessous. |
 | Styling | Tailwind v4 + tokens CSS custom | Glass via classes utilitaires + `@layer components`. |

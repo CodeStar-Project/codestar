@@ -2,11 +2,7 @@
 
 import { useMemo, useState, useTransition } from "react";
 
-import {
-  setUserDisabled,
-  updateUserRole,
-  type UserSummary,
-} from "@/app/actions/users";
+import { setUserDisabled, updateUserRole, type UserSummary } from "@/app/actions/users";
 import { GlassButton } from "@/components/ui/glass-button";
 import { GlassCard } from "@/components/ui/glass-card";
 import { GlassChip } from "@/components/ui/glass-chip";
@@ -198,7 +194,10 @@ export function UsersTable({
                   const promote = nextRoleUp(u.role);
                   const demote = nextRoleDown(u.role);
                   const canPromote =
-                    manageable && promote && (currentUserRole === "SUPER_ADMIN" || PRIVILEGE[promote] < PRIVILEGE[currentUserRole]);
+                    manageable &&
+                    promote &&
+                    (currentUserRole === "SUPER_ADMIN" ||
+                      PRIVILEGE[promote] < PRIVILEGE[currentUserRole]);
                   const canDemote = manageable && demote;
 
                   return (
@@ -229,12 +228,10 @@ export function UsersTable({
                       <td
                         className={cn(
                           "hidden px-4 py-3 text-muted lg:table-cell",
-                          !u.createdAt && "text-muted/60"
+                          !u.createdAt && "text-muted/60",
                         )}
                       >
-                        {u.createdAt
-                          ? new Date(u.createdAt).toLocaleDateString(locale)
-                          : "—"}
+                        {u.createdAt ? new Date(u.createdAt).toLocaleDateString(locale) : "—"}
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex flex-wrap items-center justify-end gap-2">
@@ -268,7 +265,8 @@ export function UsersTable({
                               onClick={() => toggleDisabled(u)}
                               className={cn(
                                 "text-[color:var(--color-danger)] hover:text-[color:var(--color-danger)]",
-                                u.disabledAt && "text-[color:var(--color-success)] hover:text-[color:var(--color-success)]"
+                                u.disabledAt &&
+                                  "text-[color:var(--color-success)] hover:text-[color:var(--color-success)]",
                               )}
                             >
                               {u.disabledAt ? labels.enable : labels.disable}

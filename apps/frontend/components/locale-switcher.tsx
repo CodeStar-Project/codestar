@@ -1,10 +1,5 @@
 "use client";
 
-/**
- * Mini sélecteur de langue, posé dans le footer.
- * Persiste via cookie `NEXT_LOCALE` (server action `setLocaleAction`).
- */
-
 import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 

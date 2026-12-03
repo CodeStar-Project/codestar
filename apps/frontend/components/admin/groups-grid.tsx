@@ -1,7 +1,5 @@
 "use client";
 
-// Groups grid — one card per group with member/curriculum links and admin delete.
-
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
@@ -58,12 +56,11 @@ function slugPalette(slug: string) {
   return PALETTE[h % PALETTE.length];
 }
 
-// Builds a localized "since/until" range from optional start/end dates.
 function formatDateRange(
   startsAt: string | null,
   endsAt: string | null,
   locale: string,
-  labels: Labels
+  labels: Labels,
 ) {
   const fmt = (d: string) =>
     new Date(d).toLocaleDateString(locale, { month: "short", year: "numeric" });
@@ -97,7 +94,6 @@ function GroupCard({ group: g, isAdmin, labels }: GroupCardProps) {
   return (
     <GlassCard variant="default">
       <GlassCardContent className="p-0">
-        {/* Header */}
         <div className="flex items-start gap-3 p-4 pb-3">
           <div
             className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-bold uppercase"

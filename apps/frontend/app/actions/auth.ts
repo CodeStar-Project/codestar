@@ -1,9 +1,5 @@
 "use server";
 
-/**
- * Auth server actions
-*/
-
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { getTranslations } from "next-intl/server";
@@ -39,8 +35,7 @@ const COOKIE_OPTS = {
   httpOnly: true,
   sameSite: "lax" as const,
   secure:
-    process.env.NODE_ENV === "production" ||
-    (process.env.SITE_URL ?? "").startsWith("https://"),
+    process.env.NODE_ENV === "production" || (process.env.SITE_URL ?? "").startsWith("https://"),
 };
 
 async function setAuthCookie(token: string) {
@@ -106,9 +101,7 @@ export async function signOutAction(): Promise<AuthActionResult> {
   if (hasToken) {
     try {
       await apiFetch("/api/v1/auth/logout", { method: "POST" });
-    } catch {
-      // logout backend stateless / ignore failure
-    }
+    } catch {}
   }
 
   store.delete(authCookieName());
@@ -116,13 +109,14 @@ export async function signOutAction(): Promise<AuthActionResult> {
   return { ok: true };
 }
 
-
 export async function getMe(): Promise<MeResponse | null> {
   const store = await cookies();
   if (!store.get(authCookieName())) return null;
 
   try {
-    const response = await apiFetch<MeResponse>("/api/v1/auth/me", { method: "GET" });
+    const response = await apiFetch<MeResponse>("/api/v1/auth/me", {
+      method: "GET",
+    });
     return response ?? null;
   } catch (e) {
     if (e instanceof ApiError && (e.status === 401 || e.status === 403)) {
@@ -132,7 +126,10 @@ export async function getMe(): Promise<MeResponse | null> {
   }
 }
 
-function errorMessage(e: unknown, t: (key: "network" | "unknown" | "backendInvalid") => string): string {
+function errorMessage(
+  e: unknown,
+  t: (key: "network" | "unknown" | "backendInvalid") => string,
+): string {
   if (e instanceof ApiError) return e.message;
   if (e instanceof Error) return e.message;
   return t("network");

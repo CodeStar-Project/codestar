@@ -2,11 +2,7 @@
 
 import { useMemo, useState, useTransition } from "react";
 
-import {
-  removeGroupMember,
-  updateGroupMemberRole,
-  type GroupMember,
-} from "@/app/actions/groups";
+import { removeGroupMember, updateGroupMemberRole, type GroupMember } from "@/app/actions/groups";
 import { GlassButton } from "@/components/ui/glass-button";
 import { GlassCard } from "@/components/ui/glass-card";
 import { GlassChip } from "@/components/ui/glass-chip";
@@ -54,9 +50,7 @@ export function MembersTable({
     const q = query.trim().toLowerCase();
     if (!q) return members;
     return members.filter(
-      (m) =>
-        m.email.toLowerCase().includes(q) ||
-        m.displayName.toLowerCase().includes(q)
+      (m) => m.email.toLowerCase().includes(q) || m.displayName.toLowerCase().includes(q),
     );
   }, [members, query]);
 
@@ -68,9 +62,7 @@ export function MembersTable({
         setErrorMsg(r.error ?? labels.errorUnknown);
         return;
       }
-      setMembers((prev) =>
-        prev.map((x) => (x.userId === m.userId ? r.member! : x))
-      );
+      setMembers((prev) => prev.map((x) => (x.userId === m.userId ? r.member! : x)));
     });
   }
 
@@ -133,10 +125,7 @@ export function MembersTable({
                         <div className="text-[0.82rem] text-muted">{m.email}</div>
                       </td>
                       <td className="px-4 py-3">
-                        <GlassChip
-                          variant={isTeacher ? "accent" : "default"}
-                          size="sm"
-                        >
+                        <GlassChip variant={isTeacher ? "accent" : "default"} size="sm">
                           {labels.groupRoles[m.roleInGroup]}
                         </GlassChip>
                       </td>
@@ -150,13 +139,9 @@ export function MembersTable({
                               variant="ghost"
                               size="sm"
                               disabled={pending}
-                              onClick={() =>
-                                changeRole(m, isTeacher ? "STUDENT" : "TEACHER")
-                              }
+                              onClick={() => changeRole(m, isTeacher ? "STUDENT" : "TEACHER")}
                             >
-                              {isTeacher
-                                ? labels.demoteToStudent
-                                : labels.promoteToTeacher}
+                              {isTeacher ? labels.demoteToStudent : labels.promoteToTeacher}
                             </GlassButton>
                           )}
                           {!isSelf && (

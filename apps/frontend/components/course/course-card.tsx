@@ -88,7 +88,11 @@ export function CourseCard({
 
   if (!href) return content;
   return (
-    <Link href={link} aria-label={ariaLabel ?? course.title} className="block focus-visible:outline-none">
+    <Link
+      href={link}
+      aria-label={ariaLabel ?? course.title}
+      className="block focus-visible:outline-none"
+    >
       {content}
     </Link>
   );

@@ -17,11 +17,7 @@ interface CatalogGridProps {
   locale: "fr" | "en";
 }
 
-export function CatalogGrid({
-  allCourses,
-  groupCourseIds,
-  locale,
-}: CatalogGridProps) {
+export function CatalogGrid({ allCourses, groupCourseIds, locale }: CatalogGridProps) {
   const t = useTranslations("catalog");
   const [scope, setScope] = useState<"all" | "mine">("all");
   const [query, setQuery] = useState("");
@@ -41,7 +37,11 @@ export function CatalogGrid({
     return allCourses.filter((c) => {
       if (scope === "mine" && !groupSet.has(c.id)) return false;
       if (category && c.category !== category) return false;
-      if (q && !c.title.toLowerCase().includes(q) && !(c.description ?? "").toLowerCase().includes(q))
+      if (
+        q &&
+        !c.title.toLowerCase().includes(q) &&
+        !(c.description ?? "").toLowerCase().includes(q)
+      )
         return false;
       return true;
     });
@@ -54,7 +54,6 @@ export function CatalogGrid({
 
   return (
     <div>
-      {/* Toolbar */}
       <div className="mb-8 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex rounded-full border border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] p-0.5 backdrop-blur-md">
@@ -68,7 +67,7 @@ export function CatalogGrid({
                   "rounded-full px-4 py-1.5 text-[0.85rem] transition-colors",
                   scope === s.id
                     ? "bg-[color:var(--color-accent)] text-[color:var(--color-accent-fg)]"
-                    : "text-text-soft hover:text-text"
+                    : "text-text-soft hover:text-text",
                 )}
               >
                 {s.label}

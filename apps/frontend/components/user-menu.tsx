@@ -1,10 +1,5 @@
 "use client";
 
-/**
- * Menu utilisateur authentifié dans le TopNav.
- * Avatar + popover (rôle, groupes, déconnexion).
- */
-
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -26,7 +21,7 @@ export function UserMenu({ user }: { user: MeResponse }) {
     if (!open) return;
     const onDocClick = (e: MouseEvent) => {
       const target = e.target;
-      if(!(target instanceof Element)) return;
+      if (!(target instanceof Element)) return;
       if (!target.closest("[data-user-menu]")) setOpen(false);
     };
     const onEscape = (e: KeyboardEvent) => {
@@ -73,12 +68,8 @@ export function UserMenu({ user }: { user: MeResponse }) {
           className="glass-strong absolute right-0 top-12 z-50 w-72 overflow-hidden p-1"
         >
           <div className="border-b border-[color:var(--glass-border)] px-4 py-3">
-            <div className="text-[0.92rem] font-semibold text-text">
-              {user.displayName}
-            </div>
-            <div className="truncate text-[0.78rem] text-muted">
-              {user.email}
-            </div>
+            <div className="text-[0.92rem] font-semibold text-text">{user.displayName}</div>
+            <div className="truncate text-[0.78rem] text-muted">{user.email}</div>
             <div className="mt-2 inline-flex items-center rounded-full border border-[color:var(--glass-border)] bg-[color:var(--color-accent-soft)] px-2.5 py-0.5 text-[0.7rem] font-medium text-[color:var(--color-accent)]">
               {tRole(user.role)}
             </div>
@@ -92,8 +83,7 @@ export function UserMenu({ user }: { user: MeResponse }) {
               <ul className="mt-1.5 space-y-1">
                 {user.groups.map((g) => (
                   <li key={g.id} className="text-[0.85rem] text-text-soft">
-                    {g.name}{" "}
-                    <span className="text-muted">· {tGroupRole(g.roleInGroup)}</span>
+                    {g.name} <span className="text-muted">· {tGroupRole(g.roleInGroup)}</span>
                   </li>
                 ))}
               </ul>

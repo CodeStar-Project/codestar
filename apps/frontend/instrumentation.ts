@@ -1,11 +1,6 @@
 import type { Instrumentation } from "next";
 
-
-export const onRequestError: Instrumentation.onRequestError = async (
-  err,
-  request,
-  context
-) => {
+export const onRequestError: Instrumentation.onRequestError = async (err, request, context) => {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
   const { logger } = await import("./lib/logger");
   logger.error("onRequestError", "unhandled server error", {

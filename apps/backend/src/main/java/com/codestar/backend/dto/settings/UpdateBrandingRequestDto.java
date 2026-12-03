@@ -46,42 +46,107 @@ public class UpdateBrandingRequestDto {
 
     public UpdateBrandingRequestDto() {}
 
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
+    public String getName() {
+        return name;
+    }
 
-    public String getTagline() { return tagline; }
-    public void setTagline(String tagline) { this.tagline = tagline; }
+    public void setName(String name) {
+        this.name = name;
+    }
 
-    public LogoDto getLogo() { return logo; }
-    public void setLogo(LogoDto logo) { this.logo = logo; }
+    public String getTagline() {
+        return tagline;
+    }
 
-    public String getAccent() { return accent; }
-    public void setAccent(String accent) { this.accent = accent; }
+    public void setTagline(String tagline) {
+        this.tagline = tagline;
+    }
 
-    public String getHeroTitle() { return heroTitle; }
-    public void setHeroTitle(String heroTitle) { this.heroTitle = heroTitle; }
+    public LogoDto getLogo() {
+        return logo;
+    }
 
-    public String getHeroSubtitle() { return heroSubtitle; }
-    public void setHeroSubtitle(String heroSubtitle) { this.heroSubtitle = heroSubtitle; }
+    public void setLogo(LogoDto logo) {
+        this.logo = logo;
+    }
 
-    public String getHeroCta() { return heroCta; }
-    public void setHeroCta(String heroCta) { this.heroCta = heroCta; }
+    public String getAccent() {
+        return accent;
+    }
 
-    public String getLocale() { return locale; }
-    public void setLocale(String locale) { this.locale = locale; }
+    public void setAccent(String accent) {
+        this.accent = accent;
+    }
 
-    public String getFavicon() { return favicon; }
-    public void setFavicon(String favicon) { this.favicon = favicon; }
+    public String getHeroTitle() {
+        return heroTitle;
+    }
 
-    public String getMetaTitle() { return metaTitle; }
-    public void setMetaTitle(String metaTitle) { this.metaTitle = metaTitle; }
+    public void setHeroTitle(String heroTitle) {
+        this.heroTitle = heroTitle;
+    }
 
-    public String getMetaDescription() { return metaDescription; }
-    public void setMetaDescription(String metaDescription) { this.metaDescription = metaDescription; }
+    public String getHeroSubtitle() {
+        return heroSubtitle;
+    }
 
-    public String getFontPreset() { return fontPreset; }
-    public void setFontPreset(String fontPreset) { this.fontPreset = fontPreset; }
+    public void setHeroSubtitle(String heroSubtitle) {
+        this.heroSubtitle = heroSubtitle;
+    }
 
-    public ThemeDto getTheme() { return theme; }
-    public void setTheme(ThemeDto theme) { this.theme = theme; }
+    public String getHeroCta() {
+        return heroCta;
+    }
+
+    public void setHeroCta(String heroCta) {
+        this.heroCta = heroCta;
+    }
+
+    public String getLocale() {
+        return locale;
+    }
+
+    public void setLocale(String locale) {
+        this.locale = locale;
+    }
+
+    public String getFavicon() {
+        return favicon;
+    }
+
+    public void setFavicon(String favicon) {
+        this.favicon = favicon;
+    }
+
+    public String getMetaTitle() {
+        return metaTitle;
+    }
+
+    public void setMetaTitle(String metaTitle) {
+        this.metaTitle = metaTitle;
+    }
+
+    public String getMetaDescription() {
+        return metaDescription;
+    }
+
+    public void setMetaDescription(String metaDescription) {
+        this.metaDescription = metaDescription;
+    }
+
+    public String getFontPreset() {
+        return fontPreset;
+    }
+
+    public void setFontPreset(String fontPreset) {
+        this.fontPreset = fontPreset;
+    }
+
+    public ThemeDto getTheme() {
+        return theme;
+    }
+
+    public void setTheme(ThemeDto theme) {
+        this.theme = theme;
+    }
 }

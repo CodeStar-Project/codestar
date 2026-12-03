@@ -1,12 +1,5 @@
 "use client";
 
-/**
- * Magnetic — l'enfant est légèrement attiré vers le curseur quand il
- * l'approche, puis revient en place avec un ressort doux. Effet discret
- * (amplitude faible) pour des CTA un peu hors du commun, sans surcharge.
- * No-op sous `prefers-reduced-motion`.
- */
-
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
@@ -18,11 +11,7 @@ interface MagneticProps {
   className?: string;
 }
 
-export function Magnetic({
-  children,
-  strength = 14,
-  className,
-}: MagneticProps) {
+export function Magnetic({ children, strength = 14, className }: MagneticProps) {
   const ref = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
@@ -57,10 +46,7 @@ export function Magnetic({
   }, [strength]);
 
   return (
-    <div
-      ref={ref}
-      className={cn("transition-transform duration-300 ease-out", className)}
-    >
+    <div ref={ref} className={cn("transition-transform duration-300 ease-out", className)}>
       {children}
     </div>
   );

@@ -1,7 +1,6 @@
 package com.codestar.backend.dto.bookmark;
 
 import jakarta.validation.constraints.NotNull;
-
 import java.util.UUID;
 
 public class CreateBookmarkRequestDto {
@@ -14,9 +13,19 @@ public class CreateBookmarkRequestDto {
 
     public CreateBookmarkRequestDto() {}
 
-    public UUID getCourseId() { return courseId; }
-    public void setCourseId(UUID courseId) { this.courseId = courseId; }
+    public UUID getCourseId() {
+        return courseId;
+    }
 
-    public UUID getBlockId() { return blockId; }
-    public void setBlockId(UUID blockId) { this.blockId = blockId; }
+    public void setCourseId(UUID courseId) {
+        this.courseId = courseId;
+    }
+
+    public UUID getBlockId() {
+        return blockId;
+    }
+
+    public void setBlockId(UUID blockId) {
+        this.blockId = blockId;
+    }
 }

@@ -1,9 +1,5 @@
 "use server";
 
-/**
- * Platform settings — backed by GET/PATCH /api/v1/settings (Admin+).
- */
-
 import { ApiError, apiFetch } from "@/lib/api";
 import type { InstanceSettings, UpdateSettingsPayload } from "@/lib/types";
 
@@ -17,7 +13,7 @@ export async function getSettings(): Promise<InstanceSettings | null> {
 }
 
 export async function updateSettings(
-  payload: UpdateSettingsPayload
+  payload: UpdateSettingsPayload,
 ): Promise<{ ok: boolean; error?: string; data?: InstanceSettings }> {
   try {
     const data = await apiFetch<InstanceSettings>("/api/v1/settings", {

@@ -8,7 +8,6 @@ on:
   pull_request:
     branches: [dev, main]
 
-# Cancel superseded runs on the same ref.
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -26,10 +25,10 @@ jobs:
       migrations: ${{ steps.filter.outputs.migrations }}
       i18n: ${{ steps.filter.outputs.i18n }}
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: dorny/paths-filter@d1c1ffe0248fe513906c8e24db8ea791d46f8590 # v3
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         id: filter
         with:
           filters: |
@@ -43,7 +42,7 @@ jobs:
               - 'apps/frontend/messages/**'
 
   frontend:
-    name: Frontend - lint, typecheck, build
+    name: Frontend - format, lint, typecheck, build
     needs: changes
     if: needs.changes.outputs.frontend == 'true'
     runs-on: ubuntu-latest
@@ -52,19 +51,21 @@ jobs:
       run:
         working-directory: apps/frontend
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: "9.15.0"
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+          version: "12.26.0"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "26"
           cache: pnpm
           cache-dependency-path: apps/frontend/pnpm-lock.yaml
       - name: Install
         run: pnpm install --frozen-lockfile
+      - name: Format check (Prettier)
+        run: pnpm format:check
       - name: Lint
         run: pnpm lint
       - name: Type-check
@@ -82,7 +83,6 @@ jobs:
       run:
         working-directory: apps/backend
     # Ephemeral Postgres for @SpringBootTest (context load runs Flyway against it).
-    # Created before the steps, reachable at localhost:5432, destroyed with the runner.
     services:
       postgres:
         image: postgres:18-alpine
@@ -100,12 +100,12 @@ jobs:
       DB_USER: codestar
       DB_PASSWORD: codestar
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
-          java-version: "17"
+          java-version: "25"
           distribution: temurin
           cache: maven
       - name: Make mvnw executable
@@ -116,7 +116,7 @@ jobs:
         run: ./mvnw verify -B --no-transfer-progress
       - name: Upload coverage report
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: jacoco-coverage
           path: apps/backend/target/site/jacoco/
@@ -130,7 +130,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0 # full history so guards can diff against the base branch
@@ -148,7 +148,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
@@ -160,8 +160,6 @@ jobs:
         run: |
           BASE="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
           ARCHIVE="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
-          # Verifier l'archive contre les sommes publiees par le projet plutot que
-          # de figer un hash ici : la version est deja epinglee par GITLEAKS_VERSION.
           curl -sSfL -o "$ARCHIVE" "$BASE/$ARCHIVE"
           curl -sSfL -o checksums.txt "$BASE/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
           sha256sum --check --ignore-missing --strict checksums.txt
@@ -178,10 +176,10 @@ jobs:
       contents: read
       pull-requests: write
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/dependency-review-action@e58c696e52cac8e62d61cc21fda89565d71505d7 # v4.3.0
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           fail-on-severity: high
           comment-summary-in-pr: on-failure
@@ -197,7 +195,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Create env file
@@ -205,10 +203,22 @@ jobs:
       - name: Build images
         run: docker compose build
 
+  shellcheck:
+    name: Shell scripts - ShellCheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # install.sh / update.sh run on the server: fail on warnings, not on style notes.
+      - name: ShellCheck (preinstalled on ubuntu runners)
+        run: git ls-files -z '*.sh' | xargs -0 shellcheck --severity=warning
+
   # Single required status check for branch protection.
   ci-required:
     name: CI required
-    needs: [frontend, backend, governance, secrets, docker]
+    needs: [frontend, backend, governance, secrets, docker, shellcheck]
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -221,14 +231,14 @@ jobs:
             *) echo "All required jobs passed (or were skipped)." ;;
           esac
 
-  # Discord notification. No-ops when DISCORD_WEBHOOK_URL is unset (fork-safe).
+  # No-ops when DISCORD_WEBHOOK_URL is unset (fork-safe).
   notify:
     name: Discord notification
-    needs: [frontend, backend, governance, secrets, docker]
+    needs: [frontend, backend, governance, secrets, docker, shellcheck]
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - uses: sarisia/actions-status-discord@eb045afee445dc055c18d3d90bd0f244fd062708 # v1
+      - uses: sarisia/actions-status-discord@74e2ad0c4e57ca8b9ba6aee75d5a7841497bbb87 # v1.16.1
         with:
           webhook: ${{ secrets.DISCORD_WEBHOOK_URL }}
           status: ${{ (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) && 'failure' || 'success' }}

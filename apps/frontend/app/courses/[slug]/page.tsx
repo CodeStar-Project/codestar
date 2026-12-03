@@ -14,13 +14,7 @@ import { ProgressBar } from "@/components/course/progress-bar";
 import { StatCard } from "@/components/course/stat-card";
 import { StudentShell } from "@/components/course/student-shell";
 import { GlassButton } from "@/components/ui/glass-button";
-import {
-  ArrowRightIcon,
-  BookIcon,
-  ClockIcon,
-  PlayIcon,
-  UsersIcon,
-} from "@/components/ui/icons";
+import { ArrowRightIcon, BookIcon, ClockIcon, PlayIcon, UsersIcon } from "@/components/ui/icons";
 import { formatDate, parseProgress } from "@/lib/format";
 
 interface PageProps {
@@ -42,10 +36,7 @@ export default async function CourseIntroPage({ params }: PageProps) {
   const { slug } = await params;
   const locale = (await getLocale()) as "fr" | "en";
 
-  const [t, course] = await Promise.all([
-    getTranslations("course.intro"),
-    getCourseBySlug(slug),
-  ]);
+  const [t, course] = await Promise.all([getTranslations("course.intro"), getCourseBySlug(slug)]);
 
   if (!course) notFound();
 
@@ -59,26 +50,16 @@ export default async function CourseIntroPage({ params }: PageProps) {
   const isCompleted = progress >= 1;
   const isStarted = progress > 0 && !isCompleted;
 
-  const ctaLabel = isCompleted
-    ? t("review")
-    : isStarted
-    ? t("resume")
-    : t("start");
+  const ctaLabel = isCompleted ? t("review") : isStarted ? t("resume") : t("start");
 
-  const sortedPages = [...(course.pages ?? [])].sort(
-    (a, b) => a.orderIndex - b.orderIndex
-  );
+  const sortedPages = [...(course.pages ?? [])].sort((a, b) => a.orderIndex - b.orderIndex);
   const allBlocks = sortedPages.flatMap((p) => p.blocks);
   const blocksCount = allBlocks.length;
   const headings = allBlocks.filter((b) => ["H1", "H2"].includes(b.kind));
-  // A page maps to a lesson; fall back to headings/blocks for legacy single-page courses.
   const lessonCount = (course.pages?.length ?? 0) || headings.length || blocksCount;
 
-  // Course-level "save": anchored on the first block (cf. CourseSaveButton).
   const firstBlockId =
-    [...(sortedPages[0]?.blocks ?? [])].sort(
-      (a, b) => a.orderIndex - b.orderIndex
-    )[0]?.id ?? null;
+    [...(sortedPages[0]?.blocks ?? [])].sort((a, b) => a.orderIndex - b.orderIndex)[0]?.id ?? null;
   const savedId = bookmarks[0]?.id ?? null;
 
   return (
@@ -140,16 +121,8 @@ export default async function CourseIntroPage({ params }: PageProps) {
           value={lessonCount}
           icon={<BookIcon size={18} />}
         />
-        <StatCard
-          label={t("statsLearners")}
-          value="—"
-          icon={<UsersIcon size={18} />}
-        />
-        <StatCard
-          label={t("statsCompletion")}
-          value="—"
-          icon={<ClockIcon size={18} />}
-        />
+        <StatCard label={t("statsLearners")} value="—" icon={<UsersIcon size={18} />} />
+        <StatCard label={t("statsCompletion")} value="—" icon={<ClockIcon size={18} />} />
       </div>
 
       {course.publishedAt && (

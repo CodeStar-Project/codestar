@@ -1,6 +1,4 @@
 {
-    "i18n-ally.localesPaths": [
-        "apps/frontend/messages"
-    ],
-    "java.configuration.updateBuildConfiguration": "interactive"
+  "i18n-ally.localesPaths": ["apps/frontend/messages"],
+  "java.configuration.updateBuildConfiguration": "interactive"
 }

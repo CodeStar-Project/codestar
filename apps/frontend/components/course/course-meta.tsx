@@ -11,10 +11,7 @@ interface CourseMetaProps {
   showStatus?: boolean;
 }
 
-const STATUS_VARIANT: Record<
-  CourseStatus,
-  "default" | "accent" | "success" | "warning"
-> = {
+const STATUS_VARIANT: Record<CourseStatus, "default" | "accent" | "success" | "warning"> = {
   DRAFT: "warning",
   PUBLISHED: "success",
   ARCHIVED: "default",
@@ -33,21 +30,21 @@ export function CourseMeta({
     items.push(
       <GlassChip key="cat" variant="default" size={size}>
         {category}
-      </GlassChip>
+      </GlassChip>,
     );
   }
   if (level) {
     items.push(
       <GlassChip key="lvl" variant="accent" size={size}>
         {levelLabel(level, locale)}
-      </GlassChip>
+      </GlassChip>,
     );
   }
   if (showStatus && status) {
     items.push(
       <GlassChip key="status" variant={STATUS_VARIANT[status]} size={size}>
         {statusLabel(status, locale)}
-      </GlassChip>
+      </GlassChip>,
     );
   }
   if (items.length === 0) return null;

@@ -13,17 +13,15 @@ import { SITE_URL } from "@/lib/site";
 import type { InstanceBranding } from "@/lib/types";
 
 /**
- * Branding color tokens injected in <head> so saved branding overrides the
- * globals.css defaults. `html[data-theme]` selectors win over `:root`, and the
- * light/dark split keeps both modes correct.
+ * Injected in <head> so saved branding overrides the globals.css defaults:
+ * `html[data-theme]` selectors win over `:root`.
  */
 function brandingStyle(branding: InstanceBranding): string {
   const vars = (o: Record<string, string>) =>
     Object.entries(o)
       .map(([k, v]) => `${k}:${v};`)
       .join("");
-  const soft = (pct: string) =>
-    `color-mix(in srgb, ${branding.accent} ${pct}, transparent)`;
+  const soft = (pct: string) => `color-mix(in srgb, ${branding.accent} ${pct}, transparent)`;
   return [
     `html[data-theme]{--color-accent-raw:${branding.accent};}`,
     `html[data-theme="light"]{${vars(themeTokensToVars(branding.theme.light))}--color-accent-soft-raw:${soft("16%")};}`,
@@ -53,9 +51,7 @@ const baseMetadata: Metadata = {
     "learner leaderboard",
     "Codestar",
   ],
-  authors: [
-    { name: "Codestar Project", url: "https://github.com/CodeStar-Project" },
-  ],
+  authors: [{ name: "Codestar Project", url: "https://github.com/CodeStar-Project" }],
   creator: "Codestar Project",
   publisher: "Codestar Project",
   category: "education",
@@ -71,8 +67,7 @@ const baseMetadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Codestar — Sovereign e-learning",
-    description:
-      "Open-source e-learning platform, hosted by you, under GPL v3.",
+    description: "Open-source e-learning platform, hosted by you, under GPL v3.",
   },
   robots: {
     index: true,
@@ -82,7 +77,6 @@ const baseMetadata: Metadata = {
   icons: { icon: "/favicon.ico" },
 };
 
-// Favicon (and title) follow the saved branding.
 export async function generateMetadata(): Promise<Metadata> {
   const branding = await getInstanceBranding();
   return {
@@ -114,9 +108,7 @@ const jsonLd = {
   codeRepository: "https://github.com/CodeStar-Project",
 };
 
-export default async function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const [locale, messages, branding, me] = await Promise.all([
     getLocale(),
     getMessages(),

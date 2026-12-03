@@ -1,5 +1,3 @@
-// Groups list page — all groups for admins, own groups otherwise.
-
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
@@ -22,9 +20,7 @@ export default async function GroupsPage() {
 
   return (
     <AdminShell>
-      <AdminBreadcrumb
-        items={[{ label: "Admin", href: "/admin" }, { label: t("title") }]}
-      />
+      <AdminBreadcrumb items={[{ label: "Admin", href: "/admin" }, { label: t("title") }]} />
       <PageHeader
         kicker={t("kicker")}
         title={t("title")}

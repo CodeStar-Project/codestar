@@ -1,13 +1,9 @@
 package com.codestar.backend.model;
 
 import jakarta.persistence.*;
+import java.time.OffsetDateTime;
 import org.hibernate.annotations.CreationTimestamp;
 
-import java.time.OffsetDateTime;
-
-/**
- * Course assigned to a group (N:N).
- */
 @Entity
 @Table(name = "group_curriculum")
 public class GroupCurriculum {
@@ -25,8 +21,15 @@ public class GroupCurriculum {
         this.id = id;
     }
 
-    public GroupCurriculumId getId() { return id; }
-    public void setId(GroupCurriculumId id) { this.id = id; }
+    public GroupCurriculumId getId() {
+        return id;
+    }
 
-    public OffsetDateTime getAddedAt() { return addedAt; }
+    public void setId(GroupCurriculumId id) {
+        this.id = id;
+    }
+
+    public OffsetDateTime getAddedAt() {
+        return addedAt;
+    }
 }

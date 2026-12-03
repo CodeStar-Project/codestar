@@ -15,13 +15,7 @@ export function AdminShell({ children, className }: AdminShellProps) {
     <>
       <MeshBackground />
       <TopNav />
-      <main
-        id="main"
-        className={cn(
-          "mx-auto max-w-7xl px-6 py-12 md:px-8 md:py-16",
-          className
-        )}
-      >
+      <main id="main" className={cn("mx-auto max-w-7xl px-6 py-12 md:px-8 md:py-16", className)}>
         {children}
       </main>
       <SiteFooter />
@@ -40,10 +34,7 @@ export function AdminBreadcrumb({ items }: AdminBreadcrumbProps) {
         {items.map((it, i) => (
           <li key={i} className="flex items-center gap-2">
             {it.href ? (
-              <Link
-                href={it.href}
-                className="rounded px-1 text-text-soft hover:text-text"
-              >
+              <Link href={it.href} className="rounded px-1 text-text-soft hover:text-text">
                 {it.label}
               </Link>
             ) : (

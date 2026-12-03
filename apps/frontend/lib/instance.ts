@@ -1,7 +1,6 @@
 /**
- * Static fallback for the instance branding.
- * Used when the backend is unreachable; mirrors the "Liquid Glass · Citron"
- * tokens defined in app/globals.css so the fallback matches the real look.
+ * Used when the backend is unreachable. Mirrors the tokens in app/globals.css:
+ * keep both in sync so the fallback matches the real look.
  */
 
 import type { BrandingTheme, InstanceBranding } from "./types";

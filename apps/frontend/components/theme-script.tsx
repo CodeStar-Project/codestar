@@ -1,10 +1,7 @@
 /**
- * Inline blocking script — runs before paint to correct the `system` theme.
- *
- * The server already sets <html data-theme> from the cookie (default = dark).
- * When the cookie is "system", the server cannot know the OS preference, so
- * this script reads `matchMedia` synchronously and fixes data-theme before the
- * first paint → no flash of the wrong theme (FOUC).
+ * Inline blocking script: when the theme cookie is "system" the server cannot
+ * know the OS preference, so this reads `matchMedia` before the first paint to
+ * avoid a flash of the wrong theme.
  */
 
 import { THEME_COOKIE } from "@/lib/theme";

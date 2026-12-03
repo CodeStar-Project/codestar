@@ -15,9 +15,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 /**
- * Instance settings
- *
- * <p>Branding read is public (consumed by the landing before login); everything else is Admin+.
+ * Branding read is public (consumed by the landing before login).
  */
 @RestController
 @RequestMapping("/api/v1/settings")
@@ -36,9 +34,12 @@ public class SettingsController {
 
     @PatchMapping("/branding")
     @PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN')")
-    public ResponseEntity<ApiResponseDto<BrandingDto>> updateBranding(@Valid @RequestBody UpdateBrandingRequestDto request, @AuthenticationPrincipal AuthenticatedUser principal) {
+    public ResponseEntity<ApiResponseDto<BrandingDto>> updateBranding(
+            @Valid @RequestBody UpdateBrandingRequestDto request,
+            @AuthenticationPrincipal AuthenticatedUser principal) {
         if (principal == null) throw ApiException.unauthorized("Unauthenticated");
-        return ResponseEntity.ok(new ApiResponseDto<>(true, "Branding updated", settingsService.updateBranding(request, principal.getId())));
+        return ResponseEntity.ok(new ApiResponseDto<>(
+                true, "Branding updated", settingsService.updateBranding(request, principal.getId())));
     }
 
     @GetMapping
@@ -49,8 +50,11 @@ public class SettingsController {
 
     @PatchMapping
     @PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN')")
-    public ResponseEntity<ApiResponseDto<SettingsDto>> update(@Valid @RequestBody UpdateSettingsRequestDto request, @AuthenticationPrincipal AuthenticatedUser principal) {
+    public ResponseEntity<ApiResponseDto<SettingsDto>> update(
+            @Valid @RequestBody UpdateSettingsRequestDto request,
+            @AuthenticationPrincipal AuthenticatedUser principal) {
         if (principal == null) throw ApiException.unauthorized("Unauthenticated");
-        return ResponseEntity.ok(new ApiResponseDto<>(true, "Settings updated", settingsService.update(request, principal.getId())));
+        return ResponseEntity.ok(
+                new ApiResponseDto<>(true, "Settings updated", settingsService.update(request, principal.getId())));
     }
 }

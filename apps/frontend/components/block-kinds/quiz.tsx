@@ -6,7 +6,6 @@ import { QuizPlayer } from "./quiz-player";
 import type { BlockKindModule, BlockPayload } from "./types";
 import { getNum, getStr, getStrArray } from "./utils";
 
-/** Parse the editor-local raw textarea (one option per line) into a clean list. */
 function parseOptions(payload: BlockPayload): string[] {
   const raw = payload["_optionsRaw"];
   if (typeof raw === "string") {
@@ -35,8 +34,7 @@ export const QuizModule: BlockKindModule = {
   Edit({ payload, onPatch }) {
     const t = useTranslations("courseBuilder");
     const raw =
-      (payload["_optionsRaw"] as string | undefined) ??
-      getStrArray(payload, "options").join("\n");
+      (payload["_optionsRaw"] as string | undefined) ?? getStrArray(payload, "options").join("\n");
     const options = parseOptions({ ...payload, _optionsRaw: raw });
     const correctIndex = getNum(payload, "correctIndex");
 
@@ -63,7 +61,9 @@ export const QuizModule: BlockKindModule = {
         <GlassSelect
           value={correctIndex ?? ""}
           onChange={(e) =>
-            onPatch({ correctIndex: e.target.value === "" ? null : Number(e.target.value) })
+            onPatch({
+              correctIndex: e.target.value === "" ? null : Number(e.target.value),
+            })
           }
           aria-label={t("field.correctAnswer")}
         >
@@ -98,7 +98,6 @@ export const QuizModule: BlockKindModule = {
     const out: BlockPayload = {
       question: getStr(payload, "question"),
       options,
-      // backend requires a valid in-range index; clamp/default to 0 when unset.
       correctIndex: ci !== null && ci >= 0 && ci < options.length ? ci : 0,
     };
     const explanation = getStr(payload, "explanation").trim();

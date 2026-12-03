@@ -119,7 +119,11 @@ function toDraftPage(p: CoursePage): DraftPage {
   return {
     localId: p.id,
     title: p.title ?? "",
-    blocks: p.blocks.map((b) => ({ localId: b.id, kind: b.kind, payload: { ...b.payload } })),
+    blocks: p.blocks.map((b) => ({
+      localId: b.id,
+      kind: b.kind,
+      payload: { ...b.payload },
+    })),
   };
 }
 
@@ -176,15 +180,11 @@ export function CourseEditor({
   const tErr = useTranslations("errors");
   const router = useRouter();
 
-  const [mode, setMode] = useState<Mode>(() =>
-    hasAnyBlock(initialPages) ? "build" : "start"
-  );
+  const [mode, setMode] = useState<Mode>(() => (hasAnyBlock(initialPages) ? "build" : "start"));
   const [pages, setPages] = useState<DraftPage[]>(() =>
-    initialPages.length > 0 ? initialPages.map(toDraftPage) : [emptyPage()]
+    initialPages.length > 0 ? initialPages.map(toDraftPage) : [emptyPage()],
   );
-  const [currentPageId, setCurrentPageId] = useState<string>(
-    () => initialPages[0]?.id ?? ""
-  );
+  const [currentPageId, setCurrentPageId] = useState<string>(() => initialPages[0]?.id ?? "");
   const [title, setTitle] = useState(initialTitle);
   const [status, setStatus] = useState<CourseStatus>(initialStatus);
   const [view, setView] = useState<View>("edit");
@@ -202,11 +202,12 @@ export function CourseEditor({
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
-    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    }),
   );
 
-  const currentPage =
-    pages.find((p) => p.localId === currentPageId) ?? pages[0];
+  const currentPage = pages.find((p) => p.localId === currentPageId) ?? pages[0];
   const currentBlocks = useMemo(() => currentPage?.blocks ?? [], [currentPage]);
   const pageFull = currentBlocks.length >= maxBlocksPerPage;
 
@@ -215,11 +216,8 @@ export function CourseEditor({
     setError(null);
   };
 
-  // ---- page ops ----
   function updateCurrentPage(fn: (p: DraftPage) => DraftPage) {
-    setPages((prev) =>
-      prev.map((p) => (p.localId === currentPage?.localId ? fn(p) : p))
-    );
+    setPages((prev) => prev.map((p) => (p.localId === currentPage?.localId ? fn(p) : p)));
     markDirty();
   }
 
@@ -263,12 +261,11 @@ export function CourseEditor({
     updateCurrentPage((p) => ({ ...p, title: value }));
   }
 
-  // ---- block ops (scoped to current page) ----
   function patchBlock(localId: string, patch: BlockPayload) {
     updateCurrentPage((p) => ({
       ...p,
       blocks: p.blocks.map((b) =>
-        b.localId === localId ? { ...b, payload: { ...b.payload, ...patch } } : b
+        b.localId === localId ? { ...b, payload: { ...b.payload, ...patch } } : b,
       ),
     }));
   }
@@ -281,7 +278,10 @@ export function CourseEditor({
     const draft: DraftBlock = {
       localId: nextId(),
       kind: entry.kind,
-      payload: { ...defaultPayloadFor(entry.kind), ...(entry.payloadPatch ?? {}) },
+      payload: {
+        ...defaultPayloadFor(entry.kind),
+        ...(entry.payloadPatch ?? {}),
+      },
     };
     updateCurrentPage((p) => {
       const blocks = [...p.blocks];
@@ -318,7 +318,6 @@ export function CourseEditor({
     });
   }
 
-  // ---- persistence ----
   const buildPayload = useCallback(
     (): PageInput[] =>
       pages.map((p) => ({
@@ -328,7 +327,7 @@ export function CourseEditor({
           payload: normalizePayload(b.kind, b.payload),
         })),
       })),
-    [pages]
+    [pages],
   );
 
   const persist = useCallback(async (): Promise<boolean> => {
@@ -357,7 +356,6 @@ export function CourseEditor({
     return () => clearTimeout(id);
   }, [dirty, mode, persist]);
 
-  // Warn before leaving with unsaved changes.
   useEffect(() => {
     if (!dirty) return;
     const handler = (e: BeforeUnloadEvent) => {
@@ -375,7 +373,6 @@ export function CourseEditor({
     });
   }
 
-  // ---- publish ----
   async function onPublish() {
     const ok = await persist();
     if (!ok) return;
@@ -386,7 +383,6 @@ export function CourseEditor({
         return;
       }
       setStatus("PUBLISHED");
-      // Publication terminée : on renvoie vers le tableau de bord des cours.
       router.push("/admin/courses");
       router.refresh();
     });
@@ -404,7 +400,6 @@ export function CourseEditor({
     });
   }
 
-  // ---- export ----
   async function onExport() {
     if (dirty) await persist();
     const r = await exportCourse(courseId);
@@ -412,7 +407,9 @@ export function CourseEditor({
       setError(r.error ?? tErr("unknown"));
       return;
     }
-    const blob = new Blob([JSON.stringify(r.data, null, 2)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify(r.data, null, 2)], {
+      type: "application/json",
+    });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -421,7 +418,6 @@ export function CourseEditor({
     URL.revokeObjectURL(url);
   }
 
-  // ---- import (fills the CURRENT course) ----
   function onImportFile(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     e.target.value = "";
@@ -462,13 +458,12 @@ export function CourseEditor({
         }));
 
         startImport(async () => {
-          // 1) Replace the course content.
           const r = await saveCoursePages(courseId, payload);
           if (!r.ok) {
             setError(r.error ?? tErr("unknown"));
             return;
           }
-          // 2) Overwrite the course metadata from the file (slug stays untouched).
+          // The file's slug is ignored: the course keeps its own.
           const meta = parsed.course;
           const metaPatch: UpdateCoursePayload = {};
           if (meta.title) metaPatch.title = meta.title;
@@ -478,7 +473,6 @@ export function CourseEditor({
           if (Object.keys(metaPatch).length > 0) {
             await updateCourse(courseId, metaPatch);
           }
-          // 3) Reflect the imported content locally.
           setPages(importedPages);
           setCurrentPageId(importedPages[0].localId);
           setPickerAt(null);
@@ -493,16 +487,10 @@ export function CourseEditor({
       .catch(() => setError(tErr("unknown")));
   }
 
-  const totalBlocks = useMemo(
-    () => pages.reduce((acc, p) => acc + p.blocks.length, 0),
-    [pages]
-  );
+  const totalBlocks = useMemo(() => pages.reduce((acc, p) => acc + p.blocks.length, 0), [pages]);
   const words = useMemo(() => countWords(pages), [pages]);
   const minutes = Math.max(1, Math.ceil(words / 200));
-  const pageWords = useMemo(
-    () => (currentPage ? countWords([currentPage]) : 0),
-    [currentPage]
-  );
+  const pageWords = useMemo(() => (currentPage ? countWords([currentPage]) : 0), [currentPage]);
   const pageMinutes = Math.max(1, Math.ceil(pageWords / 200));
 
   const fileInput = (
@@ -515,7 +503,6 @@ export function CourseEditor({
     />
   );
 
-  // ---- START SCREEN ----
   if (mode === "start") {
     return (
       <div className="mx-auto max-w-3xl">
@@ -561,7 +548,10 @@ export function CourseEditor({
           </GlassCard>
         </div>
         {error && (
-          <p className="mt-4 text-center text-[0.85rem] text-[color:var(--color-danger)]" role="alert">
+          <p
+            className="mt-4 text-center text-[0.85rem] text-[color:var(--color-danger)]"
+            role="alert"
+          >
             {error}
           </p>
         )}
@@ -569,18 +559,13 @@ export function CourseEditor({
     );
   }
 
-  // ---- block picker (shared between inserters) ----
   function renderInserter(index: number) {
     const open = pickerAt === index;
     return (
       <div className="relative flex justify-center py-1.5">
         {open && (
           <>
-            <div
-              className="fixed inset-0 z-20"
-              aria-hidden
-              onClick={() => setPickerAt(null)}
-            />
+            <div className="fixed inset-0 z-20" aria-hidden onClick={() => setPickerAt(null)} />
             <div className="absolute top-full z-30 mt-1 w-[min(30rem,92vw)] rounded-[var(--r-lg)] border border-[color:var(--glass-border)] bg-[color:var(--glass-bg-strong)] p-3 shadow-[var(--glass-shadow)] backdrop-blur-xl">
               {PALETTE_GROUPS.map((group) => (
                 <div key={group} className="mb-2.5 last:mb-0">
@@ -625,12 +610,10 @@ export function CourseEditor({
     );
   }
 
-  // ---- BUILD EDITOR ----
   return (
     <div className="mx-auto max-w-3xl">
       {fileInput}
 
-      {/* HEADER */}
       <div className="sticky top-20 z-10 space-y-2.5 rounded-[var(--r-lg)] border border-[color:var(--glass-border)] bg-[color:var(--glass-bg-strong)] p-3 backdrop-blur-xl">
         <div className="flex flex-wrap items-center gap-2">
           <GlassInput
@@ -655,7 +638,7 @@ export function CourseEditor({
                   "rounded-full px-3 py-1 text-[0.8rem] transition-colors",
                   view === v
                     ? "bg-[color:var(--color-accent)] text-[color:var(--color-accent-fg)]"
-                    : "text-text-soft hover:text-text"
+                    : "text-text-soft hover:text-text",
                 )}
               >
                 {t(`view.${v}`)}
@@ -708,7 +691,6 @@ export function CourseEditor({
             </>
           )}
 
-          {/* Overflow menu — secondary actions */}
           <details className="group relative">
             <summary className="flex h-9 cursor-pointer list-none items-center gap-1 rounded-full border border-[color:var(--glass-border)] px-3 text-[0.8rem] text-text-soft transition-colors hover:text-text [&::-webkit-details-marker]:hidden">
               {t("more")}
@@ -759,7 +741,6 @@ export function CourseEditor({
         )}
       </div>
 
-      {/* PAGES STRIP */}
       <div className="mt-4 flex flex-wrap items-center gap-1.5 rounded-[var(--r-lg)] border border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] p-2 backdrop-blur-md">
         {pages.map((p, i) => (
           <button
@@ -774,13 +755,19 @@ export function CourseEditor({
               "rounded-full px-3 py-1 text-[0.8rem] transition-colors",
               p.localId === currentPage?.localId
                 ? "bg-[color:var(--color-accent)] text-[color:var(--color-accent-fg)]"
-                : "border border-[color:var(--glass-border)] text-text-soft hover:text-text"
+                : "border border-[color:var(--glass-border)] text-text-soft hover:text-text",
             )}
           >
             {p.title.trim() || t("pages.untitled", { n: i + 1 })}
           </button>
         ))}
-        <GlassButton type="button" variant="ghost" size="sm" onClick={addPage} aria-label={t("pages.add")}>
+        <GlassButton
+          type="button"
+          variant="ghost"
+          size="sm"
+          onClick={addPage}
+          aria-label={t("pages.add")}
+        >
           <PlusIcon size={14} /> {t("pages.add")}
         </GlassButton>
 
@@ -829,7 +816,6 @@ export function CourseEditor({
         )}
       </div>
 
-      {/* DOCUMENT */}
       <div className="mt-5">
         {view === "preview" ? (
           <div className="rounded-[var(--r-lg)] border border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] p-6 backdrop-blur-md">
@@ -920,8 +906,15 @@ function BlockCard({
   removeLabel: string;
   dragLabel: string;
 }) {
-  const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } =
-    useSortable({ id: block.localId });
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    setActivatorNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({ id: block.localId });
   const mod = getModule(block.kind);
 
   const style = {
@@ -987,7 +980,6 @@ function BlockCard({
   );
 }
 
-// Small chevrons (rotated reuse of the shared chevron set kept inline to avoid new icon files).
 function ChevronUp() {
   return <ChevronLeftIcon size={15} className="rotate-90" />;
 }

@@ -1,7 +1,3 @@
-/**
- * Liquid Glass UI primitives — barrel export.
- * DA validée 2026-05-09. Source : /hand-off.md §7 + apps/frontend/CLAUDE.md.
- */
 export {
   GlassCard,
   GlassCardHeader,
@@ -14,11 +10,7 @@ export {
   type GlassCardProps,
 } from "./glass-card";
 
-export {
-  GlassButton,
-  glassButtonVariants,
-  type GlassButtonProps,
-} from "./glass-button";
+export { GlassButton, glassButtonVariants, type GlassButtonProps } from "./glass-button";
 
 export {
   GlassInput,
@@ -34,11 +26,7 @@ export {
   type GlassSelectProps,
 } from "./glass-input";
 
-export {
-  GlassChip,
-  glassChipVariants,
-  type GlassChipProps,
-} from "./glass-chip";
+export { GlassChip, glassChipVariants, type GlassChipProps } from "./glass-chip";
 
 export { GlassNav, GlassNavInner, GlassNavLink } from "./glass-nav";
 

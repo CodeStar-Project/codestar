@@ -23,10 +23,6 @@ import {
 } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
-// ---------------------------------------------------------------------------
-// Types
-// ---------------------------------------------------------------------------
-
 type Level = "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
 type Language = "fr" | "en";
 
@@ -45,10 +41,6 @@ const BLOCK_COLORS: Record<string, string> = {
   QUOTE: "bg-sky-500/15 text-sky-300",
   TABLE: "bg-blue-500/15 text-blue-300",
 };
-
-// ---------------------------------------------------------------------------
-// Sub-components
-// ---------------------------------------------------------------------------
 
 function KeyIdeasInput({
   ideas,
@@ -149,7 +141,7 @@ function GeneratingAnimation() {
                   "flex items-center gap-3 rounded-lg px-4 py-2.5 text-sm transition-all duration-500",
                   i < stepIndex && "text-text-soft line-through opacity-40",
                   i === stepIndex && "bg-accent/10 font-medium text-accent",
-                  i > stepIndex && "opacity-30 text-text-soft"
+                  i > stepIndex && "opacity-30 text-text-soft",
                 )}
               >
                 {i < stepIndex ? (
@@ -178,7 +170,12 @@ function LevelBadge({ level }: { level: string }) {
   };
   const known = level === "BEGINNER" || level === "INTERMEDIATE" || level === "ADVANCED";
   return (
-    <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-medium", colors[level] ?? "bg-slate-500/15 text-slate-300")}>
+    <span
+      className={cn(
+        "rounded-full px-2.5 py-0.5 text-xs font-medium",
+        colors[level] ?? "bg-slate-500/15 text-slate-300",
+      )}
+    >
       {known ? t(`level.${level}`) : level}
     </span>
   );
@@ -198,7 +195,6 @@ function DraftPreview({
   const t = useTranslations("adminAi");
   return (
     <div className="space-y-6">
-      {/* Course header */}
       <GlassCard variant="strong">
         <GlassCardContent className="p-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
@@ -213,7 +209,9 @@ function DraftPreview({
               </div>
               <h2 className="font-display text-2xl text-text">{draft.course.title}</h2>
               {draft.course.description && (
-                <p className="mt-2 text-sm leading-relaxed text-text-soft">{draft.course.description}</p>
+                <p className="mt-2 text-sm leading-relaxed text-text-soft">
+                  {draft.course.description}
+                </p>
               )}
               <p className="mt-3 text-xs text-muted">
                 {t("pageCount", { count: draft.pages.length })} ·{" "}
@@ -226,7 +224,6 @@ function DraftPreview({
         </GlassCardContent>
       </GlassCard>
 
-      {/* Pages grid */}
       <div className="grid gap-3 sm:grid-cols-2">
         {draft.pages.map((page, i) => {
           const kinds = [...new Set(page.blocks.map((b) => b.kind))];
@@ -245,7 +242,7 @@ function DraftPreview({
                       key={kind}
                       className={cn(
                         "rounded px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wide",
-                        BLOCK_COLORS[kind] ?? "bg-slate-500/15 text-slate-300"
+                        BLOCK_COLORS[kind] ?? "bg-slate-500/15 text-slate-300",
                       )}
                     >
                       {kind}
@@ -263,9 +260,14 @@ function DraftPreview({
         })}
       </div>
 
-      {/* Actions */}
       <div className="flex flex-wrap items-center gap-3">
-        <GlassButton variant="primary" size="lg" onClick={onImport} loading={importing} disabled={importing}>
+        <GlassButton
+          variant="primary"
+          size="lg"
+          onClick={onImport}
+          loading={importing}
+          disabled={importing}
+        >
           <BookIcon size={16} />
           {t("importEdit")}
           <ArrowRightIcon size={16} />
@@ -279,16 +281,27 @@ function DraftPreview({
   );
 }
 
-// ---------------------------------------------------------------------------
-// Prompt help popover
-// ---------------------------------------------------------------------------
-
 const PROMPT_TIPS = [
-  { label: "Public cible", example: "lycéens 1ère NSI, étudiants master, développeurs juniors…" },
-  { label: "Structure", example: "cours magistral, tutoriel pratique, fiche de révision…" },
-  { label: "Ton", example: "formel, accessible, humoristique, très technique…" },
-  { label: "Objectifs", example: "ce que l'apprenant doit savoir faire à la fin du cours" },
-  { label: "Contexte", example: "version du framework, environnement, prérequis…" },
+  {
+    label: "Public cible",
+    example: "lycéens 1ère NSI, étudiants master, développeurs juniors…",
+  },
+  {
+    label: "Structure",
+    example: "cours magistral, tutoriel pratique, fiche de révision…",
+  },
+  {
+    label: "Ton",
+    example: "formel, accessible, humoristique, très technique…",
+  },
+  {
+    label: "Objectifs",
+    example: "ce que l'apprenant doit savoir faire à la fin du cours",
+  },
+  {
+    label: "Contexte",
+    example: "version du framework, environnement, prérequis…",
+  },
 ];
 
 function PromptHelpPopover() {
@@ -327,15 +340,12 @@ function PromptHelpPopover() {
           onMouseLeave={() => setOpen(false)}
           className="absolute left-1/2 top-full z-50 mt-2 w-80 -translate-x-1/2 rounded-xl border border-white/10 bg-[var(--glass-bg)] p-4 shadow-xl backdrop-blur-md"
         >
-          {/* Arrow */}
           <div className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-l border-t border-white/10 bg-[var(--glass-bg)]" />
 
           <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-accent">
             Conseils pour un meilleur cours
           </p>
-          <p className="mb-3 text-xs text-text-soft">
-            Précisez dans le sujet ou les idées clés :
-          </p>
+          <p className="mb-3 text-xs text-text-soft">Précisez dans le sujet ou les idées clés :</p>
           <ul className="space-y-2">
             {PROMPT_TIPS.map(({ label, example }) => (
               <li key={label} className="flex gap-2 text-xs">
@@ -345,17 +355,17 @@ function PromptHelpPopover() {
             ))}
           </ul>
           <p className="mt-3 border-t border-white/10 pt-3 text-[11px] text-muted">
-            Exemple : <em className="text-text-soft">&quot;Introduction à Docker pour des lycéens en terminale NSI, ton accessible, avec des analogies du quotidien&quot;</em>
+            Exemple :{" "}
+            <em className="text-text-soft">
+              &quot;Introduction à Docker pour des lycéens en terminale NSI, ton accessible, avec
+              des analogies du quotidien&quot;
+            </em>
           </p>
         </div>
       )}
     </div>
   );
 }
-
-// ---------------------------------------------------------------------------
-// Main form
-// ---------------------------------------------------------------------------
 
 export function AiGeneratorForm() {
   const router = useRouter();
@@ -412,7 +422,6 @@ export function AiGeneratorForm() {
 
   return (
     <div className="max-w-3xl space-y-6">
-      {/* Form card */}
       {!generating && !draft && (
         <GlassCard variant="strong">
           <GlassCardHeader className="px-6 pt-6 pb-0">
@@ -422,7 +431,6 @@ export function AiGeneratorForm() {
             </div>
           </GlassCardHeader>
           <GlassCardContent className="p-6 space-y-6">
-            {/* Topic */}
             <div className="space-y-2">
               <label className="block text-sm font-medium text-text">
                 {t("topicLabel")} <span className="text-red-400">*</span>
@@ -436,10 +444,11 @@ export function AiGeneratorForm() {
                 maxLength={200}
                 className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-text placeholder:text-text-soft outline-none transition-colors focus:border-accent/50 focus:bg-white/8"
               />
-              <p className="text-xs text-muted">{t("topicHelper", { count: topic.trim().length })}</p>
+              <p className="text-xs text-muted">
+                {t("topicHelper", { count: topic.trim().length })}
+              </p>
             </div>
 
-            {/* Level */}
             <div className="space-y-2">
               <label className="block text-sm font-medium text-text">{t("levelLabel")}</label>
               <div className="grid gap-2 sm:grid-cols-3">
@@ -452,17 +461,18 @@ export function AiGeneratorForm() {
                       "rounded-lg border p-3 text-left transition-all",
                       level === value
                         ? "border-accent/60 bg-accent/10 text-accent"
-                        : "border-white/10 bg-white/5 text-text hover:border-white/20 hover:bg-white/8"
+                        : "border-white/10 bg-white/5 text-text hover:border-white/20 hover:bg-white/8",
                     )}
                   >
                     <div className="text-sm font-medium">{t(`level.${value}`)}</div>
-                    <div className="mt-0.5 text-[11px] opacity-70">{t(`levelDescription.${value}`)}</div>
+                    <div className="mt-0.5 text-[11px] opacity-70">
+                      {t(`levelDescription.${value}`)}
+                    </div>
                   </button>
                 ))}
               </div>
             </div>
 
-            {/* Language */}
             <div className="space-y-2">
               <label className="block text-sm font-medium text-text">{t("languageLabel")}</label>
               <div className="flex gap-2">
@@ -475,7 +485,7 @@ export function AiGeneratorForm() {
                       "rounded-lg border px-5 py-2 text-sm font-medium transition-all",
                       language === lang
                         ? "border-accent/60 bg-accent/10 text-accent"
-                        : "border-white/10 bg-white/5 text-text hover:border-white/20"
+                        : "border-white/10 bg-white/5 text-text hover:border-white/20",
                     )}
                   >
                     {lang === "fr" ? t("langFr") : t("langEn")}
@@ -484,7 +494,6 @@ export function AiGeneratorForm() {
               </div>
             </div>
 
-            {/* Key ideas */}
             <div className="space-y-2">
               <label className="block text-sm font-medium text-text">
                 {t("keyIdeasLabel")}{" "}
@@ -493,14 +502,12 @@ export function AiGeneratorForm() {
               <KeyIdeasInput ideas={keyIdeas} onChange={setKeyIdeas} />
             </div>
 
-            {/* Error */}
             {error && (
               <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
                 {error}
               </div>
             )}
 
-            {/* Submit */}
             <GlassButton
               variant="primary"
               size="lg"
@@ -515,22 +522,24 @@ export function AiGeneratorForm() {
         </GlassCard>
       )}
 
-      {/* Loading state */}
       {generating && <GeneratingAnimation />}
 
-      {/* Error after generation attempt */}
       {!generating && error && !draft && (
         <div className="space-y-4">
           <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
             {error}
           </div>
-          <GlassButton variant="ghost" onClick={() => { setError(null); }}>
+          <GlassButton
+            variant="ghost"
+            onClick={() => {
+              setError(null);
+            }}
+          >
             {t("editParams")}
           </GlassButton>
         </div>
       )}
 
-      {/* Draft result */}
       {!generating && draft && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
@@ -538,7 +547,14 @@ export function AiGeneratorForm() {
               <CheckCircleIcon size={16} />
               {t("successTitle")}
             </div>
-            <GlassButton variant="ghost" size="sm" onClick={() => { setDraft(null); setError(null); }}>
+            <GlassButton
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                setDraft(null);
+                setError(null);
+              }}
+            >
               {t("editParams")}
             </GlassButton>
           </div>

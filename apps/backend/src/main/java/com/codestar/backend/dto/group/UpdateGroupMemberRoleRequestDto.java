@@ -11,6 +11,11 @@ public class UpdateGroupMemberRoleRequestDto {
 
     public UpdateGroupMemberRoleRequestDto() {}
 
-    public String getRoleInGroup() { return roleInGroup; }
-    public void setRoleInGroup(String roleInGroup) { this.roleInGroup = roleInGroup; }
+    public String getRoleInGroup() {
+        return roleInGroup;
+    }
+
+    public void setRoleInGroup(String roleInGroup) {
+        this.roleInGroup = roleInGroup;
+    }
 }

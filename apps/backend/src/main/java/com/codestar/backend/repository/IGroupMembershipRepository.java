@@ -3,10 +3,9 @@ package com.codestar.backend.repository;
 import com.codestar.backend.model.GroupMemberRole;
 import com.codestar.backend.model.GroupMembership;
 import com.codestar.backend.model.GroupMembershipId;
-import org.springframework.data.jpa.repository.JpaRepository;
-
 import java.util.List;
 import java.util.UUID;
+import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface IGroupMembershipRepository extends JpaRepository<GroupMembership, GroupMembershipId> {
 

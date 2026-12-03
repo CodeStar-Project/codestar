@@ -3,9 +3,8 @@ package com.codestar.backend.security;
 import com.codestar.backend.model.InvitationCode;
 import com.codestar.backend.model.Role;
 import com.codestar.backend.repository.IInvitationCodeRepository;
-import org.springframework.stereotype.Service;
-
 import java.util.UUID;
+import org.springframework.stereotype.Service;
 
 /**
  * Permission helper for invitation actions, exposed to {@code @PreAuthorize} SpEL.
@@ -22,19 +21,15 @@ public class InvitationPermissionService {
     }
 
     public boolean canRevoke(Object principal, UUID invitationId) {
-        if (!(principal instanceof AuthenticatedUser user) || invitationId == null) 
-            return false;
+        if (!(principal instanceof AuthenticatedUser user) || invitationId == null) return false;
 
         Role role = user.getRole();
-        if (role == Role.ADMIN || role == Role.SUPER_ADMIN) 
-            return true;
+        if (role == Role.ADMIN || role == Role.SUPER_ADMIN) return true;
 
         InvitationCode inv = invitations.findById(invitationId).orElse(null);
-        if (inv == null) 
-            return false;
+        if (inv == null) return false;
 
-        if (user.getId().equals(inv.getCreatedBy())) 
-            return true;
+        if (user.getId().equals(inv.getCreatedBy())) return true;
         return groupPermissions.canManageGroup(principal, inv.getGroupId());
     }
 }

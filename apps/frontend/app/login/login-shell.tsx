@@ -1,21 +1,11 @@
 "use client";
 
-/**
- * Shell client de la page /login.
- * Layout split 50/50 desktop, stack 100% mobile.
- * Tabs glass pour basculer signin / signup / join.
- */
-
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
-import {
-  joinGroupAction,
-  signInAction,
-  signUpAction,
-} from "@/app/actions/auth";
+import { joinGroupAction, signInAction, signUpAction } from "@/app/actions/auth";
 import { BrandMark } from "@/components/brand-mark";
 import { useInstanceBranding } from "@/components/branding-provider";
 import { AuroraLayer } from "@/components/home/aurora-layer";
@@ -63,11 +53,7 @@ export function LoginShell({
     );
 
   const tagline = t(
-    mode === "signin"
-      ? "taglines.signin"
-      : mode === "signup"
-        ? "taglines.signup"
-        : "taglines.join"
+    mode === "signin" ? "taglines.signin" : mode === "signup" ? "taglines.signup" : "taglines.join",
   );
 
   return (
@@ -80,9 +66,7 @@ export function LoginShell({
             aria-label={tNav("homeAria", { name: branding.name })}
           >
             <BrandMark size={36} />
-            <span className="font-semibold text-text">
-              {branding.name}
-            </span>
+            <span className="font-semibold text-text">{branding.name}</span>
           </Link>
 
           <ModeTabs mode={mode} onChange={setMode} />
@@ -102,11 +86,7 @@ export function LoginShell({
             </div>
           )}
 
-          <LoginForm
-            mode={mode}
-            initialCode={initialCode}
-            nextPath={nextPath}
-          />
+          <LoginForm mode={mode} initialCode={initialCode} nextPath={nextPath} />
 
           <p className="mt-8 text-center text-[0.88rem] text-text-soft">
             {mode === "signin" ? (
@@ -152,17 +132,7 @@ export function LoginShell({
   );
 }
 
-/* ============================================================
-   Mode tabs
-   ============================================================ */
-
-function ModeTabs({
-  mode,
-  onChange,
-}: {
-  mode: LoginMode;
-  onChange: (m: LoginMode) => void;
-}) {
+function ModeTabs({ mode, onChange }: { mode: LoginMode; onChange: (m: LoginMode) => void }) {
   const t = useTranslations("login.modes");
   const tAria = useTranslations("login");
   const modes: LoginMode[] = ["signin", "signup", "join"];
@@ -195,10 +165,6 @@ function ModeTabs({
     </div>
   );
 }
-
-/* ============================================================
-   Form
-   ============================================================ */
 
 interface FormState {
   email: string;
@@ -243,7 +209,7 @@ function LoginForm({
   const requireCode = mode === "join";
   const showCode = mode === "join" || mode === "signup";
 
-  // Validité live par champ — alimente la coche « pop » de validation.
+  // Validité live par champ : alimente la coche « pop » de validation.
   // Uniquement quand un critère de format réel existe (on ne « valide »
   // jamais un mot de passe en signin, on ne le connaît pas).
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email);
@@ -253,12 +219,10 @@ function LoginForm({
   const validate = (s: FormState): FormErrors => {
     const e: FormErrors = {};
     if (!s.email) e.email = tErrors("emailRequired");
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email))
-      e.email = tErrors("emailInvalid");
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email)) e.email = tErrors("emailInvalid");
 
     if (!s.password) e.password = tErrors("passwordRequired");
-    else if (mode === "signup" && s.password.length < 8)
-      e.password = tErrors("passwordTooShort");
+    else if (mode === "signup" && s.password.length < 8) e.password = tErrors("passwordTooShort");
 
     const trimmedCode = s.code.trim();
     if (requireCode && !trimmedCode) {
@@ -291,14 +255,10 @@ function LoginForm({
         result = await signUpAction({
           email: state.email,
           password: state.password,
-          // TODO
-          // V1 — pas de champ displayName dans le form. Fallback : partie locale
-          // de l'email. À remplacer par un input dédié ou une étape post-signup.
           displayName: state.email.split("@")[0] || state.email,
           invitationCode: trimmedCode || undefined,
         });
       } else {
-        // join : signin existant puis join du groupe via le code.
         result = await signInAction({
           email: state.email,
           password: state.password,
@@ -309,7 +269,6 @@ function LoginForm({
       }
 
       if (result.ok) {
-        // Default landing ("/") → role dispatcher. A real deep-link is honored.
         router.push(nextPath === "/" ? "/dashboard" : nextPath);
         // Force le re-fetch du RootLayout (auth + branding) pour que la nav
         // bascule immédiatement en état authentifié.
@@ -325,18 +284,8 @@ function LoginForm({
   };
 
   return (
-    <form
-      ref={formRef}
-      className="mt-8 space-y-4"
-      onSubmit={onSubmit}
-      noValidate
-    >
-      <GlassField
-        label={tFields("email")}
-        htmlFor="email"
-        required
-        error={errors.email}
-      >
+    <form ref={formRef} className="mt-8 space-y-4" onSubmit={onSubmit} noValidate>
+      <GlassField label={tFields("email")} htmlFor="email" required error={errors.email}>
         <div className="relative">
           <GlassInput
             id="email"
@@ -347,9 +296,7 @@ function LoginForm({
             required
             aria-invalid={!!errors.email}
             value={state.email}
-            onChange={(e) =>
-              setState((s) => ({ ...s, email: e.target.value }))
-            }
+            onChange={(e) => setState((s) => ({ ...s, email: e.target.value }))}
             className="pr-11"
           />
           <ValidCheck show={emailValid} />
@@ -361,9 +308,7 @@ function LoginForm({
           <span className="flex items-center justify-between">
             <span>{tFields("password")}</span>
             {mode === "signin" && (
-              <span className="text-[0.78rem] text-muted">
-                {tFields("passwordRecoverySoon")}
-              </span>
+              <span className="text-[0.78rem] text-muted">{tFields("passwordRecoverySoon")}</span>
             )}
           </span>
         }
@@ -377,15 +322,11 @@ function LoginForm({
             id="password"
             name="password"
             type="password"
-            autoComplete={
-              mode === "signin" ? "current-password" : "new-password"
-            }
+            autoComplete={mode === "signin" ? "current-password" : "new-password"}
             required
             aria-invalid={!!errors.password}
             value={state.password}
-            onChange={(e) =>
-              setState((s) => ({ ...s, password: e.target.value }))
-            }
+            onChange={(e) => setState((s) => ({ ...s, password: e.target.value }))}
             className="pr-11"
           />
           <ValidCheck show={passwordValid} />
@@ -397,11 +338,7 @@ function LoginForm({
           label={tFields("code")}
           htmlFor="code"
           required={requireCode}
-          helper={
-            requireCode
-              ? tFields("codeHelper")
-              : tFields("codeHelperOptional")
-          }
+          helper={requireCode ? tFields("codeHelper") : tFields("codeHelperOptional")}
           error={errors.code}
         >
           <div className="relative">
@@ -437,7 +374,7 @@ function LoginForm({
         </div>
       )}
 
-      {/* Validation par glissement — geste volontaire plutôt qu'un clic.
+      {/* Validation par glissement : geste volontaire plutôt qu'un clic.
           Le bouton submit caché préserve l'envoi via la touche Entrée. */}
       <SlideToConfirm
         onConfirm={() => formRef.current?.requestSubmit()}
@@ -465,11 +402,8 @@ function LoginForm({
   );
 }
 
-/* ============================================================
-   Coche de validation live — surgit en « pop » élastique dès
-   qu'un champ devient valide. Purement décoratif (a11y : la
-   validation réelle reste portée par aria-invalid + erreurs).
-   ============================================================ */
+/* Purement décoratif : la validation accessible reste portée par
+   aria-invalid et les messages d'erreur. */
 
 function ValidCheck({ show }: { show: boolean }) {
   if (!show) return null;
@@ -483,20 +417,13 @@ function ValidCheck({ show }: { show: boolean }) {
   );
 }
 
-/* ============================================================
-   Panneau de marque (droite) — sobre. Aucune donnée inventée :
-   la phrase de l'instance (tagline) + des faits réels uniquement.
-   ============================================================ */
+/* Aucune donnée inventée : la tagline de l'instance et des faits réels uniquement. */
 
 function DecorativeAside() {
   const branding = useInstanceBranding();
   const t = useTranslations("login.aside");
 
-  const facts = [
-    t("facts.openSource"),
-    t("facts.license"),
-    t("facts.selfHosted"),
-  ];
+  const facts = [t("facts.openSource"), t("facts.license"), t("facts.selfHosted")];
 
   return (
     <aside
@@ -517,18 +444,12 @@ function DecorativeAside() {
         }}
       />
 
-      {/* Décor animé : aurora + orbes + particules. */}
       <AuroraLayer />
 
       <div className="relative flex h-full flex-col justify-between p-12">
-        <div
-          className="fx-rise flex items-center gap-2.5"
-          style={{ animationDelay: "0.1s" }}
-        >
+        <div className="fx-rise flex items-center gap-2.5" style={{ animationDelay: "0.1s" }}>
           <BrandMark size={34} logo={branding.logo} accent={branding.accent} />
-          <span className="text-[1.05rem] font-semibold text-text">
-            {branding.name}
-          </span>
+          <span className="text-[1.05rem] font-semibold text-text">{branding.name}</span>
         </div>
 
         <div>
@@ -548,11 +469,7 @@ function DecorativeAside() {
 
         <ul className="flex flex-wrap items-center gap-2">
           {facts.map((fact, i) => (
-            <li
-              key={fact}
-              className="fx-rise"
-              style={{ animationDelay: `${0.5 + i * 0.1}s` }}
-            >
+            <li key={fact} className="fx-rise" style={{ animationDelay: `${0.5 + i * 0.1}s` }}>
               <GlassChip variant="default" size="sm" className="fx-sheen">
                 {fact}
               </GlassChip>

@@ -4,10 +4,7 @@ import { useState, useTransition } from "react";
 
 import { createBookmark, deleteBookmark } from "@/app/actions/bookmarks";
 import { GlassButton } from "@/components/ui/glass-button";
-import {
-  BookmarkFilledIcon,
-  BookmarkIcon,
-} from "@/components/ui/icons";
+import { BookmarkFilledIcon, BookmarkIcon } from "@/components/ui/icons";
 
 interface BookmarkButtonProps {
   courseId: string;

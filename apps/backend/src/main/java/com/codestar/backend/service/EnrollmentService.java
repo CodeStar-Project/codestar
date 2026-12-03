@@ -10,13 +10,12 @@ import com.codestar.backend.model.EnrollmentId;
 import com.codestar.backend.repository.ICourseBlockRepository;
 import com.codestar.backend.repository.ICourseRepository;
 import com.codestar.backend.repository.IEnrollmentRepository;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
 import java.util.UUID;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class EnrollmentService {
@@ -25,7 +24,8 @@ public class EnrollmentService {
     private final ICourseRepository courses;
     private final ICourseBlockRepository blocks;
 
-    public EnrollmentService(IEnrollmentRepository enrollments, ICourseRepository courses, ICourseBlockRepository blocks) {
+    public EnrollmentService(
+            IEnrollmentRepository enrollments, ICourseRepository courses, ICourseBlockRepository blocks) {
         this.enrollments = enrollments;
         this.courses = courses;
         this.blocks = blocks;
@@ -33,8 +33,7 @@ public class EnrollmentService {
 
     @Transactional(readOnly = true)
     public List<EnrollmentDto> listMine(UUID userId) {
-        return enrollments.findByIdUserIdOrderByLastActivityAtDesc(userId)
-                .stream()
+        return enrollments.findByIdUserIdOrderByLastActivityAtDesc(userId).stream()
                 .map(EnrollmentService::toDto)
                 .toList();
     }
@@ -48,9 +47,8 @@ public class EnrollmentService {
         BigDecimal progress = request.getProgress().setScale(2, RoundingMode.HALF_UP);
 
         EnrollmentId id = new EnrollmentId(userId, courseId);
-        BigDecimal current = enrollments.findById(id)
-                .map(Enrollment::getProgress)
-                .orElse(BigDecimal.ZERO);
+        BigDecimal current =
+                enrollments.findById(id).map(Enrollment::getProgress).orElse(BigDecimal.ZERO);
         if (progress.compareTo(current) < 0) {
             throw ApiException.badRequest("progress cannot decrease");
         }
@@ -65,13 +63,13 @@ public class EnrollmentService {
             }
             validatedBlockId = block.getId();
         }
-        
+
         enrollments.upsertProgress(userId, courseId, progress, validatedBlockId);
 
-        Enrollment persisted = enrollments.findById(id)
+        Enrollment persisted = enrollments
+                .findById(id)
                 .orElseThrow(() -> new IllegalStateException(
-                        "Enrollment upsert succeeded but row not found for user=" + userId
-                                + " course=" + courseId));
+                        "Enrollment upsert succeeded but row not found for user=" + userId + " course=" + courseId));
 
         return toDto(persisted);
     }
@@ -84,7 +82,6 @@ public class EnrollmentService {
                 e.getLastBlockId(),
                 e.getStartedAt(),
                 e.getCompletedAt(),
-                e.getLastActivityAt()
-        );
+                e.getLastActivityAt());
     }
 }

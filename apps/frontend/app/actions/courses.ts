@@ -13,7 +13,6 @@ import type {
   UpdateCoursePayload,
 } from "@/lib/types";
 
-
 export interface CourseFilters {
   status?: string;
   category?: string;
@@ -35,11 +34,15 @@ function buildFilterQuery(filters: CourseFilters | undefined, all: boolean): str
 }
 
 export async function getPublishedCourses(filters?: CourseFilters): Promise<CourseSummary[]> {
-  return (await apiFetch<CourseSummary[]>(`/api/v1/courses${buildFilterQuery(filters, false)}`)) ?? [];
+  return (
+    (await apiFetch<CourseSummary[]>(`/api/v1/courses${buildFilterQuery(filters, false)}`)) ?? []
+  );
 }
 
 export async function getAllCourses(filters?: CourseFilters): Promise<CourseSummary[]> {
-  return (await apiFetch<CourseSummary[]>(`/api/v1/courses${buildFilterQuery(filters, true)}`)) ?? [];
+  return (
+    (await apiFetch<CourseSummary[]>(`/api/v1/courses${buildFilterQuery(filters, true)}`)) ?? []
+  );
 }
 
 export async function getMyAuthoredCourses(): Promise<CourseSummary[]> {
@@ -54,8 +57,7 @@ export async function getCourseBySlug(slug: string): Promise<Course | null> {
   try {
     return (await apiFetch<Course>(`/api/v1/courses/${slug}`)) ?? null;
   } catch (e) {
-    if (e instanceof ApiError && (e.status === 404 || e.status === 403))
-      return null;
+    if (e instanceof ApiError && (e.status === 404 || e.status === 403)) return null;
     throw e;
   }
 }
@@ -64,21 +66,24 @@ export async function getCoursePages(courseId: string): Promise<CoursePage[]> {
   return (await apiFetch<CoursePage[]>(`/api/v1/courses/${courseId}/pages`)) ?? [];
 }
 
-export async function saveCoursePages(courseId: string, pages: PageInput[]): Promise<{ ok: boolean; error?: string; pages?: CoursePage[] }> {
+export async function saveCoursePages(
+  courseId: string,
+  pages: PageInput[],
+): Promise<{ ok: boolean; error?: string; pages?: CoursePage[] }> {
   try {
-    const data = await apiFetch<CoursePage[]>(`/api/v1/courses/${courseId}/pages`,
-      {
-        method: "PUT",
-        body: { pages },
-      }
-    );
+    const data = await apiFetch<CoursePage[]>(`/api/v1/courses/${courseId}/pages`, {
+      method: "PUT",
+      body: { pages },
+    });
     return { ok: true, pages: data ?? [] };
   } catch (e) {
     return { ok: false, error: errMsg(e) };
   }
 }
 
-export async function exportCourse(id: string): Promise<{ ok: boolean; error?: string; data?: CourseExport }> {
+export async function exportCourse(
+  id: string,
+): Promise<{ ok: boolean; error?: string; data?: CourseExport }> {
   try {
     const data = await apiFetch<CourseExport>(`/api/v1/courses/${id}/export`);
     return { ok: true, data: data ?? undefined };
@@ -111,7 +116,10 @@ export async function createCourse(payload: CreateCoursePayload): Promise<Course
   }
 }
 
-export async function updateCourse(id: string, payload: UpdateCoursePayload): Promise<CourseMutationResult> {
+export async function updateCourse(
+  id: string,
+  payload: UpdateCoursePayload,
+): Promise<CourseMutationResult> {
   try {
     const course = await apiFetch<Course>(`/api/v1/courses/${id}`, {
       method: "PATCH",
@@ -123,7 +131,10 @@ export async function updateCourse(id: string, payload: UpdateCoursePayload): Pr
   }
 }
 
-export async function changeCourseStatus(id: string, status: CourseStatus): Promise<CourseMutationResult> {
+export async function changeCourseStatus(
+  id: string,
+  status: CourseStatus,
+): Promise<CourseMutationResult> {
   try {
     const course = await apiFetch<Course>(`/api/v1/courses/${id}/status`, {
       method: "POST",
@@ -144,7 +155,9 @@ export async function deleteCourse(id: string): Promise<{ ok: boolean; error?: s
   }
 }
 
-export async function duplicateCourse(id: string): Promise<{ ok: boolean; error?: string; course?: Course }> {
+export async function duplicateCourse(
+  id: string,
+): Promise<{ ok: boolean; error?: string; course?: Course }> {
   try {
     const course = await apiFetch<Course>(`/api/v1/courses/${id}/duplicate`, {
       method: "POST",

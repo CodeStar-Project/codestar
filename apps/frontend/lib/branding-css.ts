@@ -1,15 +1,8 @@
-/**
- * Maps branding (accent + theme tokens + font preset) onto the CSS custom
- * properties consumed by globals.css. Shared between the server RootLayout and
- * the client-side live preview so both stay in sync.
- */
-
 import { resolveFontPreset } from "./fonts";
 import type { InstanceBranding, ThemeTokens } from "./types";
 
 export type ResolvedTheme = "light" | "dark";
 
-/** The `--color-*-raw` variables for one light/dark token set. */
 export function themeTokensToVars(t: ThemeTokens): Record<string, string> {
   return {
     "--color-bg-base-raw": t.bgBase,
@@ -28,13 +21,12 @@ export function themeTokensToVars(t: ThemeTokens): Record<string, string> {
 }
 
 /**
- * Full set of CSS variables for a branding at a given resolved theme.
  * `--color-accent-soft-raw` is derived from the accent so custom accents keep
  * a matching soft tint.
  */
 export function brandingToCssVars(
   branding: InstanceBranding,
-  resolved: ResolvedTheme
+  resolved: ResolvedTheme,
 ): Record<string, string> {
   const tokens = branding.theme[resolved];
   const preset = resolveFontPreset(branding.fontPreset);
@@ -55,10 +47,9 @@ function varsToBlock(vars: Record<string, string>): string {
 }
 
 /**
- * CSS injected once in the document head so branding overrides globals.css for
- * BOTH themes. Using `[data-theme]` selectors (not inline styles) keeps the
- * client-side light/dark toggle working. `html`-prefixed selectors raise
- * specificity so this always wins over the stylesheet defaults.
+ * `[data-theme]` selectors (not inline styles) keep the client-side light/dark
+ * toggle working; the `html` prefix raises specificity so this wins over the
+ * stylesheet defaults.
  */
 export function brandingThemeCss(branding: InstanceBranding): string {
   const preset = resolveFontPreset(branding.fontPreset);

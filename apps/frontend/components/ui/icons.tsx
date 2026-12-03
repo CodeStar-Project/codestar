@@ -1,9 +1,3 @@
-/**
- * Mini icon set — SVG inline, stroke-based, style Lucide.
- * Évite d'ajouter `lucide-react` en v1. À étendre selon besoin.
- * Toutes les icônes : viewBox 24 24, stroke=currentColor, taille controlée par `size` prop.
- */
-
 import * as React from "react";
 
 interface IconProps extends React.SVGAttributes<SVGElement> {

@@ -1,7 +1,5 @@
 "use client";
 
-// Modal form to create a group (name, slug, date range).
-
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 
@@ -66,9 +64,7 @@ export function CreateGroupModal({ open, onClose, labels }: CreateGroupModalProp
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
       <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[color:var(--glass-bg)] p-6 shadow-2xl">
-        <h2 className="mb-5 text-lg font-semibold text-text">
-          {labels.title}
-        </h2>
+        <h2 className="mb-5 text-lg font-semibold text-text">{labels.title}</h2>
 
         <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-4">
           <GlassField label={labels.name} htmlFor="name">
@@ -102,12 +98,7 @@ export function CreateGroupModal({ open, onClose, labels }: CreateGroupModalProp
           {error && <p className="text-sm text-red-400">{error}</p>}
 
           <div className="mt-2 flex justify-end gap-2">
-            <GlassButton
-              type="button"
-              variant="ghost"
-              onClick={handleClose}
-              disabled={pending}
-            >
+            <GlassButton type="button" variant="ghost" onClick={handleClose} disabled={pending}>
               {labels.cancel}
             </GlassButton>
             <GlassButton type="submit" variant="primary" disabled={pending}>

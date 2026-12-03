@@ -27,9 +27,7 @@ export const ImageModule: BlockKindModule = {
           </div>
         )}
         {alt && (
-          <figcaption className="mt-2 text-center text-[0.82rem] text-muted">
-            {alt}
-          </figcaption>
+          <figcaption className="mt-2 text-center text-[0.82rem] text-muted">{alt}</figcaption>
         )}
       </figure>
     );

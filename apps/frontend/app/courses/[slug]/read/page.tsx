@@ -11,11 +11,7 @@ import { MobileToc } from "@/components/course/mobile-toc";
 import { StudentShell } from "@/components/course/student-shell";
 import { GlassButton } from "@/components/ui/glass-button";
 import { GlassCard, GlassCardContent } from "@/components/ui/glass-card";
-import {
-  ArrowRightIcon,
-  BookmarkIcon,
-  ChevronLeftIcon,
-} from "@/components/ui/icons";
+import { ArrowRightIcon, BookmarkIcon, ChevronLeftIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 interface PageProps {
@@ -30,7 +26,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return { title: course.title };
 }
 
-/** 1-based page number clamped to [1, total]. */
 function clampPage(raw: string | string[] | undefined, total: number): number {
   const v = Array.isArray(raw) ? raw[0] : raw;
   const n = Number.parseInt(v ?? "1", 10);
@@ -56,7 +51,7 @@ export default async function CourseReaderPage({ params, searchParams }: PagePro
     }));
 
   const total = pages.length;
-  const current = clampPage(sp.page, total); // 1-based
+  const current = clampPage(sp.page, total);
   const page = pages[current - 1];
   const pageBlocks = page?.blocks ?? [];
 
@@ -77,11 +72,7 @@ export default async function CourseReaderPage({ params, searchParams }: PagePro
           </Link>
         </GlassButton>
         <div className="flex flex-wrap items-center gap-2">
-          <MobileToc
-            blocks={pageBlocks}
-            label={t("toc")}
-            triggerLabel={t("tocMobile")}
-          />
+          <MobileToc blocks={pageBlocks} label={t("toc")} triggerLabel={t("tocMobile")} />
           <GlassButton asChild variant="ghost" size="sm">
             <Link href="/bookmarks">
               <BookmarkIcon size={14} />
@@ -112,12 +103,10 @@ export default async function CourseReaderPage({ params, searchParams }: PagePro
                             "flex items-center gap-2 rounded-[var(--r-sm)] px-2 py-1 text-[0.85rem] transition-colors",
                             active
                               ? "bg-[color:var(--color-accent-soft)] text-text"
-                              : "text-text-soft hover:bg-[color:var(--glass-bg)] hover:text-text"
+                              : "text-text-soft hover:bg-[color:var(--glass-bg)] hover:text-text",
                           )}
                         >
-                          <span className="font-mono text-[0.72rem] text-muted">
-                            {n}
-                          </span>
+                          <span className="font-mono text-[0.72rem] text-muted">{n}</span>
                           <span className="truncate">
                             {p.title?.trim() || `${t("pagesTitle")} ${n}`}
                           </span>
@@ -148,9 +137,7 @@ export default async function CourseReaderPage({ params, searchParams }: PagePro
               {course.title}
             </h1>
             {course.description && (
-              <p className="mt-3 max-w-2xl text-[1rem] text-text-soft">
-                {course.description}
-              </p>
+              <p className="mt-3 max-w-2xl text-[1rem] text-text-soft">{course.description}</p>
             )}
             {page?.title && (
               <h2 className="mt-5 font-display text-[clamp(1.3rem,2.4vw,1.9rem)] leading-tight text-text-soft">

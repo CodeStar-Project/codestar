@@ -1,31 +1,16 @@
 "use client";
 
-// Settings sections: identity, theme, hero/SEO, access, media, AI.
-
 import * as React from "react";
 import { useTranslations } from "next-intl";
 
 import { ImageUploader } from "@/components/block-kinds/image-uploader";
 import { BrandMark } from "@/components/brand-mark";
-import {
-  ColorField,
-  GlassToggle,
-  RangeField,
-} from "@/components/ui/glass-controls";
-import {
-  GlassField,
-  GlassInput,
-  GlassSelect,
-  GlassTextarea,
-} from "@/components/ui/glass-input";
+import { ColorField, GlassToggle, RangeField } from "@/components/ui/glass-controls";
+import { GlassField, GlassInput, GlassSelect, GlassTextarea } from "@/components/ui/glass-input";
 import { GlassChip } from "@/components/ui/glass-chip";
 import { ImageIcon, KeyIcon } from "@/components/ui/icons";
 import { FONT_PRESETS } from "@/lib/fonts";
-import type {
-  InstanceBranding,
-  InstanceSettings,
-  ThemeTokens,
-} from "@/lib/types";
+import type { InstanceBranding, InstanceSettings, ThemeTokens } from "@/lib/types";
 
 type ThemeMode = "light" | "dark";
 
@@ -42,9 +27,6 @@ export interface SettingsSectionProps {
   patch: (partial: Partial<InstanceSettings>) => void;
 }
 
-/* ===================== Identity ===================== */
-
-/** Small two-option segmented control. */
 function Segmented<T extends string>({
   value,
   options,
@@ -85,22 +67,17 @@ function Segmented<T extends string>({
 function LogoField({ branding, patch }: BrandingSectionProps) {
   const t = useTranslations("adminSettings.identity");
   const isImage = branding.logo.kind !== "preset";
-  const [mode, setMode] = React.useState<"preset" | "image">(
-    isImage ? "image" : "preset"
-  );
+  const [mode, setMode] = React.useState<"preset" | "image">(isImage ? "image" : "preset");
 
   return (
     <div className="w-full">
       <div className="mb-1.5 flex items-center justify-between gap-3">
-        <span className="text-[0.8rem] font-medium text-text-soft">
-          {t("logo")}
-        </span>
+        <span className="text-[0.8rem] font-medium text-text-soft">{t("logo")}</span>
         <Segmented
           ariaLabel={t("logo")}
           value={mode}
           onChange={(m) => {
             setMode(m);
-            // Switching back to preset restores a default glyph.
             if (m === "preset" && branding.logo.kind !== "preset") {
               patch({ logo: { kind: "preset", value: "star" } });
             }
@@ -116,9 +93,7 @@ function LogoField({ branding, patch }: BrandingSectionProps) {
         <GlassSelect
           id="b-logo"
           value={branding.logo.kind === "preset" ? branding.logo.value : "star"}
-          onChange={(e) =>
-            patch({ logo: { kind: "preset", value: e.target.value } })
-          }
+          onChange={(e) => patch({ logo: { kind: "preset", value: e.target.value } })}
         >
           {LOGO_PRESETS.map((p) => (
             <option key={p} value={p}>
@@ -209,8 +184,6 @@ export function IdentitySection({ branding, patch }: BrandingSectionProps) {
   );
 }
 
-/* ===================== Theme ===================== */
-
 const TOKEN_GROUPS: {
   group: "backgrounds" | "text" | "status";
   keys: (keyof ThemeTokens)[];
@@ -225,12 +198,7 @@ export interface ThemeSectionProps extends BrandingSectionProps {
   onMode: (m: ThemeMode) => void;
 }
 
-export function ThemeSection({
-  branding,
-  patch,
-  mode,
-  onMode,
-}: ThemeSectionProps) {
+export function ThemeSection({ branding, patch, mode, onMode }: ThemeSectionProps) {
   const t = useTranslations("adminSettings.theme");
   const tokens = branding.theme[mode];
 
@@ -291,8 +259,6 @@ export function ThemeSection({
   );
 }
 
-/* ===================== Hero & SEO ===================== */
-
 function CharCount({ value, max }: { value: string; max: number }) {
   return (
     <span className="font-mono text-[0.72rem] tabular-nums text-muted">
@@ -316,9 +282,7 @@ export function HeroSeoSection({ branding, patch }: BrandingSectionProps) {
           <GlassInput
             id="h-title"
             value={branding.heroTitle ?? ""}
-            onChange={(e) =>
-              patch({ heroTitle: e.target.value || null })
-            }
+            onChange={(e) => patch({ heroTitle: e.target.value || null })}
           />
         </GlassField>
         <GlassField label={t("heroSubtitle")} htmlFor="h-sub">
@@ -326,9 +290,7 @@ export function HeroSeoSection({ branding, patch }: BrandingSectionProps) {
             id="h-sub"
             rows={2}
             value={branding.heroSubtitle ?? ""}
-            onChange={(e) =>
-              patch({ heroSubtitle: e.target.value || null })
-            }
+            onChange={(e) => patch({ heroSubtitle: e.target.value || null })}
           />
         </GlassField>
         <GlassField label={t("heroCta")} htmlFor="h-cta">
@@ -376,20 +338,14 @@ export function HeroSeoSection({ branding, patch }: BrandingSectionProps) {
             rows={3}
             maxLength={180}
             value={metaDesc}
-            onChange={(e) =>
-              patch({ metaDescription: e.target.value || null })
-            }
+            onChange={(e) => patch({ metaDescription: e.target.value || null })}
           />
         </GlassField>
         <GlassField label={t("favicon")} htmlFor="m-favicon" helper={t("faviconHelper")}>
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-[var(--r-sm)] border border-[color:var(--glass-border)] bg-[color:var(--glass-bg-strong)]">
               {branding.favicon ? (
-                <img
-                  src={branding.favicon}
-                  alt=""
-                  className="h-7 w-7 object-contain"
-                />
+                <img src={branding.favicon} alt="" className="h-7 w-7 object-contain" />
               ) : (
                 <ImageIcon size={18} />
               )}
@@ -416,8 +372,6 @@ export function HeroSeoSection({ branding, patch }: BrandingSectionProps) {
   );
 }
 
-/* ===================== Access ===================== */
-
 export function AccessSection({ settings, patch }: SettingsSectionProps) {
   const t = useTranslations("adminSettings.access");
   return (
@@ -434,17 +388,11 @@ export function AccessSection({ settings, patch }: SettingsSectionProps) {
   );
 }
 
-/* ===================== Media ===================== */
-
 export function MediaSection({ settings, patch }: SettingsSectionProps) {
   const t = useTranslations("adminSettings.media");
   return (
     <div className="grid gap-5 sm:grid-cols-2">
-      <GlassField
-        label={t("userQuota")}
-        htmlFor="s-user-quota"
-        helper={t("userQuotaHelper")}
-      >
+      <GlassField label={t("userQuota")} htmlFor="s-user-quota" helper={t("userQuotaHelper")}>
         <div className="relative">
           <GlassInput
             id="s-user-quota"
@@ -452,9 +400,7 @@ export function MediaSection({ settings, patch }: SettingsSectionProps) {
             min={1}
             className="pr-12"
             value={settings.mediaUserQuotaMb}
-            onChange={(e) =>
-              patch({ mediaUserQuotaMb: Number(e.target.value) })
-            }
+            onChange={(e) => patch({ mediaUserQuotaMb: Number(e.target.value) })}
           />
           <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[0.8rem] text-muted">
             MB
@@ -473,9 +419,7 @@ export function MediaSection({ settings, patch }: SettingsSectionProps) {
             min={1}
             className="pr-12"
             value={settings.mediaInstanceQuotaMb}
-            onChange={(e) =>
-              patch({ mediaInstanceQuotaMb: Number(e.target.value) })
-            }
+            onChange={(e) => patch({ mediaInstanceQuotaMb: Number(e.target.value) })}
           />
           <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[0.8rem] text-muted">
             MB
@@ -486,19 +430,12 @@ export function MediaSection({ settings, patch }: SettingsSectionProps) {
   );
 }
 
-/* ===================== AI ===================== */
-
 export interface AiSectionProps extends SettingsSectionProps {
   apiKey: string;
   onApiKey: (v: string) => void;
 }
 
-export function AiSection({
-  settings,
-  patch,
-  apiKey,
-  onApiKey,
-}: AiSectionProps) {
+export function AiSection({ settings, patch, apiKey, onApiKey }: AiSectionProps) {
   const t = useTranslations("adminSettings.ai");
   return (
     <div className="space-y-5">
@@ -545,9 +482,7 @@ export function AiSection({
           id="ai-key"
           type="password"
           autoComplete="off"
-          placeholder={
-            settings.aiApiKeySet ? t("keyPlaceholderSet") : t("keyPlaceholder")
-          }
+          placeholder={settings.aiApiKeySet ? t("keyPlaceholderSet") : t("keyPlaceholder")}
           value={apiKey}
           onChange={(e) => onApiKey(e.target.value)}
         />

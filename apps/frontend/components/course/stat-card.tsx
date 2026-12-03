@@ -27,9 +27,7 @@ export function StatCard({ label, value, hint, icon, className }: StatCardProps)
             {label}
           </div>
         </div>
-        <div className="font-display text-[2.2rem] leading-tight text-text">
-          {value}
-        </div>
+        <div className="font-display text-[2.2rem] leading-tight text-text">{value}</div>
         {hint && <div className="text-[0.82rem] text-text-soft">{hint}</div>}
       </GlassCardContent>
     </GlassCard>

@@ -19,10 +19,7 @@ export default async function AiGeneratorPage() {
   return (
     <AdminShell>
       <AdminBreadcrumb
-        items={[
-          { label: t("breadcrumbAdmin"), href: "/admin" },
-          { label: t("title") },
-        ]}
+        items={[{ label: t("breadcrumbAdmin"), href: "/admin" }, { label: t("title") }]}
       />
       <PageHeader
         kicker={t("kicker")}

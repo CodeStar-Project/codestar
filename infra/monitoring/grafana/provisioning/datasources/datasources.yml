@@ -1,4 +1,3 @@
-# Grafana datasources — provisioned at startup, no manual clicking.
 apiVersion: 1
 
 datasources:

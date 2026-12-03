@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # ─────────────────────────────────────────────────────────────
-# Codestar — VPS bootstrap installer (day 0, run once).
+# Codestar: VPS bootstrap installer (day 0, run once).
 #
 # What it does:
 #   1. Installs Docker + compose plugin (if missing)
 #   2. Hardens the host (ufw firewall + fail2ban)
-#   3. Creates .env (random secrets + your answers) — never overwrites
+#   3. Creates .env (random secrets + your answers): never overwrites
 #      an existing .env, so your secrets and customization are safe
 #   4. Builds and starts the full stack behind Caddy (automatic HTTPS)
 #   5. Waits for health and prints the final URL
@@ -26,23 +26,19 @@
 # ─────────────────────────────────────────────────────────────
 set -euo pipefail
 
-# ── pretty logging ───────────────────────────────────────────
 c_blue=$'\033[1;34m'; c_green=$'\033[1;32m'; c_yellow=$'\033[1;33m'; c_red=$'\033[1;31m'; c_reset=$'\033[0m'
 log()  { printf '%s==>%s %s\n' "$c_blue"  "$c_reset" "$*"; }
 ok()   { printf '%s✓%s %s\n'  "$c_green" "$c_reset" "$*"; }
 warn() { printf '%s!%s %s\n'  "$c_yellow" "$c_reset" "$*"; }
 err()  { printf '%s✗%s %s\n'  "$c_red"   "$c_reset" "$*" >&2; }
 
-# Run from the repo root (directory of this script).
 cd "$(dirname "$0")"
 
-# ── privilege handling ───────────────────────────────────────
 if [ "$(id -u)" -eq 0 ]; then SUDO=""; else SUDO="sudo"; fi
 if [ -n "$SUDO" ] && ! command -v sudo >/dev/null 2>&1; then
   err "Please run as root (sudo not available)."; exit 1
 fi
 
-# ── helpers ──────────────────────────────────────────────────
 # ask VARNAME "prompt" [secret] [default]
 # Uses an existing environment value if set; otherwise prompts (TTY required).
 ask() {
@@ -53,16 +49,18 @@ ask() {
     err "Missing required value '$__var' and no TTY to prompt."; exit 1
   fi
   if [ "$__secret" = "secret" ]; then
+    # shellcheck disable=SC2229 # reads into the variable *named* by $__var
     read -rsp "$__prompt: " "$__var"; echo
   else
     local __hint=""; [ -n "$__default" ] && __hint=" [$__default]"
+    # shellcheck disable=SC2229 # reads into the variable *named* by $__var
     read -rp "$__prompt$__hint: " "$__var"
     if [ -z "${!__var}" ] && [ -n "$__default" ]; then printf -v "$__var" '%s' "$__default"; fi
   fi
   return 0
 }
 
-# set_env KEY VALUE [file]  — replace or append KEY=VALUE (literal, no sed pitfalls)
+# set_env KEY VALUE [file]: replace or append KEY=VALUE (literal, no sed pitfalls)
 set_env() {
   local key="$1" val="$2" file="${3:-.env}"
   if grep -qE "^${key}=" "$file" 2>/dev/null; then
@@ -73,7 +71,6 @@ set_env() {
 
 rand_hex() { openssl rand -hex "$1"; }
 
-# wait_healthy CONTAINER [tries]
 wait_healthy() {
   local name="$1" tries="${2:-60}" status
   for _ in $(seq 1 "$tries"); do
@@ -86,7 +83,6 @@ wait_healthy() {
   return 1
 }
 
-# ── 1. Docker ────────────────────────────────────────────────
 log "Checking Docker…"
 if ! command -v docker >/dev/null 2>&1; then
   log "Docker not found — installing via get.docker.com"
@@ -99,7 +95,6 @@ if ! docker compose version >/dev/null 2>&1; then
   err "Docker Compose v2 plugin missing. Install 'docker-compose-plugin' and re-run."; exit 1
 fi
 
-# ── 2. Host hardening (firewall + fail2ban) ──────────────────
 log "Hardening host (ufw + fail2ban)…"
 if command -v apt-get >/dev/null 2>&1; then
   $SUDO apt-get update -qq
@@ -118,7 +113,6 @@ else
   warn "Non-apt system: skipping ufw/fail2ban (configure your firewall manually)."
 fi
 
-# ── 3. .env ──────────────────────────────────────────────────
 if [ -f .env ]; then
   ok "Existing .env found — reusing it (no secrets overwritten)."
   DOMAIN="$(grep -E '^DOMAIN=' .env | head -1 | cut -d= -f2- || true)"
@@ -139,7 +133,7 @@ else
   set_env DB_USER     "codestar"
   set_env DB_NAME     "codestardb"
   set_env DB_PASSWORD "$(rand_hex 24)"
-  set_env JWT_SECRET  "$(rand_hex 48)"          # 96 hex chars (>= 64 required)
+  set_env JWT_SECRET  "$(rand_hex 48)"
   set_env SITE_URL    "https://${DOMAIN}"
   set_env DOMAIN      "${DOMAIN}"
   set_env SIGNUP_OPEN "${SIGNUP_OPEN}"
@@ -150,11 +144,9 @@ else
   ok ".env created (random DB_PASSWORD & JWT_SECRET generated)"
 fi
 
-# ── 4. Build & start ─────────────────────────────────────────
 log "Building and starting the stack (this can take a few minutes)…"
 $SUDO docker compose -f docker-compose.yml -f docker-compose.prod.yml up --build -d
 
-# ── 5. Wait for health ───────────────────────────────────────
 log "Waiting for the backend to become healthy…"
 if wait_healthy codestar-backend 60; then
   ok "Backend healthy"

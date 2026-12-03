@@ -19,9 +19,6 @@ function jwtSecretKey(): Uint8Array {
   return (_jwtSecretKey ??= new TextEncoder().encode(requireEnv("JWT_SECRET")));
 }
 
-/**
- * Verifies the JWT signature against the shared backend secret and rejects disallowed algorithms 
- */
 async function verifyToken(token: string): Promise<"valid" | "expired" | "invalid"> {
   const key = jwtSecretKey();
   try {
@@ -40,9 +37,7 @@ const PUBLIC_EXACT = new Set(["/"]);
 
 function isPublic(pathname: string): boolean {
   if (PUBLIC_EXACT.has(pathname)) return true;
-  return PUBLIC_PREFIXES.some(
-    (p) => pathname === p || pathname.startsWith(`${p}/`)
-  );
+  return PUBLIC_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
 
 function isOnLogin(pathname: string): boolean {
@@ -81,10 +76,7 @@ export async function proxy(req: NextRequest) {
   }
 
   if (tokenExpired) {
-    if (
-      isOnLogin(pathname) &&
-      req.nextUrl.searchParams.get("expired") !== "1"
-    ) {
+    if (isOnLogin(pathname) && req.nextUrl.searchParams.get("expired") !== "1") {
       const url = req.nextUrl.clone();
       url.searchParams.set("expired", "1");
       return clearAuthCookie(NextResponse.redirect(url));

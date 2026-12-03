@@ -1,0 +1,9 @@
+# Formatting-only commits, skipped by `git blame` (GitHub does it
+# automatically; locally: git config blame.ignoreRevsFile .git-blame-ignore-revs)
+
+# style(frontend): format with Prettier
+3f867cea6e0115d98c5a517cb9bd70377154ad2c
+# style(backend): format Java with Spotless (palantir-java-format)
+ee42653b515df060e32434ce6a044ffdc73abcc1
+# style(frontend): set Prettier printWidth to 100 and reformat
+8e369b816bf3eecb8231277a426dbd53f92db6be

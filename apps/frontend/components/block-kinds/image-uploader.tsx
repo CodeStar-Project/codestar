@@ -8,7 +8,6 @@ import { UploadIcon } from "@/components/ui/icons";
 
 const ACCEPT = "image/png,image/jpeg,image/webp,image/gif";
 
-/** Client island: pick a file → upload → hand back the served URL. */
 export function ImageUploader({
   onUploaded,
   label,
@@ -41,13 +40,7 @@ export function ImageUploader({
 
   return (
     <div className="space-y-1">
-      <input
-        ref={fileRef}
-        type="file"
-        accept={ACCEPT}
-        className="hidden"
-        onChange={onFile}
-      />
+      <input ref={fileRef} type="file" accept={ACCEPT} className="hidden" onChange={onFile} />
       <GlassButton
         type="button"
         variant="glass"

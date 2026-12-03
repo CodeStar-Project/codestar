@@ -3,9 +3,8 @@ package com.codestar.backend.security;
 import com.codestar.backend.model.GroupMemberRole;
 import com.codestar.backend.model.Role;
 import com.codestar.backend.repository.IGroupMembershipRepository;
-import org.springframework.stereotype.Service;
-
 import java.util.UUID;
+import org.springframework.stereotype.Service;
 
 /**
  * Permission helper exposed to {@code @PreAuthorize} SpEL expressions.

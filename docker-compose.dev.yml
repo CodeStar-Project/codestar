@@ -1,5 +1,5 @@
 # Usage: docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
-# Backend hot-reload (faster): run natively instead — `.\apps\backend\mvnw.cmd spring-boot:run`.
+# Backend hot-reload (faster): run natively instead: `.\apps\backend\mvnw.cmd spring-boot:run`.
 services:
   postgres:
     ports:

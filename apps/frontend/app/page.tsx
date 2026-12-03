@@ -16,14 +16,12 @@ import { ArrowRightIcon, SparklesIcon, StarIcon } from "@/components/ui/icons";
 const CODESTAR_REPO = "https://github.com/CodeStar-Project";
 
 /**
- * Landing publique — une seule vue, volontairement non défilable (`h-[100dvh]`
- * + `overflow-hidden`). Parti pris : sobre mais impactant. Aucune donnée
- * inventée (pas de note moyenne, pas de nombre d'apprenants). On ne montre que
- * la phrase de l'instance (tagline) et des faits réels et vérifiables.
+ * Volontairement non défilable. Aucune donnée inventée (pas de note moyenne,
+ * pas de nombre d'apprenants) : seulement la tagline de l'instance et des faits
+ * réels et vérifiables.
  */
 export default async function HomePage() {
   const me = await getMe();
-  // Un utilisateur authentifié ne voit jamais la landing — on l'aiguille.
   if (me) redirect("/dashboard");
 
   const [tInstance, tLanding, tNav, tFooter, branding] = await Promise.all([
@@ -47,11 +45,7 @@ export default async function HomePage() {
 
   return (
     <div className="flex h-[100dvh] flex-col overflow-hidden">
-      {/* Décor animé plein écran (aurora + orbes + particules), derrière tout. */}
-      <div
-        aria-hidden
-        className="pointer-events-none fixed inset-0 -z-[5] overflow-hidden"
-      >
+      <div aria-hidden className="pointer-events-none fixed inset-0 -z-[5] overflow-hidden">
         <AuroraLayer />
       </div>
 
@@ -61,7 +55,6 @@ export default async function HomePage() {
         id="main"
         className="relative flex flex-1 flex-col items-center justify-center px-6 py-6 text-center"
       >
-        {/* Eyebrow : LA phrase — tagline de l'instance (settings). */}
         <GlassChip
           variant="accent"
           size="lg"
@@ -91,12 +84,7 @@ export default async function HomePage() {
           style={{ animationDelay: "0.45s" }}
         >
           <Magnetic>
-            <GlassButton
-              asChild
-              variant="primary"
-              size="lg"
-              className="fx-cta-glow fx-sheen"
-            >
+            <GlassButton asChild variant="primary" size="lg" className="fx-cta-glow fx-sheen">
               <Link href="/login?mode=signup">
                 <SparklesIcon size={16} />
                 {heroCta}
@@ -111,14 +99,9 @@ export default async function HomePage() {
           </Magnetic>
         </div>
 
-        {/* Faits réels uniquement — vérifiables dans le dépôt / la licence. */}
         <ul className="mt-12 flex flex-wrap items-center justify-center gap-2">
           {facts.map((fact, i) => (
-            <li
-              key={fact}
-              className="fx-rise"
-              style={{ animationDelay: `${0.6 + i * 0.1}s` }}
-            >
+            <li key={fact} className="fx-rise" style={{ animationDelay: `${0.6 + i * 0.1}s` }}>
               <GlassChip variant="default" size="md" className="fx-sheen">
                 {fact}
               </GlassChip>
@@ -127,11 +110,7 @@ export default async function HomePage() {
         </ul>
       </main>
 
-      {/*
-        Footer slim — reste dans le viewport (pas de scroll).
-        La mention « Built on Codestar » est figée par la licence GPLv3 :
-        ne pas la masquer ni la retirer.
-      */}
+      {/* La mention « Built on Codestar » est figée par la licence : ne pas la masquer ni la retirer. */}
       <footer className="shrink-0 border-t border-[color:var(--glass-border)]">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-3 md:px-8">
           <LocaleSwitcher />
@@ -144,8 +123,7 @@ export default async function HomePage() {
           >
             <BrandMark size={14} />
             <span>
-              {tFooter("builtOn")}{" "}
-              <span className="font-semibold text-text">Codestar</span>
+              {tFooter("builtOn")} <span className="font-semibold text-text">Codestar</span>
             </span>
           </a>
         </div>

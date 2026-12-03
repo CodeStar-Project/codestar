@@ -10,5 +10,4 @@ public record GroupMemberDto(
         String globalRole,
         String roleInGroup,
         OffsetDateTime joinedAt,
-        OffsetDateTime disabledAt
-) {}
+        OffsetDateTime disabledAt) {}

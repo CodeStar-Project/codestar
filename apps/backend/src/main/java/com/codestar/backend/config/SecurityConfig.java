@@ -2,6 +2,7 @@ package com.codestar.backend.config;
 
 import com.codestar.backend.security.ApiSecurityExceptionHandler;
 import com.codestar.backend.security.JwtAuthenticationFilter;
+import java.util.List;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -17,8 +18,6 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
-import java.util.List;
-
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
@@ -29,7 +28,10 @@ public class SecurityConfig {
 
     private final List<String> allowedOrigins;
 
-    public SecurityConfig(JwtAuthenticationFilter jwtFilter, ApiSecurityExceptionHandler securityExceptionHandler, CorsProperties corsProperties) {
+    public SecurityConfig(
+            JwtAuthenticationFilter jwtFilter,
+            ApiSecurityExceptionHandler securityExceptionHandler,
+            CorsProperties corsProperties) {
         this.jwtFilter = jwtFilter;
         this.securityExceptionHandler = securityExceptionHandler;
         this.allowedOrigins = corsProperties.allowedOrigins();
@@ -37,35 +39,31 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        http
-            .cors(cors -> cors.configurationSource(corsSource()))
-            .csrf(csrf -> csrf.disable())
-            .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-            .authorizeHttpRequests(auth -> auth
-                    .requestMatchers(HttpMethod.POST,
-                            "/api/v1/auth/login",
-                            "/api/v1/auth/register").permitAll()
-                    .requestMatchers(HttpMethod.GET,
-                            "/api/v1/settings/branding").permitAll()
-                    .requestMatchers(HttpMethod.GET,
-                            "/api/v1/media/**").permitAll()
-                    // actuator: health probes + info + Prometheus scrape.
-                    // Not internet-facing (backend runs on loopback + internal network).
-                    .requestMatchers(HttpMethod.GET,
-                            "/actuator/health",
-                            "/actuator/health/**",
-                            "/actuator/info",
-                            "/actuator/prometheus").permitAll()
-                    // swagger / OpenAPI
-                    .requestMatchers(
-                            "/v3/api-docs/**",
-                            "/swagger-ui/**",
-                            "/swagger-ui.html").permitAll()
-                    .anyRequest().authenticated())
-            .exceptionHandling(ex -> ex
-                    .authenticationEntryPoint(securityExceptionHandler)
-                    .accessDeniedHandler(securityExceptionHandler))
-            .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
+        http.cors(cors -> cors.configurationSource(corsSource()))
+                .csrf(csrf -> csrf.disable())
+                .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .authorizeHttpRequests(
+                        auth -> auth.requestMatchers(HttpMethod.POST, "/api/v1/auth/login", "/api/v1/auth/register")
+                                .permitAll()
+                                .requestMatchers(HttpMethod.GET, "/api/v1/settings/branding")
+                                .permitAll()
+                                .requestMatchers(HttpMethod.GET, "/api/v1/media/**")
+                                .permitAll()
+                                // Not internet-facing (backend runs on loopback + internal network).
+                                .requestMatchers(
+                                        HttpMethod.GET,
+                                        "/actuator/health",
+                                        "/actuator/health/**",
+                                        "/actuator/info",
+                                        "/actuator/prometheus")
+                                .permitAll()
+                                .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html")
+                                .permitAll()
+                                .anyRequest()
+                                .authenticated())
+                .exceptionHandling(ex -> ex.authenticationEntryPoint(securityExceptionHandler)
+                        .accessDeniedHandler(securityExceptionHandler))
+                .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }

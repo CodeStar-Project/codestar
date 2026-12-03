@@ -1,7 +1,7 @@
 package com.codestar.backend.service;
 
-import com.codestar.backend.dto.group.UpdateCurriculumRequestDto;
 import com.codestar.backend.dto.course.CourseSummaryDto;
+import com.codestar.backend.dto.group.UpdateCurriculumRequestDto;
 import com.codestar.backend.exception.ApiException;
 import com.codestar.backend.model.Course;
 import com.codestar.backend.model.GroupCurriculum;
@@ -9,14 +9,13 @@ import com.codestar.backend.model.GroupCurriculumId;
 import com.codestar.backend.repository.ICourseRepository;
 import com.codestar.backend.repository.IGroupCurriculumRepository;
 import com.codestar.backend.repository.IGroupRepository;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class GroupCurriculumService {
@@ -26,7 +25,11 @@ public class GroupCurriculumService {
     private final ICourseRepository courses;
     private final AuditLogger audit;
 
-    public GroupCurriculumService(IGroupCurriculumRepository curriculum, IGroupRepository groups, ICourseRepository courses, AuditLogger audit) {
+    public GroupCurriculumService(
+            IGroupCurriculumRepository curriculum,
+            IGroupRepository groups,
+            ICourseRepository courses,
+            AuditLogger audit) {
         this.curriculum = curriculum;
         this.groups = groups;
         this.courses = courses;
@@ -76,17 +79,26 @@ public class GroupCurriculumService {
                 .map(courseId -> new GroupCurriculum(new GroupCurriculumId(groupId, courseId)))
                 .toList();
         curriculum.saveAll(rows);
-        audit.event("group.curriculum_replace").field("groupId", groupId).field("courses", rows.size()).log();
+        audit.event("group.curriculum_replace")
+                .field("groupId", groupId)
+                .field("courses", rows.size())
+                .log();
 
         return getCurriculum(groupId);
     }
 
     private static CourseSummaryDto toSummary(Course c) {
         return new CourseSummaryDto(
-                c.getId(), c.getSlug(), c.getTitle(), c.getDescription(),
-                c.getCategory(), c.getLevel(),
+                c.getId(),
+                c.getSlug(),
+                c.getTitle(),
+                c.getDescription(),
+                c.getCategory(),
+                c.getLevel(),
                 c.getStatus() != null ? c.getStatus().name() : null,
                 c.getAuthor() != null ? c.getAuthor().getDisplayName() : null,
-                c.getCreatedAt(), c.getUpdatedAt(), c.getPublishedAt());
+                c.getCreatedAt(),
+                c.getUpdatedAt(),
+                c.getPublishedAt());
     }
 }

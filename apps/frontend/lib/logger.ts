@@ -3,7 +3,6 @@ import "server-only";
 import pino from "pino";
 import { ecsFormat } from "@elastic/ecs-pino-format";
 
-
 const isProd = process.env.NODE_ENV === "production";
 const pretty = !isProd && process.env.LOG_PRETTY !== "false";
 
@@ -15,20 +14,37 @@ const layout = isProd
       serializers: { err: pino.stdSerializers.err },
     };
 
-// Pass thrown errors under the `err` key — pino's serializer (and ECS) map it to a full structured
+// Pass thrown errors under the `err` key: pino's serializer (and ECS) map it to a full structured
 // stack. Any other key drops the non-enumerable Error fields (message/stack), logging `{}`.
 const root = pino({
   level: process.env.LOG_LEVEL ?? (isProd ? "info" : "debug"),
   ...layout,
   redact: {
     paths: [
-      "authorization", "cookie", "token", "accessToken", "password", "secret", "email",
-      "*.authorization", "*.cookie", "*.token", "*.accessToken", "*.password", "*.secret", "*.email",
+      "authorization",
+      "cookie",
+      "token",
+      "accessToken",
+      "password",
+      "secret",
+      "email",
+      "*.authorization",
+      "*.cookie",
+      "*.token",
+      "*.accessToken",
+      "*.password",
+      "*.secret",
+      "*.email",
     ],
     censor: "[redacted]",
   },
   ...(pretty
-    ? { transport: { target: "pino-pretty", options: { colorize: true, translateTime: "SYS:standard" } } }
+    ? {
+        transport: {
+          target: "pino-pretty",
+          options: { colorize: true, translateTime: "SYS:standard" },
+        },
+      }
     : {}),
 });
 

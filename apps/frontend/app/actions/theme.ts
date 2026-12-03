@@ -1,8 +1,7 @@
 "use server";
 
 /**
- * Persist the chosen theme via `THEME_COOKIE` (non-httpOnly so the inline
- * <ThemeScript> can read it). Mirrors `actions/locale.ts`.
+ * Non-httpOnly so the inline <ThemeScript> can read the cookie.
  */
 
 import { cookies } from "next/headers";
@@ -15,7 +14,7 @@ export async function setThemeAction(value: string) {
   const cookieStore = await cookies();
   cookieStore.set(THEME_COOKIE, value, {
     path: "/",
-    maxAge: 60 * 60 * 24 * 365, // 1 year
+    maxAge: 60 * 60 * 24 * 365,
     sameSite: "lax",
     httpOnly: false,
   });

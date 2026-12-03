@@ -1,8 +1,3 @@
-/**
- * Logo / mark de l'instance — étoile par défaut.
- * Le logo (preset ou image téléversée) et l'accent proviennent du branding (Settings).
- */
-
 import * as React from "react";
 
 import { DEFAULT_INSTANCE } from "@/lib/instance";
@@ -14,7 +9,6 @@ interface BrandMarkProps {
   accent?: string;
   /** Full logo descriptor; when kind !== "preset", `value` is an image URL. */
   logo?: { kind: string; value: string };
-  /** Legacy: preset name when no `logo` object is provided. */
   preset?: LogoPreset;
   className?: string;
 }
@@ -33,9 +27,7 @@ export function BrandMark({
   preset,
   className,
 }: BrandMarkProps) {
-  // Uploaded / URL logo wins over presets.
-  const imageSrc =
-    logo && logo.kind !== "preset" && logo.value ? logo.value : null;
+  const imageSrc = logo && logo.kind !== "preset" && logo.value ? logo.value : null;
 
   if (imageSrc) {
     return (
@@ -88,13 +80,7 @@ export function BrandMark({
   }
 
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      className={className}
-      aria-hidden
-    >
+    <svg width={size} height={size} viewBox="0 0 24 24" className={className} aria-hidden>
       <defs>
         <linearGradient id={gradientID} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor={accent} />

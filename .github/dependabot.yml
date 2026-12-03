@@ -1,7 +1,6 @@
 version: 2
 
 updates:
-  # ── Backend (Maven) ──────────────────────────────────────
   - package-ecosystem: maven
     directory: /apps/backend
     schedule:
@@ -12,7 +11,6 @@ updates:
       backend-minor-patch:
         update-types: [minor, patch]
 
-  # ── Frontend (npm/pnpm) ──────────────────────────────────
   - package-ecosystem: npm
     directory: /apps/frontend
     schedule:
@@ -23,10 +21,8 @@ updates:
       frontend-minor-patch:
         update-types: [minor, patch]
     ignore:
-      # Next.js is an internal fork — never auto-bump (see apps/frontend/AGENTS.md)
       - dependency-name: next
 
-  # ── Docker base images ───────────────────────────────────
   - package-ecosystem: docker
     directory: /apps/backend
     schedule:
@@ -38,7 +34,21 @@ updates:
       interval: weekly
     labels: [dependencies, docker]
 
-  # ── GitHub Actions ───────────────────────────────────────
+  # Covers docker-compose.yml and its overlays (docker-compose.*.yml).
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: weekly
+    labels: [dependencies, docker]
+    groups:
+      monitoring:
+        patterns: ["prom/*", "grafana/*", "*cadvisor*"]
+    ignore:
+      # A Postgres major waits until the Flyway version managed by Spring Boot
+      # verifies it (Flyway logs a warning on an unverified major).
+      - dependency-name: postgres
+        update-types: [version-update:semver-major]
+
   - package-ecosystem: github-actions
     directory: /
     schedule:

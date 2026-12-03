@@ -1,14 +1,12 @@
-ARG PNPM_VERSION=9.15.0
+ARG PNPM_VERSION=12.26.0
 
-# Install dependencies
 FROM node:26-alpine AS deps
 ARG PNPM_VERSION
 WORKDIR /app
 RUN npm install -g pnpm@${PNPM_VERSION}
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 
-# Build
 FROM node:26-alpine AS build
 ARG PNPM_VERSION
 WORKDIR /app
@@ -26,7 +24,6 @@ ENV SITE_URL=$SITE_URL
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN pnpm build
 
-# Runtime (standalone)
 FROM node:26-alpine AS runtime
 WORKDIR /app
 ENV NODE_ENV=production

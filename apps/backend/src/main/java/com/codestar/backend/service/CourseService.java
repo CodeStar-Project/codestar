@@ -12,25 +12,24 @@ import com.codestar.backend.repository.ICourseRepository;
 import com.codestar.backend.repository.IUserRepository;
 import com.codestar.backend.security.AuthenticatedUser;
 import com.codestar.backend.security.CoursePermissionService;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.data.jpa.domain.Specification;
-
-import java.util.ArrayList;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
+import org.springframework.data.jpa.domain.Specification;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class CourseService {
 
     private static final Set<String> ALLOWED_LEVELS = Set.of("BEGINNER", "INTERMEDIATE", "ADVANCED");
-    private static final Set<String> ALLOWED_BLOCK_KINDS = EnumSet.allOf(CourseBlockType.class)
-            .stream().map(Enum::name).collect(Collectors.toUnmodifiableSet());
+    private static final Set<String> ALLOWED_BLOCK_KINDS =
+            EnumSet.allOf(CourseBlockType.class).stream().map(Enum::name).collect(Collectors.toUnmodifiableSet());
     private static final int MAX_PAGES = 200;
     private static final int MAX_BLOCKS_PER_PAGE = 200;
 
@@ -41,7 +40,13 @@ public class CourseService {
     private final BlockPayloadValidator blockPayloadValidator;
     private final AuditLogger audit;
 
-    public CourseService(ICourseRepository courseRepository, ICoursePageRepository pageRepository, IUserRepository userRepository, CoursePermissionService coursePermissions, BlockPayloadValidator blockPayloadValidator, AuditLogger audit) {
+    public CourseService(
+            ICourseRepository courseRepository,
+            ICoursePageRepository pageRepository,
+            IUserRepository userRepository,
+            CoursePermissionService coursePermissions,
+            BlockPayloadValidator blockPayloadValidator,
+            AuditLogger audit) {
         this.courseRepository = courseRepository;
         this.pageRepository = pageRepository;
         this.userRepository = userRepository;
@@ -52,20 +57,17 @@ public class CourseService {
 
     @Transactional(readOnly = true)
     public List<CourseSummaryDto> getAllPublishedCourses() {
-        return courseRepository.findByStatus(CourseStatus.PUBLISHED)
-                .stream()
+        return courseRepository.findByStatus(CourseStatus.PUBLISHED).stream()
                 .map(CourseService::toSummaryDto)
                 .collect(Collectors.toList());
     }
 
     @Transactional(readOnly = true)
     public List<CourseSummaryDto> getAllCourses() {
-        return courseRepository.findAll()
-                .stream()
+        return courseRepository.findAll().stream()
                 .map(CourseService::toSummaryDto)
                 .collect(Collectors.toList());
     }
-
 
     @Transactional(readOnly = true)
     public List<CourseSummaryDto> searchCourses(CourseSearchFilters filters, boolean includeAll) {
@@ -80,8 +82,7 @@ public class CourseService {
                 CourseSpecifications.byCategory(filters.category()),
                 CourseSpecifications.byLevel(filters.level()),
                 CourseSpecifications.byAuthorId(filters.authorId()),
-                CourseSpecifications.byQuery(filters.q())
-        );
+                CourseSpecifications.byQuery(filters.q()));
         return courseRepository.findAll(spec).stream()
                 .map(CourseService::toSummaryDto)
                 .collect(Collectors.toList());
@@ -91,29 +92,28 @@ public class CourseService {
 
     @Transactional(readOnly = true)
     public List<CourseSummaryDto> getCoursesAuthoredBy(UUID authorId) {
-        return courseRepository.findByAuthorId(authorId)
-                .stream()
+        return courseRepository.findByAuthorId(authorId).stream()
                 .map(CourseService::toSummaryDto)
                 .collect(Collectors.toList());
     }
 
     @Transactional(readOnly = true)
     public List<CoursePageDto> getPages(UUID courseId, AuthenticatedUser principal) {
-        Course course = courseRepository.findById(courseId)
+        Course course = courseRepository
+                .findById(courseId)
                 .orElseThrow(() -> ApiException.notFound("Course not found: " + courseId));
         if (!coursePermissions.canReadCourse(principal, course)) {
             throw ApiException.notFound("Course not found: " + courseId);
         }
-        return pageRepository.findByCourseIdOrderByOrderIndexAsc(courseId)
-                .stream()
+        return pageRepository.findByCourseIdOrderByOrderIndexAsc(courseId).stream()
                 .map(this::toPageDto)
                 .collect(Collectors.toList());
     }
 
     @Transactional(readOnly = true)
     public CourseDto getCourseBySlug(String slug, AuthenticatedUser principal) {
-        Course course = courseRepository.findBySlug(slug)
-                .orElseThrow(() -> ApiException.notFound("Course not found: " + slug));
+        Course course =
+                courseRepository.findBySlug(slug).orElseThrow(() -> ApiException.notFound("Course not found: " + slug));
         if (!coursePermissions.canReadCourse(principal, course)) {
             throw ApiException.notFound("Course not found: " + slug);
         }
@@ -122,10 +122,11 @@ public class CourseService {
 
     @Transactional
     public CourseDto duplicateCourse(UUID sourceId, UUID newAuthorId) {
-        Course source = courseRepository.findById(sourceId)
+        Course source = courseRepository
+                .findById(sourceId)
                 .orElseThrow(() -> ApiException.notFound("Course not found: " + sourceId));
-        User newAuthor = userRepository.findById(newAuthorId)
-                .orElseThrow(() -> ApiException.unauthorized("User not found"));
+        User newAuthor =
+                userRepository.findById(newAuthorId).orElseThrow(() -> ApiException.unauthorized("User not found"));
 
         Course copy = new Course();
         copy.setTitle(source.getTitle() + " (copy)");
@@ -186,8 +187,7 @@ public class CourseService {
             throw ApiException.conflict("Slug already used: " + request.getSlug());
         }
 
-        User author = userRepository.findById(authorId)
-                .orElseThrow(() -> ApiException.unauthorized("User not found"));
+        User author = userRepository.findById(authorId).orElseThrow(() -> ApiException.unauthorized("User not found"));
 
         String level = request.getLevel() != null ? request.getLevel() : "BEGINNER";
         if (!ALLOWED_LEVELS.contains(level)) {
@@ -204,23 +204,24 @@ public class CourseService {
         course.setStatus(CourseStatus.DRAFT);
 
         Course saved = courseRepository.save(course);
-        audit.event("course.create").field("courseId", saved.getId()).field("slug", saved.getSlug()).field("authorId", authorId).log();
+        audit.event("course.create")
+                .field("courseId", saved.getId())
+                .field("slug", saved.getSlug())
+                .field("authorId", authorId)
+                .log();
         return toDto(saved);
     }
 
     @Transactional
     public CourseDto updateCourse(UUID id, UpdateCourseRequestDto request) {
-        Course course = courseRepository.findById(id)
-                .orElseThrow(() -> ApiException.notFound("Course not found: " + id));
+        Course course =
+                courseRepository.findById(id).orElseThrow(() -> ApiException.notFound("Course not found: " + id));
 
-        if (request.getTitle() != null) 
-            course.setTitle(request.getTitle());
+        if (request.getTitle() != null) course.setTitle(request.getTitle());
 
-        if (request.getDescription() != null) 
-            course.setDescription(request.getDescription());
+        if (request.getDescription() != null) course.setDescription(request.getDescription());
 
-        if (request.getCategory() != null) 
-            course.setCategory(request.getCategory());
+        if (request.getCategory() != null) course.setCategory(request.getCategory());
 
         if (request.getLevel() != null) {
             if (!ALLOWED_LEVELS.contains(request.getLevel())) {
@@ -238,8 +239,8 @@ public class CourseService {
     public CourseDto changeStatus(UUID id, String newStatusRaw) {
         CourseStatus newStatus = parseStatus(newStatusRaw);
 
-        Course course = courseRepository.findById(id)
-                .orElseThrow(() -> ApiException.notFound("Course not found: " + id));
+        Course course =
+                courseRepository.findById(id).orElseThrow(() -> ApiException.notFound("Course not found: " + id));
 
         CourseStatus oldStatus = course.getStatus();
         if (newStatus == oldStatus) {
@@ -264,14 +265,18 @@ public class CourseService {
         }
 
         Course saved = courseRepository.save(course);
-        audit.event("course.status").field("courseId", id).field("fromStatus", oldStatus.name()).field("toStatus", newStatus.name()).log();
+        audit.event("course.status")
+                .field("courseId", id)
+                .field("fromStatus", oldStatus.name())
+                .field("toStatus", newStatus.name())
+                .log();
         return toDto(saved);
     }
 
     @Transactional
     public void deleteCourse(UUID id) {
-        Course course = courseRepository.findById(id)
-                .orElseThrow(() -> ApiException.notFound("Course not found: " + id));
+        Course course =
+                courseRepository.findById(id).orElseThrow(() -> ApiException.notFound("Course not found: " + id));
         if (course.getStatus() != CourseStatus.ARCHIVED) {
             course.setStatus(CourseStatus.ARCHIVED);
             courseRepository.save(course);
@@ -281,7 +286,8 @@ public class CourseService {
 
     @Transactional
     public List<CoursePageDto> savePages(UUID courseId, SavePagesRequestDto request) {
-        Course course = courseRepository.findById(courseId)
+        Course course = courseRepository
+                .findById(courseId)
                 .orElseThrow(() -> ApiException.notFound("Course not found: " + courseId));
 
         List<SavePagesRequestDto.PageInput> pageInputs = request.getPages();
@@ -298,7 +304,8 @@ public class CourseService {
                 throw ApiException.badRequest("Page " + pi + ": blocks is required");
             }
             if (blocks.size() > MAX_BLOCKS_PER_PAGE) {
-                throw ApiException.badRequest("Page " + (pi + 1) + " exceeds the max of " + MAX_BLOCKS_PER_PAGE + " blocks per page");
+                throw ApiException.badRequest(
+                        "Page " + (pi + 1) + " exceeds the max of " + MAX_BLOCKS_PER_PAGE + " blocks per page");
             }
             List<Map<String, Object>> validated = new ArrayList<>(blocks.size());
             for (int bi = 0; bi < blocks.size(); bi++) {
@@ -335,18 +342,20 @@ public class CourseService {
             savedPages.add(pageRepository.save(page)); // cascades blocks
         }
 
-        audit.event("course.save_pages").field("courseId", courseId).field("pages", savedPages.size()).debug();
+        audit.event("course.save_pages")
+                .field("courseId", courseId)
+                .field("pages", savedPages.size())
+                .debug();
         return savedPages.stream().map(this::toPageDto).collect(Collectors.toList());
     }
 
     @Transactional(readOnly = true)
     public CourseExportDto exportCourse(UUID courseId) {
-        Course course = courseRepository.findById(courseId)
+        Course course = courseRepository
+                .findById(courseId)
                 .orElseThrow(() -> ApiException.notFound("Course not found: " + courseId));
 
-        List<CourseExportDto.PageExport> pages = pageRepository
-                .findByCourseIdOrderByOrderIndexAsc(courseId)
-                .stream()
+        List<CourseExportDto.PageExport> pages = pageRepository.findByCourseIdOrderByOrderIndexAsc(courseId).stream()
                 .map(p -> new CourseExportDto.PageExport(
                         p.getTitle(),
                         p.getBlocks().stream()
@@ -355,11 +364,7 @@ public class CourseService {
                 .collect(Collectors.toList());
 
         CourseExportDto.CourseMeta meta = new CourseExportDto.CourseMeta(
-                course.getTitle(),
-                course.getSlug(),
-                course.getDescription(),
-                course.getCategory(),
-                course.getLevel());
+                course.getTitle(), course.getSlug(), course.getDescription(), course.getCategory(), course.getLevel());
 
         return new CourseExportDto(CourseExportDto.CURRENT_VERSION, meta, pages);
     }
@@ -373,11 +378,11 @@ public class CourseService {
             throw ApiException.badRequest("course.title is required");
         }
         if (request.getVersion() != null && request.getVersion() != CourseExportDto.CURRENT_VERSION) {
-            throw ApiException.badRequest("Unsupported import version: " + request.getVersion() + " (expected " + CourseExportDto.CURRENT_VERSION + ")");
+            throw ApiException.badRequest("Unsupported import version: " + request.getVersion() + " (expected "
+                    + CourseExportDto.CURRENT_VERSION + ")");
         }
 
-        User author = userRepository.findById(authorId)
-                .orElseThrow(() -> ApiException.unauthorized("User not found"));
+        User author = userRepository.findById(authorId).orElseThrow(() -> ApiException.unauthorized("User not found"));
 
         String level = meta.getLevel() != null ? meta.getLevel() : "BEGINNER";
         if (!ALLOWED_LEVELS.contains(level)) {
@@ -403,7 +408,8 @@ public class CourseService {
         for (int pi = 0; pi < importPages.size(); pi++) {
             List<CoursePayloadDto.Block> blocks = importPages.get(pi).blocks();
             if (blocks.size() > MAX_BLOCKS_PER_PAGE) {
-                throw ApiException.badRequest("Page " + (pi + 1) + " exceeds the max of " + MAX_BLOCKS_PER_PAGE + " blocks per page");
+                throw ApiException.badRequest(
+                        "Page " + (pi + 1) + " exceeds the max of " + MAX_BLOCKS_PER_PAGE + " blocks per page");
             }
             List<Map<String, Object>> validated = new ArrayList<>(blocks.size());
             for (int bi = 0; bi < blocks.size(); bi++) {
@@ -449,7 +455,12 @@ public class CourseService {
         }
         pageRepository.saveAll(newPages); // cascades blocks
 
-        audit.event("course.import").field("courseId", saved.getId()).field("slug", saved.getSlug()).field("pages", importPages.size()).field("authorId", authorId).log();
+        audit.event("course.import")
+                .field("courseId", saved.getId())
+                .field("slug", saved.getSlug())
+                .field("pages", importPages.size())
+                .field("authorId", authorId)
+                .log();
         return toDto(saved);
     }
 
@@ -478,8 +489,6 @@ public class CourseService {
         return s.length() > 120 ? s.substring(0, 120).replaceAll("-+$", "") : s;
     }
 
-    // helpers
-
     private static CourseStatus parseStatus(String raw) {
         if (raw == null) throw ApiException.badRequest("status is required");
         try {
@@ -490,10 +499,8 @@ public class CourseService {
     }
 
     private CourseDto toDto(Course course) {
-        List<CoursePageDto> pages = course.getPages()
-                .stream()
-                .map(this::toPageDto)
-                .collect(Collectors.toList());
+        List<CoursePageDto> pages =
+                course.getPages().stream().map(this::toPageDto).collect(Collectors.toList());
 
         return new CourseDto(
                 course.getId(),
@@ -507,15 +514,12 @@ public class CourseService {
                 course.getCreatedAt(),
                 course.getUpdatedAt(),
                 course.getPublishedAt(),
-                pages
-        );
+                pages);
     }
 
     private CoursePageDto toPageDto(CoursePage page) {
-        List<CourseBlockDto> blocks = page.getBlocks()
-                .stream()
-                .map(this::toBlockDto)
-                .collect(Collectors.toList());
+        List<CourseBlockDto> blocks =
+                page.getBlocks().stream().map(this::toBlockDto).collect(Collectors.toList());
         return new CoursePageDto(page.getId(), page.getOrderIndex(), page.getTitle(), blocks);
     }
 
@@ -537,16 +541,10 @@ public class CourseService {
                 c.getAuthor() != null ? c.getAuthor().getDisplayName() : null,
                 c.getCreatedAt(),
                 c.getUpdatedAt(),
-                c.getPublishedAt()
-        );
+                c.getPublishedAt());
     }
 
     private CourseBlockDto toBlockDto(CourseBlock block) {
-        return new CourseBlockDto(
-                block.getId(),
-                block.getKind(),
-                block.getOrderIndex(),
-                block.getPayload()
-        );
+        return new CourseBlockDto(block.getId(), block.getKind(), block.getOrderIndex(), block.getPayload());
     }
 }

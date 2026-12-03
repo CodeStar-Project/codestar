@@ -1,9 +1,5 @@
 import "server-only";
 
-/**
- * HTTP Client server-side to backend.
- */
-
 import { cookies } from "next/headers";
 import { decodeJwt } from "jose";
 
@@ -62,21 +58,22 @@ function actorIdFromToken(token: string | undefined): string | undefined {
 function logRequestFailure(method: string, path: string, status: number, token?: string) {
   const route = path.split("?")[0];
   const actorId = actorIdFromToken(token);
-  if (status >= 500) logger.error("api", "upstream server error", { method, route, status, actorId });
+  if (status >= 500)
+    logger.error("api", "upstream server error", {
+      method,
+      route,
+      status,
+      actorId,
+    });
   else if (status === 0) logger.warn("api", "network error", { method, route, actorId });
   else if (status === 408) logger.warn("api", "request timeout", { method, route, actorId });
-  else if (status === 400 || status === 422) logger.debug("api", "bad request", { method, route, status, actorId });
+  else if (status === 400 || status === 422)
+    logger.debug("api", "bad request", { method, route, status, actorId });
 }
 
 export async function apiFetch<T>(
   path: string,
-  {
-    body,
-    withAuth = true,
-    headers,
-    timeoutMs = DEFAULT_TIMEOUT_MS,
-    ...rest
-  }: ApiFetchOptions = {}
+  { body, withAuth = true, headers, timeoutMs = DEFAULT_TIMEOUT_MS, ...rest }: ApiFetchOptions = {},
 ): Promise<T | undefined> {
   const finalHeaders = new Headers(headers);
   if (body !== undefined && !finalHeaders.has("Content-Type")) {
@@ -91,12 +88,11 @@ export async function apiFetch<T>(
   }
 
   const timeoutController = new AbortController();
-  const timeoutId = setTimeout(
-    () => timeoutController.abort(),
-    timeoutMs
-  );
+  const timeoutId = setTimeout(() => timeoutController.abort(), timeoutMs);
 
-  const signal = rest.signal ? AbortSignal.any([rest.signal, timeoutController.signal]) : timeoutController.signal;
+  const signal = rest.signal
+    ? AbortSignal.any([rest.signal, timeoutController.signal])
+    : timeoutController.signal;
 
   let res: Response;
   try {
@@ -120,19 +116,14 @@ export async function apiFetch<T>(
     clearTimeout(timeoutId);
   }
 
-  const isNoContent =
-    res.status === 204 || res.headers.get("content-length") === "0";
-  const isJson = (res.headers.get("content-type") ?? "").includes(
-    "application/json"
-  );
+  const isNoContent = res.status === 204 || res.headers.get("content-length") === "0";
+  const isJson = (res.headers.get("content-type") ?? "").includes("application/json");
 
   let parsed: ApiResponse<T> | null = null;
   if (!isNoContent && isJson) {
     try {
       parsed = (await res.json()) as ApiResponse<T>;
-    } catch {
-      /* malformed JSON body */
-    }
+    } catch {}
   }
 
   if (!res.ok) {
@@ -147,10 +138,11 @@ export async function apiFetch<T>(
   return parsed.data as T;
 }
 
-/**
- * Multipart upload (FormData)
- */
-export async function apiUpload<T>(path: string, formData: FormData, timeoutMs = 30_000): Promise<T | undefined> {
+export async function apiUpload<T>(
+  path: string,
+  formData: FormData,
+  timeoutMs = 30_000,
+): Promise<T | undefined> {
   const finalHeaders = new Headers();
   const cookieStore = await cookies();
   const token = cookieStore.get(authCookieName())?.value;
@@ -185,9 +177,7 @@ export async function apiUpload<T>(path: string, formData: FormData, timeoutMs =
   if (isJson) {
     try {
       parsed = (await res.json()) as ApiResponse<T>;
-    } catch {
-      /* malformed JSON */
-    }
+    } catch {}
   }
 
   if (!res.ok) {
@@ -203,10 +193,14 @@ export async function apiUpload<T>(path: string, formData: FormData, timeoutMs =
  */
 export async function apiFetchText(
   path: string,
-  { withAuth = true, timeoutMs = DEFAULT_TIMEOUT_MS, ...rest }: {
+  {
+    withAuth = true,
+    timeoutMs = DEFAULT_TIMEOUT_MS,
+    ...rest
+  }: {
     withAuth?: boolean;
     timeoutMs?: number;
-  } & RequestInit = {}
+  } & RequestInit = {},
 ): Promise<string> {
   const finalHeaders = new Headers(rest.headers);
   let token: string | undefined;
@@ -225,7 +219,7 @@ export async function apiFetchText(
 
   let res: Response;
   try {
-    const authDefault: RequestInit = withAuth ? { cache: "no-store"} : {};
+    const authDefault: RequestInit = withAuth ? { cache: "no-store" } : {};
     res = await fetch(`${apiUrl()}${path}`, {
       ...authDefault,
       ...rest,
@@ -253,8 +247,7 @@ export async function apiFetchText(
     if (text.trim()) {
       if (contentType.includes("application/json")) {
         try {
-          message =
-            (JSON.parse(text) as { message?: string }).message ?? message;
+          message = (JSON.parse(text) as { message?: string }).message ?? message;
         } catch {
           message = text;
         }

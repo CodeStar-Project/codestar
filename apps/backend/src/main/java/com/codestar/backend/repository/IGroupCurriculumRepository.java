@@ -2,10 +2,9 @@ package com.codestar.backend.repository;
 
 import com.codestar.backend.model.GroupCurriculum;
 import com.codestar.backend.model.GroupCurriculumId;
-import org.springframework.data.jpa.repository.JpaRepository;
-
 import java.util.List;
 import java.util.UUID;
+import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface IGroupCurriculumRepository extends JpaRepository<GroupCurriculum, GroupCurriculumId> {
 

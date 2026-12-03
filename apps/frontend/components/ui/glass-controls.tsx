@@ -6,20 +6,12 @@ import { cn } from "@/lib/utils";
 
 import { GlassFieldHelper, GlassLabel } from "./glass-input";
 
-/* ============================================================
-   Glass form controls: toggle switch, color field, range slider.
-   Built on the same glass tokens as GlassInput.
-   ============================================================ */
-
-/* ---- Toggle (switch) ---- */
-
 interface GlassToggleProps {
   id?: string;
   checked: boolean;
   onChange: (next: boolean) => void;
   label: React.ReactNode;
   description?: React.ReactNode;
-  /** Short text shown next to the switch reflecting the current state. */
   stateLabel?: { on: string; off: string };
   disabled?: boolean;
 }
@@ -46,9 +38,7 @@ export function GlassToggle({
           <span
             className={cn(
               "text-[0.78rem] font-medium tabular-nums",
-              checked
-                ? "text-[color:var(--color-success)]"
-                : "text-muted"
+              checked ? "text-[color:var(--color-success)]" : "text-muted",
             )}
           >
             {checked ? stateLabel.on : stateLabel.off}
@@ -66,15 +56,13 @@ export function GlassToggle({
             "border border-[color:var(--glass-border)] transition-colors duration-200",
             "focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_var(--color-accent-soft)]",
             "disabled:cursor-not-allowed disabled:opacity-60",
-            checked
-              ? "bg-[color:var(--color-accent)]"
-              : "bg-[color:var(--glass-bg-strong)]"
+            checked ? "bg-[color:var(--color-accent)]" : "bg-[color:var(--glass-bg-strong)]",
           )}
         >
           <span
             className={cn(
               "inline-block h-4 w-4 transform rounded-full bg-white shadow-sm transition-transform duration-200",
-              checked ? "translate-x-6" : "translate-x-1"
+              checked ? "translate-x-6" : "translate-x-1",
             )}
           />
         </button>
@@ -82,8 +70,6 @@ export function GlassToggle({
     </div>
   );
 }
-
-/* ---- Color field (swatch + hex) ---- */
 
 const HEX_RE = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
 
@@ -99,13 +85,7 @@ interface ColorFieldProps {
   helper?: React.ReactNode;
 }
 
-export function ColorField({
-  id,
-  label,
-  value,
-  onChange,
-  helper,
-}: ColorFieldProps) {
+export function ColorField({ id, label, value, onChange, helper }: ColorFieldProps) {
   const valid = isHexColor(value);
   // Native <input type=color> only accepts 6-digit hex.
   const swatchValue = valid && value.length === 7 ? value : "#000000";
@@ -132,9 +112,7 @@ export function ColorField({
           type="text"
           inputMode="text"
           spellCheck={false}
-          aria-label={
-            typeof label === "string" ? `${label} (hex)` : undefined
-          }
+          aria-label={typeof label === "string" ? `${label} (hex)` : undefined}
           aria-invalid={!valid || undefined}
           value={value}
           onChange={(e) => onChange(e.target.value)}
@@ -145,7 +123,7 @@ export function ColorField({
             "focus:border-[color:var(--color-accent)] focus:outline-none",
             "focus:shadow-[0_0_0_3px_var(--color-accent-soft)]",
             !valid &&
-              "border-[color:var(--color-danger)] focus:shadow-[0_0_0_3px_color-mix(in_oklab,var(--color-danger)_30%,transparent)]"
+              "border-[color:var(--color-danger)] focus:shadow-[0_0_0_3px_color-mix(in_oklab,var(--color-danger)_30%,transparent)]",
           )}
         />
       </div>
@@ -153,8 +131,6 @@ export function ColorField({
     </div>
   );
 }
-
-/* ---- Range slider ---- */
 
 interface RangeFieldProps {
   id?: string;

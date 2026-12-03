@@ -6,19 +6,16 @@ import jakarta.validation.constraints.Positive;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.validation.annotation.Validated;
 
-
 @ConfigurationProperties(prefix = "codestar.media")
 @Validated
 public record MediaProperties(
         @NotBlank String storagePath,
         @Positive long userQuotaMb,
         @Positive long instanceQuotaMb,
-        @Valid RateLimit rateLimit
-) {
+        @Valid RateLimit rateLimit) {
     public record RateLimit(
             @Positive int capacity,
             @Positive int refillPerMinute,
             @Positive long idleTtlMinutes,
-            @Positive long sweepMs
-    ) {}
+            @Positive long sweepMs) {}
 }
