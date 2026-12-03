@@ -1,0 +1,26 @@
+# Git hooks. Install once per clone: `lefthook install` (lefthook comes with
+# `mise install`, see mise.toml). Skip them for one commit: LEFTHOOK=0 git commit ...
+#
+# pre-commit formats the staged files and re-stages them, so what the CI
+# checks (pnpm format:check, spotless:check) is already right when you push.
+# Unstaged changes are set aside by lefthook while it runs.
+glob_matcher: doublestar
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: prettier (frontend)
+      root: apps/frontend/
+      glob: "apps/frontend/**/*.{js,mjs,cjs,jsx,ts,tsx,json,css,md,yml,yaml}"
+      run: pnpm exec prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+
+    - name: spotless (backend java)
+      root: apps/backend/
+      glob: "apps/backend/**/*.java"
+      # spotlessFiles takes comma-separated regexes matched against absolute paths:
+      # ".*/src/main/java/.../Foo.java" for each staged file (lefthook gives "./src/...").
+      run: >-
+        sh ./mvnw -q spotless:apply
+        -DspotlessFiles="$(printf '%s\n' {staged_files} | sed -e 's|^\./||' -e 's|^|.*/|' | paste -s -d , -)"
+      stage_fixed: true
