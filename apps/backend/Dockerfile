@@ -1,5 +1,5 @@
 # Build
-FROM maven:3.10-eclipse-temurin-17 AS build
+FROM maven:3.10-eclipse-temurin-25 AS build
 WORKDIR /app
 
 # Cache dependencies before copying source
@@ -10,7 +10,7 @@ COPY src ./src
 RUN mvn package -DskipTests -B
 
 # Runtime
-FROM eclipse-temurin:17-jre-alpine
+FROM eclipse-temurin:25-jre-alpine
 WORKDIR /app
 
 RUN addgroup -S codestar && adduser -S codestar -G codestar

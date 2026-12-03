@@ -37,7 +37,7 @@ frontend:
 # ── Backend ──────────────────────────────────────────────────
 backend:
   stage: build
-  image: maven:3.10-eclipse-temurin-17
+  image: maven:3.10-eclipse-temurin-25
   rules:
     - changes: [apps/backend/**/*]
   cache:
