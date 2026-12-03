@@ -20,7 +20,7 @@ services:
 
   # ── Metrics store ──────────────────────────────────────────
   prometheus:
-    image: prom/prometheus:v2.53.0
+    image: prom/prometheus:v3.16.0
     container_name: codestar-prometheus
     restart: unless-stopped
     command:
@@ -36,7 +36,7 @@ services:
 
   # ── Logs store ─────────────────────────────────────────────
   loki:
-    image: grafana/loki:3.1.0
+    image: grafana/loki:3.7.11
     container_name: codestar-loki
     restart: unless-stopped
     command: "-config.file=/etc/loki/loki-config.yml"
@@ -48,7 +48,7 @@ services:
 
   # ── Log collector (containers' stdout → Loki) ──────────────
   promtail:
-    image: grafana/promtail:3.1.0
+    image: grafana/promtail:3.6.11
     container_name: codestar-promtail
     restart: unless-stopped
     depends_on:
@@ -65,7 +65,7 @@ services:
 
   # ── Host metrics (CPU / RAM / disk of the VPS) ─────────────
   node-exporter:
-    image: prom/node-exporter:v1.8.1
+    image: prom/node-exporter:v1.13.1
     container_name: codestar-node-exporter
     restart: unless-stopped
     command:
@@ -78,7 +78,7 @@ services:
 
   # ── Per-container metrics (CPU / RAM / net per service) ────
   cadvisor:
-    image: gcr.io/cadvisor/cadvisor:v0.49.1
+    image: ghcr.io/google/cadvisor:0.61.1
     container_name: codestar-cadvisor
     restart: unless-stopped
     privileged: true
@@ -95,7 +95,7 @@ services:
 
   # ── Dashboards (SSH-tunnel access only) ────────────────────
   grafana:
-    image: grafana/grafana:11.1.0
+    image: grafana/grafana:13.3.2
     container_name: codestar-grafana
     restart: unless-stopped
     depends_on:
