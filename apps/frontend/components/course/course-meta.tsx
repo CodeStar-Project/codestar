@@ -11,10 +11,7 @@ interface CourseMetaProps {
   showStatus?: boolean;
 }
 
-const STATUS_VARIANT: Record<
-  CourseStatus,
-  "default" | "accent" | "success" | "warning"
-> = {
+const STATUS_VARIANT: Record<CourseStatus, "default" | "accent" | "success" | "warning"> = {
   DRAFT: "warning",
   PUBLISHED: "success",
   ARCHIVED: "default",

@@ -29,9 +29,7 @@ export default async function StudentHomePage() {
     getMyBookmarks(),
   ]);
 
-  const curriculaLists = await Promise.all(
-    groups.map((g) => getCurriculum(g.id)),
-  );
+  const curriculaLists = await Promise.all(groups.map((g) => getCurriculum(g.id)));
   const curriculumMap = new Map<string, CourseSummary>();
   for (const list of curriculaLists) {
     for (const c of list) curriculumMap.set(c.id, c);
@@ -47,9 +45,7 @@ export default async function StudentHomePage() {
       return p > 0 && p < 1;
     })
     .map((e) => ({ enrollment: e, course: courseById.get(e.courseId) }))
-    .filter(
-      (x): x is { enrollment: Enrollment; course: CourseSummary } => !!x.course,
-    )
+    .filter((x): x is { enrollment: Enrollment; course: CourseSummary } => !!x.course)
     .sort(
       (a, b) =>
         new Date(b.enrollment.lastActivityAt).getTime() -
@@ -58,9 +54,7 @@ export default async function StudentHomePage() {
     .slice(0, 3);
 
   const enrolledIds = new Set(enrollments.map((e) => e.courseId));
-  const discover = [...curriculumMap.values()]
-    .filter((c) => !enrolledIds.has(c.id))
-    .slice(0, 6);
+  const discover = [...curriculumMap.values()].filter((c) => !enrolledIds.has(c.id)).slice(0, 6);
 
   const dateLabel = new Date().toLocaleDateString(locale, {
     weekday: "short",
@@ -83,9 +77,7 @@ export default async function StudentHomePage() {
             {t("greeting", { name: me.displayName })}
             <br />
             <span className="text-text-soft italic">
-              {streak > 0
-                ? t("streak", { count: streak })
-                : t("streakNoStreak")}{" "}
+              {streak > 0 ? t("streak", { count: streak }) : t("streakNoStreak")}{" "}
               {streak > 0 && t("continue")}
             </span>
           </h1>
@@ -105,29 +97,19 @@ export default async function StudentHomePage() {
                 <div className="text-[0.72rem] uppercase tracking-[0.14em] text-muted">
                   {t("statXp")}
                 </div>
-                <div className="font-display text-[1.6rem] leading-none text-text">
-                  {xpTotal}
-                </div>
+                <div className="font-display text-[1.6rem] leading-none text-text">{xpTotal}</div>
               </div>
             </div>
-            <div
-              className="h-10 w-px bg-[color:var(--glass-border)]"
-              aria-hidden
-            />
+            <div className="h-10 w-px bg-[color:var(--glass-border)]" aria-hidden />
             <div>
               <div className="text-[0.72rem] uppercase tracking-[0.14em] text-muted">
                 {t("statRank")}
               </div>
-              <div className="font-display text-[1.6rem] leading-none text-text">
-                {rank}
-              </div>
+              <div className="font-display text-[1.6rem] leading-none text-text">{rank}</div>
             </div>
             <div className="ml-auto text-[0.85rem] text-muted">
               {bookmarks.length > 0 && (
-                <Link
-                  href="/bookmarks"
-                  className="text-text-soft hover:text-text"
-                >
+                <Link href="/bookmarks" className="text-text-soft hover:text-text">
                   ★ {bookmarks.length}
                 </Link>
               )}
@@ -181,9 +163,7 @@ export default async function StudentHomePage() {
             <h2 className="font-display text-2xl tracking-tight text-text md:text-3xl">
               {t("discoverTitle")}
             </h2>
-            <p className="mt-1 text-[0.95rem] text-text-soft">
-              {t("discoverDesc")}
-            </p>
+            <p className="mt-1 text-[0.95rem] text-text-soft">{t("discoverDesc")}</p>
           </div>
           <GlassButton asChild variant="ghost" size="sm">
             <Link href="/courses">

@@ -48,10 +48,7 @@ export default async function HomePage() {
   return (
     <div className="flex h-[100dvh] flex-col overflow-hidden">
       {/* Décor animé plein écran (aurora + orbes + particules), derrière tout. */}
-      <div
-        aria-hidden
-        className="pointer-events-none fixed inset-0 -z-[5] overflow-hidden"
-      >
+      <div aria-hidden className="pointer-events-none fixed inset-0 -z-[5] overflow-hidden">
         <AuroraLayer />
       </div>
 
@@ -91,12 +88,7 @@ export default async function HomePage() {
           style={{ animationDelay: "0.45s" }}
         >
           <Magnetic>
-            <GlassButton
-              asChild
-              variant="primary"
-              size="lg"
-              className="fx-cta-glow fx-sheen"
-            >
+            <GlassButton asChild variant="primary" size="lg" className="fx-cta-glow fx-sheen">
               <Link href="/login?mode=signup">
                 <SparklesIcon size={16} />
                 {heroCta}
@@ -114,11 +106,7 @@ export default async function HomePage() {
         {/* Faits réels uniquement — vérifiables dans le dépôt / la licence. */}
         <ul className="mt-12 flex flex-wrap items-center justify-center gap-2">
           {facts.map((fact, i) => (
-            <li
-              key={fact}
-              className="fx-rise"
-              style={{ animationDelay: `${0.6 + i * 0.1}s` }}
-            >
+            <li key={fact} className="fx-rise" style={{ animationDelay: `${0.6 + i * 0.1}s` }}>
               <GlassChip variant="default" size="md" className="fx-sheen">
                 {fact}
               </GlassChip>
@@ -144,8 +132,7 @@ export default async function HomePage() {
           >
             <BrandMark size={14} />
             <span>
-              {tFooter("builtOn")}{" "}
-              <span className="font-semibold text-text">Codestar</span>
+              {tFooter("builtOn")} <span className="font-semibold text-text">Codestar</span>
             </span>
           </a>
         </div>

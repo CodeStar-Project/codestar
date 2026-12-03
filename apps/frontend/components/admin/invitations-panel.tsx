@@ -32,19 +32,14 @@ interface InvitationsPanelProps {
   labels: Labels;
 }
 
-export function InvitationsPanel({
-  groupId,
-  initialInvitations,
-  labels,
-}: InvitationsPanelProps) {
+export function InvitationsPanel({ groupId, initialInvitations, labels }: InvitationsPanelProps) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [showForm, setShowForm] = useState(false);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState<string | null>(null);
   // Local copy for optimistic updates
-  const [invitations, setInvitations] =
-    useState<Invitation[]>(initialInvitations);
+  const [invitations, setInvitations] = useState<Invitation[]>(initialInvitations);
 
   function handleCopy(code: string) {
     navigator.clipboard
@@ -102,15 +97,8 @@ export function InvitationsPanel({
       {showForm && (
         <GlassCard variant="plain" className="mb-4">
           <GlassCardContent className="p-4">
-            <form
-              onSubmit={handleSubmit}
-              className="flex flex-wrap items-end gap-3"
-            >
-              <GlassField
-                label={labels.invitationFormMaxUses}
-                htmlFor="maxUses"
-                className="w-32"
-              >
+            <form onSubmit={handleSubmit} className="flex flex-wrap items-end gap-3">
+              <GlassField label={labels.invitationFormMaxUses} htmlFor="maxUses" className="w-32">
                 <GlassInput
                   id="maxUses"
                   name="maxUses"
@@ -125,18 +113,9 @@ export function InvitationsPanel({
                 htmlFor="expiresAt"
                 className="w-56"
               >
-                <GlassInput
-                  id="expiresAt"
-                  name="expiresAt"
-                  type="datetime-local"
-                />
+                <GlassInput id="expiresAt" name="expiresAt" type="datetime-local" />
               </GlassField>
-              <GlassButton
-                type="submit"
-                variant="primary"
-                size="sm"
-                disabled={pending}
-              >
+              <GlassButton type="submit" variant="primary" size="sm" disabled={pending}>
                 {pending ? "…" : labels.invitationFormCreate}
               </GlassButton>
             </form>
@@ -153,9 +132,7 @@ export function InvitationsPanel({
             <GlassCard key={inv.id} variant="plain">
               <GlassCardContent className="flex items-center justify-between gap-4 px-4 py-3">
                 <div className="flex flex-col gap-0.5">
-                  <span className="font-mono text-sm font-medium text-text">
-                    {inv.code}
-                  </span>
+                  <span className="font-mono text-sm font-medium text-text">{inv.code}</span>
                   <span className="text-xs text-text-soft">
                     {labels.uses
                       .replace("{used}", String(inv.usedCount))
@@ -169,11 +146,7 @@ export function InvitationsPanel({
                       : labels.noExpiry}
                   </span>
                 </div>
-                <GlassButton
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => handleCopy(inv.code)}
-                >
+                <GlassButton variant="ghost" size="sm" onClick={() => handleCopy(inv.code)}>
                   {copied === inv.code ? "✓" : labels.copyCode}
                 </GlassButton>
               </GlassCardContent>

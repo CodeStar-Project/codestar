@@ -19,13 +19,7 @@ interface QuizPlayerProps {
  * Interactive quiz block for the reader. Reveals correctness against
  * `correctIndex` on selection. XP awarding is v3 (hand-off §11.1).
  */
-export function QuizPlayer({
-  id,
-  question,
-  options,
-  correctIndex,
-  explanation,
-}: QuizPlayerProps) {
+export function QuizPlayer({ id, question, options, correctIndex, explanation }: QuizPlayerProps) {
   const t = useTranslations("courseBuilder");
   const [picked, setPicked] = useState<number | null>(null);
   const answered = picked !== null;
@@ -58,16 +52,10 @@ export function QuizPlayer({
               >
                 <span>{opt}</span>
                 {showCorrect && (
-                  <CheckCircleIcon
-                    size={18}
-                    className="text-[color:var(--color-success)]"
-                  />
+                  <CheckCircleIcon size={18} className="text-[color:var(--color-success)]" />
                 )}
                 {showWrong && (
-                  <AlertCircleIcon
-                    size={18}
-                    className="text-[color:var(--color-danger)]"
-                  />
+                  <AlertCircleIcon size={18} className="text-[color:var(--color-danger)]" />
                 )}
               </button>
             </li>
@@ -86,9 +74,7 @@ export function QuizPlayer({
         </div>
       )}
       {answered && explanation && (
-        <p className="mt-2 text-[0.88rem] leading-relaxed text-text-soft">
-          {explanation}
-        </p>
+        <p className="mt-2 text-[0.88rem] leading-relaxed text-text-soft">{explanation}</p>
       )}
     </GlassCard>
   );

@@ -21,8 +21,7 @@ const glassChipVariants = cva(
           "bg-[color:color-mix(in_oklab,var(--color-warning)_18%,transparent)] text-[color:color-mix(in_oklab,var(--color-warning)_75%,#5a3300)] border-[color:color-mix(in_oklab,var(--color-warning)_30%,transparent)]",
         danger:
           "bg-[color:color-mix(in_oklab,var(--color-danger)_18%,transparent)] text-[color:color-mix(in_oklab,var(--color-danger)_75%,#4a0010)] border-[color:color-mix(in_oklab,var(--color-danger)_30%,transparent)]",
-        outline:
-          "bg-transparent text-text-soft border-[color:var(--glass-border)]",
+        outline: "bg-transparent text-text-soft border-[color:var(--glass-border)]",
       },
       size: {
         sm: "px-2.5 py-0.5 text-[0.7rem]",
@@ -50,10 +49,7 @@ export interface GlassChipProps
 }
 
 const GlassChip = React.forwardRef<HTMLElement, GlassChipProps>(
-  (
-    { className, variant, size, interactive, asButton = false, ...props },
-    ref,
-  ) => {
+  ({ className, variant, size, interactive, asButton = false, ...props }, ref) => {
     if (asButton) {
       return (
         <button
@@ -74,10 +70,7 @@ const GlassChip = React.forwardRef<HTMLElement, GlassChipProps>(
     return (
       <span
         ref={ref as React.Ref<HTMLSpanElement>}
-        className={cn(
-          glassChipVariants({ variant, size, interactive }),
-          className,
-        )}
+        className={cn(glassChipVariants({ variant, size, interactive }), className)}
         {...props}
       />
     );

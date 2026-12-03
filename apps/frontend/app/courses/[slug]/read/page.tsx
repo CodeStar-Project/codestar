@@ -11,11 +11,7 @@ import { MobileToc } from "@/components/course/mobile-toc";
 import { StudentShell } from "@/components/course/student-shell";
 import { GlassButton } from "@/components/ui/glass-button";
 import { GlassCard, GlassCardContent } from "@/components/ui/glass-card";
-import {
-  ArrowRightIcon,
-  BookmarkIcon,
-  ChevronLeftIcon,
-} from "@/components/ui/icons";
+import { ArrowRightIcon, BookmarkIcon, ChevronLeftIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 interface PageProps {
@@ -23,9 +19,7 @@ interface PageProps {
   searchParams: Promise<{ page?: string | string[] }>;
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const course = await getCourseBySlug(slug);
   if (!course) return {};
@@ -40,10 +34,7 @@ function clampPage(raw: string | string[] | undefined, total: number): number {
   return Math.min(n, Math.max(1, total));
 }
 
-export default async function CourseReaderPage({
-  params,
-  searchParams,
-}: PageProps) {
+export default async function CourseReaderPage({ params, searchParams }: PageProps) {
   await requireAuth();
   const [{ slug }, sp, t] = await Promise.all([
     params,
@@ -82,11 +73,7 @@ export default async function CourseReaderPage({
           </Link>
         </GlassButton>
         <div className="flex flex-wrap items-center gap-2">
-          <MobileToc
-            blocks={pageBlocks}
-            label={t("toc")}
-            triggerLabel={t("tocMobile")}
-          />
+          <MobileToc blocks={pageBlocks} label={t("toc")} triggerLabel={t("tocMobile")} />
           <GlassButton asChild variant="ghost" size="sm">
             <Link href="/bookmarks">
               <BookmarkIcon size={14} />
@@ -120,9 +107,7 @@ export default async function CourseReaderPage({
                               : "text-text-soft hover:bg-[color:var(--glass-bg)] hover:text-text",
                           )}
                         >
-                          <span className="font-mono text-[0.72rem] text-muted">
-                            {n}
-                          </span>
+                          <span className="font-mono text-[0.72rem] text-muted">{n}</span>
                           <span className="truncate">
                             {p.title?.trim() || `${t("pagesTitle")} ${n}`}
                           </span>
@@ -153,9 +138,7 @@ export default async function CourseReaderPage({
               {course.title}
             </h1>
             {course.description && (
-              <p className="mt-3 max-w-2xl text-[1rem] text-text-soft">
-                {course.description}
-              </p>
+              <p className="mt-3 max-w-2xl text-[1rem] text-text-soft">{course.description}</p>
             )}
             {page?.title && (
               <h2 className="mt-5 font-display text-[clamp(1.3rem,2.4vw,1.9rem)] leading-tight text-text-soft">
@@ -181,8 +164,7 @@ export default async function CourseReaderPage({
           <footer className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-[color:var(--glass-border)] pt-6">
             <GlassButton asChild variant="ghost" size="sm">
               <Link href={prevHref}>
-                <ChevronLeftIcon size={14} />{" "}
-                {isFirst ? t("backToIntro") : t("prev")}
+                <ChevronLeftIcon size={14} /> {isFirst ? t("backToIntro") : t("prev")}
               </Link>
             </GlassButton>
             <GlassButton asChild variant="primary" size="sm">

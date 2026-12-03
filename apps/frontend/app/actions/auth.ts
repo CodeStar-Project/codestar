@@ -39,8 +39,7 @@ const COOKIE_OPTS = {
   httpOnly: true,
   sameSite: "lax" as const,
   secure:
-    process.env.NODE_ENV === "production" ||
-    (process.env.SITE_URL ?? "").startsWith("https://"),
+    process.env.NODE_ENV === "production" || (process.env.SITE_URL ?? "").startsWith("https://"),
 };
 
 async function setAuthCookie(token: string) {
@@ -48,9 +47,7 @@ async function setAuthCookie(token: string) {
   store.set(authCookieName(), token, COOKIE_OPTS);
 }
 
-export async function signInAction(
-  input: SignInInput,
-): Promise<AuthActionResult> {
+export async function signInAction(input: SignInInput): Promise<AuthActionResult> {
   const t = await getTranslations("login.errors");
   try {
     const data = await apiFetch<LoginResponse>("/api/v1/auth/login", {
@@ -67,9 +64,7 @@ export async function signInAction(
   }
 }
 
-export async function signUpAction(
-  input: SignUpInput,
-): Promise<AuthActionResult> {
+export async function signUpAction(input: SignUpInput): Promise<AuthActionResult> {
   const t = await getTranslations("login.errors");
   try {
     const data = await apiFetch<LoginResponse>("/api/v1/auth/register", {
@@ -86,9 +81,7 @@ export async function signUpAction(
   }
 }
 
-export async function joinGroupAction(
-  input: JoinGroupInput,
-): Promise<AuthActionResult> {
+export async function joinGroupAction(input: JoinGroupInput): Promise<AuthActionResult> {
   const t = await getTranslations("login.errors");
   try {
     await apiFetch("/api/v1/groups/join", {

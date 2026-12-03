@@ -1,10 +1,6 @@
 import { useTranslations } from "next-intl";
 
-import {
-  GlassInput,
-  GlassSelect,
-  GlassTextarea,
-} from "@/components/ui/glass-input";
+import { GlassInput, GlassSelect, GlassTextarea } from "@/components/ui/glass-input";
 
 import { QuizPlayer } from "./quiz-player";
 import type { BlockKindModule, BlockPayload } from "./types";
@@ -39,8 +35,7 @@ export const QuizModule: BlockKindModule = {
   Edit({ payload, onPatch }) {
     const t = useTranslations("courseBuilder");
     const raw =
-      (payload["_optionsRaw"] as string | undefined) ??
-      getStrArray(payload, "options").join("\n");
+      (payload["_optionsRaw"] as string | undefined) ?? getStrArray(payload, "options").join("\n");
     const options = parseOptions({ ...payload, _optionsRaw: raw });
     const correctIndex = getNum(payload, "correctIndex");
 
@@ -68,8 +63,7 @@ export const QuizModule: BlockKindModule = {
           value={correctIndex ?? ""}
           onChange={(e) =>
             onPatch({
-              correctIndex:
-                e.target.value === "" ? null : Number(e.target.value),
+              correctIndex: e.target.value === "" ? null : Number(e.target.value),
             })
           }
           aria-label={t("field.correctAnswer")}

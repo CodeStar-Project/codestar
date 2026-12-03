@@ -29,11 +29,7 @@ interface CreateGroupModalProps {
   labels: CreateGroupModalLabels;
 }
 
-export function CreateGroupModal({
-  open,
-  onClose,
-  labels,
-}: CreateGroupModalProps) {
+export function CreateGroupModal({ open, onClose, labels }: CreateGroupModalProps) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [error, setError] = useState("");
@@ -72,11 +68,7 @@ export function CreateGroupModal({
       <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[color:var(--glass-bg)] p-6 shadow-2xl">
         <h2 className="mb-5 text-lg font-semibold text-text">{labels.title}</h2>
 
-        <form
-          ref={formRef}
-          onSubmit={handleSubmit}
-          className="flex flex-col gap-4"
-        >
+        <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-4">
           <GlassField label={labels.name} htmlFor="name">
             <GlassInput
               id="name"
@@ -87,11 +79,7 @@ export function CreateGroupModal({
             />
           </GlassField>
 
-          <GlassField
-            label={labels.slug}
-            htmlFor="slug"
-            helper={labels.slugHelper}
-          >
+          <GlassField label={labels.slug} htmlFor="slug" helper={labels.slugHelper}>
             <GlassInput
               id="slug"
               name="slug"
@@ -112,12 +100,7 @@ export function CreateGroupModal({
           {error && <p className="text-sm text-red-400">{error}</p>}
 
           <div className="mt-2 flex justify-end gap-2">
-            <GlassButton
-              type="button"
-              variant="ghost"
-              onClick={handleClose}
-              disabled={pending}
-            >
+            <GlassButton type="button" variant="ghost" onClick={handleClose} disabled={pending}>
               {labels.cancel}
             </GlassButton>
             <GlassButton type="submit" variant="primary" disabled={pending}>

@@ -6,11 +6,7 @@ import { useState, useTransition } from "react";
 
 import { deleteBookmark } from "@/app/actions/bookmarks";
 import { GlassButton } from "@/components/ui/glass-button";
-import {
-  GlassCard,
-  GlassCardContent,
-  GlassCardTitle,
-} from "@/components/ui/glass-card";
+import { GlassCard, GlassCardContent, GlassCardTitle } from "@/components/ui/glass-card";
 import { BookmarkFilledIcon, TrashIcon } from "@/components/ui/icons";
 import type { BookmarkEnriched } from "@/lib/types";
 
@@ -20,11 +16,7 @@ interface BookmarkRowProps {
   labelRemove: string;
 }
 
-export function BookmarkRow({
-  bookmark,
-  labelView,
-  labelRemove,
-}: BookmarkRowProps) {
+export function BookmarkRow({ bookmark, labelView, labelRemove }: BookmarkRowProps) {
   const router = useRouter();
   const [removed, setRemoved] = useState(false);
   const [pending, start] = useTransition();
@@ -45,10 +37,7 @@ export function BookmarkRow({
     <GlassCard variant="default" className="h-full">
       <GlassCardContent className="flex h-full flex-col gap-3 p-5">
         <div className="flex items-center gap-2 text-[0.72rem] uppercase tracking-[0.14em] text-muted">
-          <BookmarkFilledIcon
-            size={12}
-            className="text-[color:var(--color-accent)]"
-          />
+          <BookmarkFilledIcon size={12} className="text-[color:var(--color-accent)]" />
           {bookmark.blockKind} · #{bookmark.blockOrderIndex + 1}
         </div>
         <GlassCardTitle as="h3" className="text-[1.05rem]">
@@ -56,9 +45,7 @@ export function BookmarkRow({
         </GlassCardTitle>
         <div className="mt-auto flex flex-wrap items-center gap-2 pt-2">
           <GlassButton asChild variant="ghost" size="sm">
-            <Link
-              href={`/courses/${bookmark.courseSlug}/read#block-${bookmark.blockId}`}
-            >
+            <Link href={`/courses/${bookmark.courseSlug}/read#block-${bookmark.blockId}`}>
               {labelView}
             </Link>
           </GlassButton>

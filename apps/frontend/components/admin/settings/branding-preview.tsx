@@ -79,11 +79,7 @@ export function BrandingPreview({
           {/* Top bar */}
           <div className="flex items-center justify-between">
             <span className="flex items-center gap-2">
-              <BrandMark
-                size={26}
-                logo={branding.logo}
-                accent={branding.accent}
-              />
+              <BrandMark size={26} logo={branding.logo} accent={branding.accent} />
               <span
                 className="text-[0.95rem] font-semibold"
                 style={{ fontFamily: "var(--font-display)" }}
@@ -104,10 +100,7 @@ export function BrandingPreview({
             >
               {heroTitle}
             </h3>
-            <p
-              className="mt-1.5 text-[0.85rem]"
-              style={{ color: "var(--color-text-soft-raw)" }}
-            >
+            <p className="mt-1.5 text-[0.85rem]" style={{ color: "var(--color-text-soft-raw)" }}>
               {heroSubtitle}
             </p>
             <button

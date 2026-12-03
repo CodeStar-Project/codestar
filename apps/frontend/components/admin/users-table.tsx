@@ -2,11 +2,7 @@
 
 import { useMemo, useState, useTransition } from "react";
 
-import {
-  setUserDisabled,
-  updateUserRole,
-  type UserSummary,
-} from "@/app/actions/users";
+import { setUserDisabled, updateUserRole, type UserSummary } from "@/app/actions/users";
 import { GlassButton } from "@/components/ui/glass-button";
 import { GlassCard } from "@/components/ui/glass-card";
 import { GlassChip } from "@/components/ui/glass-chip";
@@ -70,9 +66,7 @@ export function UsersTable({
   const [users, setUsers] = useState(initialUsers);
   const [query, setQuery] = useState("");
   const [roleFilter, setRoleFilter] = useState<"" | Role>("");
-  const [stateFilter, setStateFilter] = useState<"all" | "active" | "disabled">(
-    "all",
-  );
+  const [stateFilter, setStateFilter] = useState<"all" | "active" | "disabled">("all");
   const [pending, start] = useTransition();
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -82,11 +76,7 @@ export function UsersTable({
       if (roleFilter && u.role !== roleFilter) return false;
       if (stateFilter === "active" && u.disabledAt) return false;
       if (stateFilter === "disabled" && !u.disabledAt) return false;
-      if (
-        q &&
-        !u.email.toLowerCase().includes(q) &&
-        !u.displayName.toLowerCase().includes(q)
-      )
+      if (q && !u.email.toLowerCase().includes(q) && !u.displayName.toLowerCase().includes(q))
         return false;
       return true;
     });
@@ -123,9 +113,7 @@ export function UsersTable({
 
   function toggleDisabled(user: UserSummary) {
     const willDisable = !user.disabledAt;
-    const confirmMsg = willDisable
-      ? labels.confirmDisable
-      : labels.confirmEnable;
+    const confirmMsg = willDisable ? labels.confirmDisable : labels.confirmEnable;
     if (!confirm(confirmMsg)) return;
     setErrorMsg(null);
     start(async () => {
@@ -172,10 +160,7 @@ export function UsersTable({
           <option value="disabled">{labels.stateDisabled}</option>
         </GlassSelect>
         {errorMsg && (
-          <span
-            role="alert"
-            className="text-[0.85rem] text-[color:var(--color-danger)]"
-          >
+          <span role="alert" className="text-[0.85rem] text-[color:var(--color-danger)]">
             {errorMsg}
           </span>
         )}
@@ -191,21 +176,15 @@ export function UsersTable({
             <table className="w-full text-left text-[0.92rem]">
               <thead className="border-b border-[color:var(--glass-border)] text-[0.72rem] uppercase tracking-[0.14em] text-muted">
                 <tr>
-                  <th className="px-4 py-3 font-medium">
-                    {labels.columns.user}
-                  </th>
-                  <th className="px-4 py-3 font-medium">
-                    {labels.columns.role}
-                  </th>
+                  <th className="px-4 py-3 font-medium">{labels.columns.user}</th>
+                  <th className="px-4 py-3 font-medium">{labels.columns.role}</th>
                   <th className="hidden px-4 py-3 font-medium md:table-cell">
                     {labels.columns.state}
                   </th>
                   <th className="hidden px-4 py-3 font-medium lg:table-cell">
                     {labels.columns.createdAt}
                   </th>
-                  <th className="px-4 py-3 text-right font-medium">
-                    {labels.columns.actions}
-                  </th>
+                  <th className="px-4 py-3 text-right font-medium">{labels.columns.actions}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[color:var(--glass-border)]">
@@ -227,22 +206,14 @@ export function UsersTable({
                         <div className="font-medium text-text">
                           {u.displayName}
                           {isSelf && (
-                            <GlassChip
-                              variant="accent"
-                              size="sm"
-                              className="ml-2"
-                            >
+                            <GlassChip variant="accent" size="sm" className="ml-2">
                               {labels.self}
                             </GlassChip>
                           )}
                         </div>
-                        <div className="text-[0.82rem] text-muted">
-                          {u.email}
-                        </div>
+                        <div className="text-[0.82rem] text-muted">{u.email}</div>
                       </td>
-                      <td className="px-4 py-3 text-text-soft">
-                        {labels.roleLabels[u.role]}
-                      </td>
+                      <td className="px-4 py-3 text-text-soft">{labels.roleLabels[u.role]}</td>
                       <td className="hidden px-4 py-3 md:table-cell">
                         {u.disabledAt ? (
                           <GlassChip variant="danger" size="sm">
@@ -260,9 +231,7 @@ export function UsersTable({
                           !u.createdAt && "text-muted/60",
                         )}
                       >
-                        {u.createdAt
-                          ? new Date(u.createdAt).toLocaleDateString(locale)
-                          : "—"}
+                        {u.createdAt ? new Date(u.createdAt).toLocaleDateString(locale) : "—"}
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex flex-wrap items-center justify-end gap-2">

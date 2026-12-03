@@ -64,9 +64,7 @@ export function GlassToggle({
             "border border-[color:var(--glass-border)] transition-colors duration-200",
             "focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_var(--color-accent-soft)]",
             "disabled:cursor-not-allowed disabled:opacity-60",
-            checked
-              ? "bg-[color:var(--color-accent)]"
-              : "bg-[color:var(--glass-bg-strong)]",
+            checked ? "bg-[color:var(--color-accent)]" : "bg-[color:var(--glass-bg-strong)]",
           )}
         >
           <span
@@ -97,13 +95,7 @@ interface ColorFieldProps {
   helper?: React.ReactNode;
 }
 
-export function ColorField({
-  id,
-  label,
-  value,
-  onChange,
-  helper,
-}: ColorFieldProps) {
+export function ColorField({ id, label, value, onChange, helper }: ColorFieldProps) {
   const valid = isHexColor(value);
   // Native <input type=color> only accepts 6-digit hex.
   const swatchValue = valid && value.length === 7 ? value : "#000000";

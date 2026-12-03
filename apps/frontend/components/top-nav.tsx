@@ -38,10 +38,7 @@ export async function TopNav() {
         </Link>
 
         {me && (
-          <nav
-            aria-label={t("sectionsLabel")}
-            className="ml-6 hidden items-center gap-1 md:flex"
-          >
+          <nav aria-label={t("sectionsLabel")} className="ml-6 hidden items-center gap-1 md:flex">
             <Link
               href="/home"
               className="rounded-full px-3 py-1.5 text-[0.88rem] text-text-soft hover:bg-[color:var(--glass-bg)] hover:text-text"
@@ -85,12 +82,7 @@ export async function TopNav() {
           <UserMenu user={me} />
         ) : (
           <div className="flex items-center gap-2">
-            <GlassButton
-              asChild
-              variant="ghost"
-              size="sm"
-              className="hidden sm:inline-flex"
-            >
+            <GlassButton asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
               <Link href="/login?mode=join">
                 <KeyIcon size={14} />
                 {t("join")}

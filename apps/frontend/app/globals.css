@@ -113,12 +113,10 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
-  --font-sans:
-    var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-display: var(--font-fraunces), "Fraunces", Georgia, serif;
   --font-mono:
-    var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular,
-    Menlo, monospace;
+    var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 html {
@@ -276,12 +274,10 @@ body {
 @keyframes fx-cta-glow {
   0%,
   100% {
-    box-shadow: 0 8px 28px -6px
-      color-mix(in oklab, var(--color-accent) 55%, transparent);
+    box-shadow: 0 8px 28px -6px color-mix(in oklab, var(--color-accent) 55%, transparent);
   }
   50% {
-    box-shadow: 0 16px 46px -4px
-      color-mix(in oklab, var(--color-accent) 82%, transparent);
+    box-shadow: 0 16px 46px -4px color-mix(in oklab, var(--color-accent) 82%, transparent);
   }
 }
 .fx-cta-glow {

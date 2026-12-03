@@ -3,11 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 
-import {
-  changeCourseStatus,
-  deleteCourse,
-  duplicateCourse,
-} from "@/app/actions/courses";
+import { changeCourseStatus, deleteCourse, duplicateCourse } from "@/app/actions/courses";
 import { GlassButton } from "@/components/ui/glass-button";
 import {
   ArchiveIcon,
@@ -69,24 +65,14 @@ export function CourseRowActions({ course, labels }: CourseRowActionsProps) {
 
   return (
     <div className="flex flex-wrap items-center justify-end gap-2">
-      <GlassButton
-        asChild
-        variant="ghost"
-        size="sm"
-        aria-label={`${labels.edit} ${course.title}`}
-      >
+      <GlassButton asChild variant="ghost" size="sm" aria-label={`${labels.edit} ${course.title}`}>
         <a href={`/admin/courses/${course.id}`}>
           <PencilIcon size={14} />
           <span className="hidden sm:inline">{labels.edit}</span>
         </a>
       </GlassButton>
 
-      <GlassButton
-        asChild
-        variant="ghost"
-        size="sm"
-        aria-label={`Blocs ${course.title}`}
-      >
+      <GlassButton asChild variant="ghost" size="sm" aria-label={`Blocs ${course.title}`}>
         <a href={`/admin/courses/${course.id}/blocks`}>
           <CodeIcon size={14} />
         </a>

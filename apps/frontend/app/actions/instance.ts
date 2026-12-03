@@ -14,9 +14,7 @@ import type { InstanceBranding, UpdateBrandingPayload } from "@/lib/types";
 const BRANDING_TAG = "instance-branding";
 
 /** Fill any field the backend might omit so consumers always get a complete object. */
-function withDefaults(
-  data: Partial<InstanceBranding> | null,
-): InstanceBranding {
+function withDefaults(data: Partial<InstanceBranding> | null): InstanceBranding {
   if (!data) return DEFAULT_INSTANCE;
   return {
     ...DEFAULT_INSTANCE,

@@ -138,12 +138,8 @@ function GeneratingAnimation() {
             <span className="absolute inset-0 animate-ping rounded-full bg-accent/20" />
           </div>
           <div>
-            <p className="font-display text-lg text-text">
-              {t("generatingTitle")}
-            </p>
-            <p className="mt-1 text-sm text-text-soft">
-              {t("generatingSubtitle")}
-            </p>
+            <p className="font-display text-lg text-text">{t("generatingTitle")}</p>
+            <p className="mt-1 text-sm text-text-soft">{t("generatingSubtitle")}</p>
           </div>
           <div className="w-full max-w-sm space-y-2">
             {steps.map((step, i) => (
@@ -157,10 +153,7 @@ function GeneratingAnimation() {
                 )}
               >
                 {i < stepIndex ? (
-                  <CheckCircleIcon
-                    size={16}
-                    className="shrink-0 text-emerald-400"
-                  />
+                  <CheckCircleIcon size={16} className="shrink-0 text-emerald-400" />
                 ) : i === stepIndex ? (
                   <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-accent/30 border-t-accent" />
                 ) : (
@@ -183,8 +176,7 @@ function LevelBadge({ level }: { level: string }) {
     INTERMEDIATE: "bg-amber-500/15 text-amber-300",
     ADVANCED: "bg-red-500/15 text-red-300",
   };
-  const known =
-    level === "BEGINNER" || level === "INTERMEDIATE" || level === "ADVANCED";
+  const known = level === "BEGINNER" || level === "INTERMEDIATE" || level === "ADVANCED";
   return (
     <span
       className={cn(
@@ -224,9 +216,7 @@ function DraftPreview({
                   </span>
                 )}
               </div>
-              <h2 className="font-display text-2xl text-text">
-                {draft.course.title}
-              </h2>
+              <h2 className="font-display text-2xl text-text">{draft.course.title}</h2>
               {draft.course.description && (
                 <p className="mt-2 text-sm leading-relaxed text-text-soft">
                   {draft.course.description}
@@ -254,9 +244,7 @@ function DraftPreview({
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent/15 text-xs font-semibold text-accent">
                     {i + 1}
                   </span>
-                  <span className="truncate font-medium text-text">
-                    {page.title}
-                  </span>
+                  <span className="truncate font-medium text-text">{page.title}</span>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {kinds.map((kind) => (
@@ -295,12 +283,7 @@ function DraftPreview({
           {t("importEdit")}
           <ArrowRightIcon size={16} />
         </GlassButton>
-        <GlassButton
-          variant="ghost"
-          size="lg"
-          onClick={onRegenerate}
-          disabled={importing}
-        >
+        <GlassButton variant="ghost" size="lg" onClick={onRegenerate} disabled={importing}>
           <SparklesIcon size={16} />
           {t("regenerate")}
         </GlassButton>
@@ -378,15 +361,11 @@ function PromptHelpPopover() {
           <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-accent">
             Conseils pour un meilleur cours
           </p>
-          <p className="mb-3 text-xs text-text-soft">
-            Précisez dans le sujet ou les idées clés :
-          </p>
+          <p className="mb-3 text-xs text-text-soft">Précisez dans le sujet ou les idées clés :</p>
           <ul className="space-y-2">
             {PROMPT_TIPS.map(({ label, example }) => (
               <li key={label} className="flex gap-2 text-xs">
-                <span className="mt-0.5 shrink-0 font-medium text-text">
-                  {label} —
-                </span>
+                <span className="mt-0.5 shrink-0 font-medium text-text">{label} —</span>
                 <span className="text-text-soft">{example}</span>
               </li>
             ))}
@@ -394,8 +373,8 @@ function PromptHelpPopover() {
           <p className="mt-3 border-t border-white/10 pt-3 text-[11px] text-muted">
             Exemple :{" "}
             <em className="text-text-soft">
-              &quot;Introduction à Docker pour des lycéens en terminale NSI, ton
-              accessible, avec des analogies du quotidien&quot;
+              &quot;Introduction à Docker pour des lycéens en terminale NSI, ton accessible, avec
+              des analogies du quotidien&quot;
             </em>
           </p>
         </div>
@@ -482,9 +461,7 @@ export function AiGeneratorForm() {
                 type="text"
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
-                onKeyDown={(e) =>
-                  e.key === "Enter" && canGenerate && handleGenerate()
-                }
+                onKeyDown={(e) => e.key === "Enter" && canGenerate && handleGenerate()}
                 placeholder={t("topicPlaceholder")}
                 maxLength={200}
                 className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-text placeholder:text-text-soft outline-none transition-colors focus:border-accent/50 focus:bg-white/8"
@@ -496,9 +473,7 @@ export function AiGeneratorForm() {
 
             {/* Level */}
             <div className="space-y-2">
-              <label className="block text-sm font-medium text-text">
-                {t("levelLabel")}
-              </label>
+              <label className="block text-sm font-medium text-text">{t("levelLabel")}</label>
               <div className="grid gap-2 sm:grid-cols-3">
                 {LEVEL_VALUES.map((value) => (
                   <button
@@ -512,9 +487,7 @@ export function AiGeneratorForm() {
                         : "border-white/10 bg-white/5 text-text hover:border-white/20 hover:bg-white/8",
                     )}
                   >
-                    <div className="text-sm font-medium">
-                      {t(`level.${value}`)}
-                    </div>
+                    <div className="text-sm font-medium">{t(`level.${value}`)}</div>
                     <div className="mt-0.5 text-[11px] opacity-70">
                       {t(`levelDescription.${value}`)}
                     </div>
@@ -525,9 +498,7 @@ export function AiGeneratorForm() {
 
             {/* Language */}
             <div className="space-y-2">
-              <label className="block text-sm font-medium text-text">
-                {t("languageLabel")}
-              </label>
+              <label className="block text-sm font-medium text-text">{t("languageLabel")}</label>
               <div className="flex gap-2">
                 {(["fr", "en"] as Language[]).map((lang) => (
                   <button
@@ -551,9 +522,7 @@ export function AiGeneratorForm() {
             <div className="space-y-2">
               <label className="block text-sm font-medium text-text">
                 {t("keyIdeasLabel")}{" "}
-                <span className="font-normal text-muted">
-                  {t("keyIdeasOptional")}
-                </span>
+                <span className="font-normal text-muted">{t("keyIdeasOptional")}</span>
               </label>
               <KeyIdeasInput ideas={keyIdeas} onChange={setKeyIdeas} />
             </div>

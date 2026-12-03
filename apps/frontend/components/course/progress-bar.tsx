@@ -39,11 +39,7 @@ export function ProgressBar({
           }}
         />
       </div>
-      {showLabel && (
-        <div className="mt-1 text-[0.78rem] text-muted">
-          {formatPercent(value)}
-        </div>
-      )}
+      {showLabel && <div className="mt-1 text-[0.78rem] text-muted">{formatPercent(value)}</div>}
     </div>
   );
 }

@@ -57,11 +57,7 @@ function slugify(s: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-export function CourseForm({
-  course,
-  labels,
-  cancelHref = "/admin/courses",
-}: CourseFormProps) {
+export function CourseForm({ course, labels, cancelHref = "/admin/courses" }: CourseFormProps) {
   const router = useRouter();
   const isEdit = !!course;
   const [title, setTitle] = useState(course?.title ?? "");
@@ -69,9 +65,7 @@ export function CourseForm({
   const [slugTouched, setSlugTouched] = useState(!!course);
   const [description, setDescription] = useState(course?.description ?? "");
   const [category, setCategory] = useState(course?.category ?? "");
-  const [level, setLevel] = useState<CourseLevel | "">(
-    (course?.level as CourseLevel | null) ?? "",
-  );
+  const [level, setLevel] = useState<CourseLevel | "">((course?.level as CourseLevel | null) ?? "");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -199,12 +193,7 @@ export function CourseForm({
       {error && <GlassFieldError>{error}</GlassFieldError>}
 
       <div className="flex flex-wrap items-center gap-3 pt-2">
-        <GlassButton
-          type="submit"
-          variant="primary"
-          disabled={submitting}
-          loading={submitting}
-        >
+        <GlassButton type="submit" variant="primary" disabled={submitting} loading={submitting}>
           {isEdit ? labels.submitUpdate : labels.submitCreate}
         </GlassButton>
         <GlassButton

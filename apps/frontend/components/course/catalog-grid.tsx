@@ -17,11 +17,7 @@ interface CatalogGridProps {
   locale: "fr" | "en";
 }
 
-export function CatalogGrid({
-  allCourses,
-  groupCourseIds,
-  locale,
-}: CatalogGridProps) {
+export function CatalogGrid({ allCourses, groupCourseIds, locale }: CatalogGridProps) {
   const t = useTranslations("catalog");
   const [scope, setScope] = useState<"all" | "mine">("all");
   const [query, setQuery] = useState("");

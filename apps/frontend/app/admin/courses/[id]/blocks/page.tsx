@@ -2,11 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
-import {
-  getAllCourses,
-  getCoursePages,
-  getMyAuthoredCourses,
-} from "@/app/actions/courses";
+import { getAllCourses, getCoursePages, getMyAuthoredCourses } from "@/app/actions/courses";
 import { AdminBreadcrumb, AdminShell } from "@/components/admin/admin-shell";
 import { CourseEditor } from "@/components/admin/course-editor";
 import { requireRole } from "@/components/admin/role-guard";

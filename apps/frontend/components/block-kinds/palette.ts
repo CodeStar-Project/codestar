@@ -14,12 +14,7 @@ import type { BlockPayload } from "./types";
 
 export type PaletteGroup = "text" | "highlight" | "media" | "interactive";
 
-export const PALETTE_GROUPS: PaletteGroup[] = [
-  "text",
-  "highlight",
-  "media",
-  "interactive",
-];
+export const PALETTE_GROUPS: PaletteGroup[] = ["text", "highlight", "media", "interactive"];
 
 export interface PaletteEntry {
   /** Stable id (unique across tone variants of CALLOUT). */

@@ -15,22 +15,14 @@ const MAX: Record<NonNullable<StudentShellProps["maxWidth"]>, string> = {
   wide: "max-w-7xl",
 };
 
-export function StudentShell({
-  children,
-  className,
-  maxWidth = "default",
-}: StudentShellProps) {
+export function StudentShell({ children, className, maxWidth = "default" }: StudentShellProps) {
   return (
     <>
       <MeshBackground />
       <TopNav />
       <main
         id="main"
-        className={cn(
-          "mx-auto px-6 py-12 md:px-8 md:py-16",
-          MAX[maxWidth],
-          className,
-        )}
+        className={cn("mx-auto px-6 py-12 md:px-8 md:py-16", MAX[maxWidth], className)}
       >
         {children}
       </main>

@@ -27,9 +27,7 @@ function systemResolved(): ResolvedTheme {
   if (typeof window === "undefined") {
     return DEFAULT_THEME === "light" ? "light" : "dark";
   }
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
 function applyResolved(theme: Theme): ResolvedTheme {
@@ -50,8 +48,7 @@ export function ThemeProvider({
   children: React.ReactNode;
 }) {
   const [theme, setThemeState] = React.useState<Theme>(initialTheme);
-  const [resolved, setResolved] =
-    React.useState<ResolvedTheme>(initialResolved);
+  const [resolved, setResolved] = React.useState<ResolvedTheme>(initialResolved);
 
   // Keep `system` in sync with OS changes while the page is open.
   React.useEffect(() => {
@@ -69,11 +66,7 @@ export function ThemeProvider({
   }, []);
 
   const toggle = React.useCallback(() => {
-    setTheme(
-      (theme === "system" ? systemResolved() : theme) === "dark"
-        ? "light"
-        : "dark",
-    );
+    setTheme((theme === "system" ? systemResolved() : theme) === "dark" ? "light" : "dark");
   }, [theme, setTheme]);
 
   const value = React.useMemo<ThemeContextValue>(
@@ -81,9 +74,7 @@ export function ThemeProvider({
     [theme, resolved, setTheme, toggle],
   );
 
-  return (
-    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
-  );
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
 export function useTheme(): ThemeContextValue {

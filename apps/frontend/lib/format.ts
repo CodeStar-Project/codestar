@@ -10,10 +10,7 @@ export function formatPercent(progress: string | number): string {
   return `${Math.round(parseProgress(progress) * 100)}%`;
 }
 
-export function formatDate(
-  iso: string | null | undefined,
-  locale = "fr",
-): string {
+export function formatDate(iso: string | null | undefined, locale = "fr"): string {
   if (!iso) return "";
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";

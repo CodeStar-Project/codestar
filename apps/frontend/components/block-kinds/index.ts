@@ -2,14 +2,7 @@ import type { CourseBlockKind } from "@/lib/types";
 
 import { CalloutModule } from "./callout";
 import { CodeModule } from "./code";
-import {
-  H1Module,
-  H2Module,
-  H3Module,
-  H4Module,
-  H5Module,
-  H6Module,
-} from "./heading";
+import { H1Module, H2Module, H3Module, H4Module, H5Module, H6Module } from "./heading";
 import { ImageModule } from "./image";
 import { ParagraphModule } from "./paragraph";
 import { QuizModule } from "./quiz";
@@ -42,9 +35,7 @@ export function getModule(kind: CourseBlockKind): BlockKindModule | null {
   return BLOCK_REGISTRY[kind] ?? null;
 }
 
-export function defaultPayloadFor(
-  kind: CourseBlockKind,
-): Record<string, unknown> {
+export function defaultPayloadFor(kind: CourseBlockKind): Record<string, unknown> {
   return BLOCK_REGISTRY[kind]?.defaultPayload?.() ?? {};
 }
 

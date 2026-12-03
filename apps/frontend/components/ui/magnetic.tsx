@@ -18,11 +18,7 @@ interface MagneticProps {
   className?: string;
 }
 
-export function Magnetic({
-  children,
-  strength = 14,
-  className,
-}: MagneticProps) {
+export function Magnetic({ children, strength = 14, className }: MagneticProps) {
   const ref = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
@@ -57,10 +53,7 @@ export function Magnetic({
   }, [strength]);
 
   return (
-    <div
-      ref={ref}
-      className={cn("transition-transform duration-300 ease-out", className)}
-    >
+    <div ref={ref} className={cn("transition-transform duration-300 ease-out", className)}>
       {children}
     </div>
   );

@@ -22,9 +22,7 @@ export default async function GroupsPage() {
 
   return (
     <AdminShell>
-      <AdminBreadcrumb
-        items={[{ label: "Admin", href: "/admin" }, { label: t("title") }]}
-      />
+      <AdminBreadcrumb items={[{ label: "Admin", href: "/admin" }, { label: t("title") }]} />
       <PageHeader
         kicker={t("kicker")}
         title={t("title")}

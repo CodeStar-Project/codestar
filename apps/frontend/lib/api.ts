@@ -59,12 +59,7 @@ function actorIdFromToken(token: string | undefined): string | undefined {
   }
 }
 
-function logRequestFailure(
-  method: string,
-  path: string,
-  status: number,
-  token?: string,
-) {
+function logRequestFailure(method: string, path: string, status: number, token?: string) {
   const route = path.split("?")[0];
   const actorId = actorIdFromToken(token);
   if (status >= 500)
@@ -74,23 +69,15 @@ function logRequestFailure(
       status,
       actorId,
     });
-  else if (status === 0)
-    logger.warn("api", "network error", { method, route, actorId });
-  else if (status === 408)
-    logger.warn("api", "request timeout", { method, route, actorId });
+  else if (status === 0) logger.warn("api", "network error", { method, route, actorId });
+  else if (status === 408) logger.warn("api", "request timeout", { method, route, actorId });
   else if (status === 400 || status === 422)
     logger.debug("api", "bad request", { method, route, status, actorId });
 }
 
 export async function apiFetch<T>(
   path: string,
-  {
-    body,
-    withAuth = true,
-    headers,
-    timeoutMs = DEFAULT_TIMEOUT_MS,
-    ...rest
-  }: ApiFetchOptions = {},
+  { body, withAuth = true, headers, timeoutMs = DEFAULT_TIMEOUT_MS, ...rest }: ApiFetchOptions = {},
 ): Promise<T | undefined> {
   const finalHeaders = new Headers(headers);
   if (body !== undefined && !finalHeaders.has("Content-Type")) {
@@ -133,11 +120,8 @@ export async function apiFetch<T>(
     clearTimeout(timeoutId);
   }
 
-  const isNoContent =
-    res.status === 204 || res.headers.get("content-length") === "0";
-  const isJson = (res.headers.get("content-type") ?? "").includes(
-    "application/json",
-  );
+  const isNoContent = res.status === 204 || res.headers.get("content-length") === "0";
+  const isJson = (res.headers.get("content-type") ?? "").includes("application/json");
 
   let parsed: ApiResponse<T> | null = null;
   if (!isNoContent && isJson) {
@@ -150,10 +134,7 @@ export async function apiFetch<T>(
 
   if (!res.ok) {
     logRequestFailure(rest.method ?? "GET", path, res.status, token);
-    throw new ApiError(
-      res.status,
-      parsed?.message ?? `HTTP error ${res.status}`,
-    );
+    throw new ApiError(res.status, parsed?.message ?? `HTTP error ${res.status}`);
   }
 
   if (!parsed) {
@@ -199,9 +180,7 @@ export async function apiUpload<T>(
     clearTimeout(timeoutId);
   }
 
-  const isJson = (res.headers.get("content-type") ?? "").includes(
-    "application/json",
-  );
+  const isJson = (res.headers.get("content-type") ?? "").includes("application/json");
   let parsed: ApiResponse<T> | null = null;
 
   if (isJson) {
@@ -214,10 +193,7 @@ export async function apiUpload<T>(
 
   if (!res.ok) {
     logRequestFailure("POST", path, res.status, token);
-    throw new ApiError(
-      res.status,
-      parsed?.message ?? `HTTP error ${res.status}`,
-    );
+    throw new ApiError(res.status, parsed?.message ?? `HTTP error ${res.status}`);
   }
 
   return parsed?.data as T;
@@ -282,8 +258,7 @@ export async function apiFetchText(
     if (text.trim()) {
       if (contentType.includes("application/json")) {
         try {
-          message =
-            (JSON.parse(text) as { message?: string }).message ?? message;
+          message = (JSON.parse(text) as { message?: string }).message ?? message;
         } catch {
           message = text;
         }

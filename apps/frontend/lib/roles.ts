@@ -11,10 +11,7 @@ const PRIVILEGE_LEVEL: Record<Role, number> = {
   SUPER_ADMIN: 40,
 };
 
-export function isAtLeast(
-  actual: Role | undefined | null,
-  required: Role,
-): boolean {
+export function isAtLeast(actual: Role | undefined | null, required: Role): boolean {
   if (!actual) return false;
   return PRIVILEGE_LEVEL[actual] >= PRIVILEGE_LEVEL[required];
 }

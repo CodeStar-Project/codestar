@@ -11,11 +11,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
-import {
-  joinGroupAction,
-  signInAction,
-  signUpAction,
-} from "@/app/actions/auth";
+import { joinGroupAction, signInAction, signUpAction } from "@/app/actions/auth";
 import { BrandMark } from "@/components/brand-mark";
 import { useInstanceBranding } from "@/components/branding-provider";
 import { AuroraLayer } from "@/components/home/aurora-layer";
@@ -63,11 +59,7 @@ export function LoginShell({
     );
 
   const tagline = t(
-    mode === "signin"
-      ? "taglines.signin"
-      : mode === "signup"
-        ? "taglines.signup"
-        : "taglines.join",
+    mode === "signin" ? "taglines.signin" : mode === "signup" ? "taglines.signup" : "taglines.join",
   );
 
   return (
@@ -100,11 +92,7 @@ export function LoginShell({
             </div>
           )}
 
-          <LoginForm
-            mode={mode}
-            initialCode={initialCode}
-            nextPath={nextPath}
-          />
+          <LoginForm mode={mode} initialCode={initialCode} nextPath={nextPath} />
 
           <p className="mt-8 text-center text-[0.88rem] text-text-soft">
             {mode === "signin" ? (
@@ -154,13 +142,7 @@ export function LoginShell({
    Mode tabs
    ============================================================ */
 
-function ModeTabs({
-  mode,
-  onChange,
-}: {
-  mode: LoginMode;
-  onChange: (m: LoginMode) => void;
-}) {
+function ModeTabs({ mode, onChange }: { mode: LoginMode; onChange: (m: LoginMode) => void }) {
   const t = useTranslations("login.modes");
   const tAria = useTranslations("login");
   const modes: LoginMode[] = ["signin", "signup", "join"];
@@ -251,12 +233,10 @@ function LoginForm({
   const validate = (s: FormState): FormErrors => {
     const e: FormErrors = {};
     if (!s.email) e.email = tErrors("emailRequired");
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email))
-      e.email = tErrors("emailInvalid");
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email)) e.email = tErrors("emailInvalid");
 
     if (!s.password) e.password = tErrors("passwordRequired");
-    else if (mode === "signup" && s.password.length < 8)
-      e.password = tErrors("passwordTooShort");
+    else if (mode === "signup" && s.password.length < 8) e.password = tErrors("passwordTooShort");
 
     const trimmedCode = s.code.trim();
     if (requireCode && !trimmedCode) {
@@ -323,18 +303,8 @@ function LoginForm({
   };
 
   return (
-    <form
-      ref={formRef}
-      className="mt-8 space-y-4"
-      onSubmit={onSubmit}
-      noValidate
-    >
-      <GlassField
-        label={tFields("email")}
-        htmlFor="email"
-        required
-        error={errors.email}
-      >
+    <form ref={formRef} className="mt-8 space-y-4" onSubmit={onSubmit} noValidate>
+      <GlassField label={tFields("email")} htmlFor="email" required error={errors.email}>
         <div className="relative">
           <GlassInput
             id="email"
@@ -357,9 +327,7 @@ function LoginForm({
           <span className="flex items-center justify-between">
             <span>{tFields("password")}</span>
             {mode === "signin" && (
-              <span className="text-[0.78rem] text-muted">
-                {tFields("passwordRecoverySoon")}
-              </span>
+              <span className="text-[0.78rem] text-muted">{tFields("passwordRecoverySoon")}</span>
             )}
           </span>
         }
@@ -373,15 +341,11 @@ function LoginForm({
             id="password"
             name="password"
             type="password"
-            autoComplete={
-              mode === "signin" ? "current-password" : "new-password"
-            }
+            autoComplete={mode === "signin" ? "current-password" : "new-password"}
             required
             aria-invalid={!!errors.password}
             value={state.password}
-            onChange={(e) =>
-              setState((s) => ({ ...s, password: e.target.value }))
-            }
+            onChange={(e) => setState((s) => ({ ...s, password: e.target.value }))}
             className="pr-11"
           />
           <ValidCheck show={passwordValid} />
@@ -393,9 +357,7 @@ function LoginForm({
           label={tFields("code")}
           htmlFor="code"
           required={requireCode}
-          helper={
-            requireCode ? tFields("codeHelper") : tFields("codeHelperOptional")
-          }
+          helper={requireCode ? tFields("codeHelper") : tFields("codeHelperOptional")}
           error={errors.code}
         >
           <div className="relative">
@@ -486,11 +448,7 @@ function DecorativeAside() {
   const branding = useInstanceBranding();
   const t = useTranslations("login.aside");
 
-  const facts = [
-    t("facts.openSource"),
-    t("facts.license"),
-    t("facts.selfHosted"),
-  ];
+  const facts = [t("facts.openSource"), t("facts.license"), t("facts.selfHosted")];
 
   return (
     <aside
@@ -515,14 +473,9 @@ function DecorativeAside() {
       <AuroraLayer />
 
       <div className="relative flex h-full flex-col justify-between p-12">
-        <div
-          className="fx-rise flex items-center gap-2.5"
-          style={{ animationDelay: "0.1s" }}
-        >
+        <div className="fx-rise flex items-center gap-2.5" style={{ animationDelay: "0.1s" }}>
           <BrandMark size={34} logo={branding.logo} accent={branding.accent} />
-          <span className="text-[1.05rem] font-semibold text-text">
-            {branding.name}
-          </span>
+          <span className="text-[1.05rem] font-semibold text-text">{branding.name}</span>
         </div>
 
         <div>
@@ -542,11 +495,7 @@ function DecorativeAside() {
 
         <ul className="flex flex-wrap items-center gap-2">
           {facts.map((fact, i) => (
-            <li
-              key={fact}
-              className="fx-rise"
-              style={{ animationDelay: `${0.5 + i * 0.1}s` }}
-            >
+            <li key={fact} className="fx-rise" style={{ animationDelay: `${0.5 + i * 0.1}s` }}>
               <GlassChip variant="default" size="sm" className="fx-sheen">
                 {fact}
               </GlassChip>

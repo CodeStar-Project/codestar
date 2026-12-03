@@ -34,8 +34,7 @@ export function BrandMark({
   className,
 }: BrandMarkProps) {
   // Uploaded / URL logo wins over presets.
-  const imageSrc =
-    logo && logo.kind !== "preset" && logo.value ? logo.value : null;
+  const imageSrc = logo && logo.kind !== "preset" && logo.value ? logo.value : null;
 
   if (imageSrc) {
     return (
@@ -88,13 +87,7 @@ export function BrandMark({
   }
 
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      className={className}
-      aria-hidden
-    >
+    <svg width={size} height={size} viewBox="0 0 24 24" className={className} aria-hidden>
       <defs>
         <linearGradient id={gradientID} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor={accent} />

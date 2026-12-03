@@ -16,13 +16,7 @@ import { StatCard } from "@/components/course/stat-card";
 import { GlassButton } from "@/components/ui/glass-button";
 import { GlassCard, GlassCardContent } from "@/components/ui/glass-card";
 import { GlassChip } from "@/components/ui/glass-chip";
-import {
-  BookIcon,
-  ChartIcon,
-  PlusIcon,
-  SparklesIcon,
-  UsersIcon,
-} from "@/components/ui/icons";
+import { BookIcon, ChartIcon, PlusIcon, SparklesIcon, UsersIcon } from "@/components/ui/icons";
 import { isSuperAdmin } from "@/lib/roles";
 import type { CourseSummary, GroupResponse, Role } from "@/lib/types";
 
@@ -33,8 +27,7 @@ const ROLE_ORDER: Role[] = ["STUDENT", "TEACHER", "ADMIN", "SUPER_ADMIN"];
 /** Module-scope (not a component) so the `now` read stays out of render. */
 function countActiveGroups(groups: GroupResponse[]): number {
   const now = Date.now();
-  return groups.filter((g) => !g.endsAt || new Date(g.endsAt).getTime() >= now)
-    .length;
+  return groups.filter((g) => !g.endsAt || new Date(g.endsAt).getTime() >= now).length;
 }
 
 export default async function AdminDashboardPage() {
@@ -42,16 +35,15 @@ export default async function AdminDashboardPage() {
   const superAdmin = isSuperAdmin(me.role);
   const locale = (await getLocale()) as "fr" | "en";
 
-  const [t, tRoles, branding, courses, groups, users, settings] =
-    await Promise.all([
-      getTranslations("admin"),
-      getTranslations("roles"),
-      getInstanceBranding(),
-      getAllCourses(),
-      getAllGroups(),
-      getAllUsers(),
-      getSettings(),
-    ]);
+  const [t, tRoles, branding, courses, groups, users, settings] = await Promise.all([
+    getTranslations("admin"),
+    getTranslations("roles"),
+    getInstanceBranding(),
+    getAllCourses(),
+    getAllGroups(),
+    getAllUsers(),
+    getSettings(),
+  ]);
 
   const published = courses.filter((c) => c.status === "PUBLISHED").length;
   const drafts = courses.filter((c) => c.status === "DRAFT").length;
@@ -108,11 +100,7 @@ export default async function AdminDashboardPage() {
           hint={t("kpi.publishedDrafts", { published, drafts })}
           icon={<BookIcon size={18} />}
         />
-        <StatCard
-          label={t("stats.published")}
-          value={published}
-          icon={<ChartIcon size={18} />}
-        />
+        <StatCard label={t("stats.published")} value={published} icon={<ChartIcon size={18} />} />
         <StatCard
           label={t("kpi.users")}
           value={users.length}
@@ -131,9 +119,7 @@ export default async function AdminDashboardPage() {
       <div className="mt-6 grid gap-4 lg:grid-cols-2">
         <GlassCard variant="default">
           <GlassCardContent className="p-6">
-            <h2 className="mb-4 font-display text-xl text-text">
-              {t("kpi.catalogHealth")}
-            </h2>
+            <h2 className="mb-4 font-display text-xl text-text">{t("kpi.catalogHealth")}</h2>
             <div className="space-y-3">
               <CatalogBar
                 label={t("kpi.published")}
@@ -159,9 +145,7 @@ export default async function AdminDashboardPage() {
 
         <GlassCard variant="default">
           <GlassCardContent className="p-6">
-            <h2 className="mb-4 font-display text-xl text-text">
-              {t("kpi.usersByRole")}
-            </h2>
+            <h2 className="mb-4 font-display text-xl text-text">{t("kpi.usersByRole")}</h2>
             <ul className="space-y-3">
               {usersByRole.map(({ role, count }) => (
                 <li key={role} className="flex items-center gap-3">
@@ -174,9 +158,7 @@ export default async function AdminDashboardPage() {
                       style={{ width: `${(count / maxRoleCount) * 100}%` }}
                     />
                   </span>
-                  <span className="w-8 text-right font-mono text-[0.82rem] text-text">
-                    {count}
-                  </span>
+                  <span className="w-8 text-right font-mono text-[0.82rem] text-text">{count}</span>
                 </li>
               ))}
             </ul>
@@ -220,10 +202,7 @@ export default async function AdminDashboardPage() {
                     {settings && (
                       <>
                         <span aria-hidden>·</span>
-                        <GlassChip
-                          variant={settings.signupOpen ? "success" : "default"}
-                          size="sm"
-                        >
+                        <GlassChip variant={settings.signupOpen ? "success" : "default"} size="sm">
                           {t(
                             settings.signupOpen
                               ? "superAdmin.signupOpen"
@@ -266,10 +245,7 @@ export default async function AdminDashboardPage() {
               </li>
             ))}
             {recent.length === 0 && (
-              <GlassCard
-                variant="plain"
-                className="p-6 text-center text-text-soft"
-              >
+              <GlassCard variant="plain" className="p-6 text-center text-text-soft">
                 {t("table.empty")}
               </GlassCard>
             )}
@@ -281,10 +257,7 @@ export default async function AdminDashboardPage() {
             {t("groupsTitle")}
           </h2>
           {groups.length === 0 ? (
-            <GlassCard
-              variant="plain"
-              className="p-6 text-center text-text-soft"
-            >
+            <GlassCard variant="plain" className="p-6 text-center text-text-soft">
               {t("noGroups")}
             </GlassCard>
           ) : (
@@ -295,9 +268,7 @@ export default async function AdminDashboardPage() {
                     <GlassCardContent className="flex flex-wrap items-center justify-between gap-3 p-4">
                       <div className="min-w-0">
                         <div className="font-medium text-text">{g.name}</div>
-                        <div className="text-[0.82rem] text-muted">
-                          {g.slug}
-                        </div>
+                        <div className="text-[0.82rem] text-muted">{g.slug}</div>
                       </div>
                       <div className="flex flex-wrap items-center gap-3 text-[0.85rem]">
                         <Link
@@ -352,34 +323,21 @@ function CatalogBar({
   const pct = total > 0 ? Math.round((value / total) * 100) : 0;
   return (
     <div className="flex items-center gap-3">
-      <span className="w-24 shrink-0 text-[0.85rem] text-text-soft">
-        {label}
-      </span>
+      <span className="w-24 shrink-0 text-[0.85rem] text-text-soft">{label}</span>
       <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-[color:var(--glass-bg-strong)]">
         <span
           className="block h-full rounded-full"
           style={{ width: `${pct}%`, background: tone }}
         />
       </span>
-      <span className="w-8 text-right font-mono text-[0.82rem] text-text">
-        {value}
-      </span>
+      <span className="w-8 text-right font-mono text-[0.82rem] text-text">{value}</span>
     </div>
   );
 }
 
-function RecentCourse({
-  course,
-  locale,
-}: {
-  course: CourseSummary;
-  locale: "fr" | "en";
-}) {
+function RecentCourse({ course, locale }: { course: CourseSummary; locale: "fr" | "en" }) {
   return (
-    <Link
-      href={`/admin/courses/${course.id}`}
-      className="block focus-visible:outline-none"
-    >
+    <Link href={`/admin/courses/${course.id}`} className="block focus-visible:outline-none">
       <GlassCard variant="default" interactive>
         <GlassCardContent className="flex items-center justify-between gap-3 p-4">
           <div className="min-w-0">

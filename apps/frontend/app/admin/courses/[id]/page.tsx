@@ -45,9 +45,7 @@ export default async function EditCoursePage({ params }: PageProps) {
         actions={
           <>
             <GlassButton asChild variant="primary">
-              <Link href={`/admin/courses/${course.id}/blocks`}>
-                {t("editBlocks")}
-              </Link>
+              <Link href={`/admin/courses/${course.id}/blocks`}>{t("editBlocks")}</Link>
             </GlassButton>
             <GlassButton asChild variant="ghost">
               <Link href={`/courses/${course.slug}`} target="_blank">

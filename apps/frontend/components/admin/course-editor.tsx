@@ -19,14 +19,7 @@ import {
 import { CSS } from "@dnd-kit/utilities";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  useTransition,
-} from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 
 import {
@@ -150,8 +143,7 @@ function toRenderBlock(d: DraftBlock): CourseBlock {
 function countWords(pages: DraftPage[]): number {
   let n = 0;
   const eat = (s: unknown) => {
-    if (typeof s === "string")
-      n += s.trim().split(/\s+/).filter(Boolean).length;
+    if (typeof s === "string") n += s.trim().split(/\s+/).filter(Boolean).length;
     else if (Array.isArray(s)) s.forEach(eat);
   };
   for (const page of pages) {
@@ -188,15 +180,11 @@ export function CourseEditor({
   const tErr = useTranslations("errors");
   const router = useRouter();
 
-  const [mode, setMode] = useState<Mode>(() =>
-    hasAnyBlock(initialPages) ? "build" : "start",
-  );
+  const [mode, setMode] = useState<Mode>(() => (hasAnyBlock(initialPages) ? "build" : "start"));
   const [pages, setPages] = useState<DraftPage[]>(() =>
     initialPages.length > 0 ? initialPages.map(toDraftPage) : [emptyPage()],
   );
-  const [currentPageId, setCurrentPageId] = useState<string>(
-    () => initialPages[0]?.id ?? "",
-  );
+  const [currentPageId, setCurrentPageId] = useState<string>(() => initialPages[0]?.id ?? "");
   const [title, setTitle] = useState(initialTitle);
   const [status, setStatus] = useState<CourseStatus>(initialStatus);
   const [view, setView] = useState<View>("edit");
@@ -219,8 +207,7 @@ export function CourseEditor({
     }),
   );
 
-  const currentPage =
-    pages.find((p) => p.localId === currentPageId) ?? pages[0];
+  const currentPage = pages.find((p) => p.localId === currentPageId) ?? pages[0];
   const currentBlocks = useMemo(() => currentPage?.blocks ?? [], [currentPage]);
   const pageFull = currentBlocks.length >= maxBlocksPerPage;
 
@@ -231,9 +218,7 @@ export function CourseEditor({
 
   // ---- page ops ----
   function updateCurrentPage(fn: (p: DraftPage) => DraftPage) {
-    setPages((prev) =>
-      prev.map((p) => (p.localId === currentPage?.localId ? fn(p) : p)),
-    );
+    setPages((prev) => prev.map((p) => (p.localId === currentPage?.localId ? fn(p) : p)));
     markDirty();
   }
 
@@ -282,9 +267,7 @@ export function CourseEditor({
     updateCurrentPage((p) => ({
       ...p,
       blocks: p.blocks.map((b) =>
-        b.localId === localId
-          ? { ...b, payload: { ...b.payload, ...patch } }
-          : b,
+        b.localId === localId ? { ...b, payload: { ...b.payload, ...patch } } : b,
       ),
     }));
   }
@@ -493,10 +476,8 @@ export function CourseEditor({
           const meta = parsed.course;
           const metaPatch: UpdateCoursePayload = {};
           if (meta.title) metaPatch.title = meta.title;
-          if (meta.description != null)
-            metaPatch.description = meta.description ?? undefined;
-          if (meta.category != null)
-            metaPatch.category = meta.category ?? undefined;
+          if (meta.description != null) metaPatch.description = meta.description ?? undefined;
+          if (meta.category != null) metaPatch.category = meta.category ?? undefined;
           if (meta.level) metaPatch.level = meta.level as CourseLevel;
           if (Object.keys(metaPatch).length > 0) {
             await updateCourse(courseId, metaPatch);
@@ -516,16 +497,10 @@ export function CourseEditor({
       .catch(() => setError(tErr("unknown")));
   }
 
-  const totalBlocks = useMemo(
-    () => pages.reduce((acc, p) => acc + p.blocks.length, 0),
-    [pages],
-  );
+  const totalBlocks = useMemo(() => pages.reduce((acc, p) => acc + p.blocks.length, 0), [pages]);
   const words = useMemo(() => countWords(pages), [pages]);
   const minutes = Math.max(1, Math.ceil(words / 200));
-  const pageWords = useMemo(
-    () => (currentPage ? countWords([currentPage]) : 0),
-    [currentPage],
-  );
+  const pageWords = useMemo(() => (currentPage ? countWords([currentPage]) : 0), [currentPage]);
   const pageMinutes = Math.max(1, Math.ceil(pageWords / 200));
 
   const fileInput = (
@@ -544,9 +519,7 @@ export function CourseEditor({
       <div className="mx-auto max-w-3xl">
         {fileInput}
         <div className="mb-7 text-center">
-          <h2 className="font-display text-[1.7rem] text-text">
-            {t("start.title")}
-          </h2>
+          <h2 className="font-display text-[1.7rem] text-text">{t("start.title")}</h2>
           <p className="mt-1 text-text-soft">{t("start.lead")}</p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -555,12 +528,8 @@ export function CourseEditor({
               <span className="flex h-11 w-11 items-center justify-center rounded-[var(--r)] bg-[color:var(--color-accent-soft)] text-[color:var(--color-accent)]">
                 <UploadIcon size={20} />
               </span>
-              <h3 className="font-display text-[1.3rem] text-text">
-                {t("start.importTitle")}
-              </h3>
-              <p className="flex-1 text-[0.92rem] text-text-soft">
-                {t("start.importDesc")}
-              </p>
+              <h3 className="font-display text-[1.3rem] text-text">{t("start.importTitle")}</h3>
+              <p className="flex-1 text-[0.92rem] text-text-soft">{t("start.importDesc")}</p>
               <div>
                 <GlassButton
                   type="button"
@@ -579,18 +548,10 @@ export function CourseEditor({
               <span className="flex h-11 w-11 items-center justify-center rounded-[var(--r)] bg-[color:var(--glass-bg-strong)] text-text-soft">
                 <PlusIcon size={20} />
               </span>
-              <h3 className="font-display text-[1.3rem] text-text">
-                {t("start.composeTitle")}
-              </h3>
-              <p className="flex-1 text-[0.92rem] text-text-soft">
-                {t("start.composeDesc")}
-              </p>
+              <h3 className="font-display text-[1.3rem] text-text">{t("start.composeTitle")}</h3>
+              <p className="flex-1 text-[0.92rem] text-text-soft">{t("start.composeDesc")}</p>
               <div>
-                <GlassButton
-                  type="button"
-                  variant="glass"
-                  onClick={() => setMode("build")}
-                >
+                <GlassButton type="button" variant="glass" onClick={() => setMode("build")}>
                   <PlusIcon size={15} /> {t("start.composeButton")}
                 </GlassButton>
               </div>
@@ -616,11 +577,7 @@ export function CourseEditor({
       <div className="relative flex justify-center py-1.5">
         {open && (
           <>
-            <div
-              className="fixed inset-0 z-20"
-              aria-hidden
-              onClick={() => setPickerAt(null)}
-            />
+            <div className="fixed inset-0 z-20" aria-hidden onClick={() => setPickerAt(null)} />
             <div className="absolute top-full z-30 mt-1 w-[min(30rem,92vw)] rounded-[var(--r-lg)] border border-[color:var(--glass-border)] bg-[color:var(--glass-bg-strong)] p-3 shadow-[var(--glass-shadow)] backdrop-blur-xl">
               {PALETTE_GROUPS.map((group) => (
                 <div key={group} className="mb-2.5 last:mb-0">
@@ -681,10 +638,7 @@ export function CourseEditor({
             aria-label={t("field.courseTitle")}
             className="min-w-[10rem] flex-1 font-display"
           />
-          <GlassChip
-            variant={status === "PUBLISHED" ? "success" : "default"}
-            size="sm"
-          >
+          <GlassChip variant={status === "PUBLISHED" ? "success" : "default"} size="sm">
             {t(`status.${status}`)}
           </GlassChip>
           <div className="inline-flex rounded-full border border-[color:var(--glass-border)] p-0.5">
@@ -790,25 +744,13 @@ export function CourseEditor({
             </div>
           </details>
 
-          <span
-            className="ml-auto text-[0.78rem] text-muted"
-            aria-live="polite"
-          >
-            {saving
-              ? t("saving")
-              : dirty
-                ? t("unsaved")
-                : savedAt
-                  ? t("saved")
-                  : ""}
+          <span className="ml-auto text-[0.78rem] text-muted" aria-live="polite">
+            {saving ? t("saving") : dirty ? t("unsaved") : savedAt ? t("saved") : ""}
           </span>
         </div>
 
         {error && (
-          <p
-            className="text-[0.8rem] text-[color:var(--color-danger)]"
-            role="alert"
-          >
+          <p className="text-[0.8rem] text-[color:var(--color-danger)]" role="alert">
             {error}
           </p>
         )}
@@ -870,9 +812,7 @@ export function CourseEditor({
               variant="ghost"
               size="sm"
               onClick={() => movePage(currentPage.localId, 1)}
-              disabled={
-                pages[pages.length - 1]?.localId === currentPage.localId
-              }
+              disabled={pages[pages.length - 1]?.localId === currentPage.localId}
               aria-label={t("pages.moveRight")}
             >
               <ChevronRightIcon size={14} />
@@ -913,11 +853,7 @@ export function CourseEditor({
             {renderInserter(0)}
           </div>
         ) : (
-          <DndContext
-            sensors={sensors}
-            collisionDetection={closestCenter}
-            onDragEnd={onDragEnd}
-          >
+          <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
             <SortableContext
               items={currentBlocks.map((b) => b.localId)}
               strategy={verticalListSortingStrategy}
@@ -928,9 +864,7 @@ export function CourseEditor({
                   <div key={b.localId}>
                     <BlockCard
                       block={b}
-                      label={t(
-                        KIND_LABEL_KEY[b.kind] as Parameters<typeof t>[0],
-                      )}
+                      label={t(KIND_LABEL_KEY[b.kind] as Parameters<typeof t>[0])}
                       isFirst={i === 0}
                       isLast={i === currentBlocks.length - 1}
                       onPatch={(patch) => patchBlock(b.localId, patch)}
@@ -950,13 +884,12 @@ export function CourseEditor({
         )}
 
         <p className="mt-4 text-center font-mono text-[0.72rem] text-muted">
-          {currentBlocks.length} {t("stats.blocks")} · ~{pageMinutes}{" "}
-          {t("stats.minutes")}
+          {currentBlocks.length} {t("stats.blocks")} · ~{pageMinutes} {t("stats.minutes")}
           {pages.length > 1 && (
             <>
               {" · "}
-              {pages.length} {t("stats.pages")} · {totalBlocks}{" "}
-              {t("stats.blocks")} · ~{minutes} {t("stats.minutes")}
+              {pages.length} {t("stats.pages")} · {totalBlocks} {t("stats.blocks")} · ~{minutes}{" "}
+              {t("stats.minutes")}
             </>
           )}
         </p>

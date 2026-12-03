@@ -15,8 +15,7 @@ export interface FontPreset {
   display: string;
 }
 
-const SANS_FALLBACK =
-  '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+const SANS_FALLBACK = '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
 const SERIF_FALLBACK = "Georgia, serif";
 
 export const FONT_PRESETS: FontPreset[] = [

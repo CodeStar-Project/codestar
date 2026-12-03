@@ -41,13 +41,7 @@ export function ImageUploader({
 
   return (
     <div className="space-y-1">
-      <input
-        ref={fileRef}
-        type="file"
-        accept={ACCEPT}
-        className="hidden"
-        onChange={onFile}
-      />
+      <input ref={fileRef} type="file" accept={ACCEPT} className="hidden" onChange={onFile} />
       <GlassButton
         type="button"
         variant="glass"
@@ -60,10 +54,7 @@ export function ImageUploader({
         {label}
       </GlassButton>
       {error && (
-        <p
-          className="text-[0.78rem] text-[color:var(--color-danger)]"
-          role="alert"
-        >
+        <p className="text-[0.78rem] text-[color:var(--color-danger)]" role="alert">
           {error}
         </p>
       )}

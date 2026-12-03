@@ -19,10 +19,7 @@ interface GlassNavProps extends React.HTMLAttributes<HTMLElement> {
 }
 
 const GlassNav = React.forwardRef<HTMLElement, GlassNavProps>(
-  (
-    { className, scrollThreshold = 8, sticky = true, children, ...props },
-    ref,
-  ) => {
+  ({ className, scrollThreshold = 8, sticky = true, children, ...props }, ref) => {
     const [scrolled, setScrolled] = React.useState(false);
 
     React.useEffect(() => {
@@ -63,19 +60,15 @@ const GlassNav = React.forwardRef<HTMLElement, GlassNavProps>(
 );
 GlassNav.displayName = "GlassNav";
 
-const GlassNavInner = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ className, ...props }, ref) => (
-  <div
-    ref={ref}
-    className={cn(
-      "mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 md:px-8",
-      className,
-    )}
-    {...props}
-  />
-));
+const GlassNavInner = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={cn("mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 md:px-8", className)}
+      {...props}
+    />
+  ),
+);
 GlassNavInner.displayName = "GlassNavInner";
 
 interface GlassNavLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {

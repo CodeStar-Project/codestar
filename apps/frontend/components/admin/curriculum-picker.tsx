@@ -52,9 +52,7 @@ export function CurriculumPicker({
     const q = query.trim().toLowerCase();
     if (!q) return allCourses;
     return allCourses.filter(
-      (c) =>
-        c.title.toLowerCase().includes(q) ||
-        (c.category ?? "").toLowerCase().includes(q),
+      (c) => c.title.toLowerCase().includes(q) || (c.category ?? "").toLowerCase().includes(q),
     );
   }, [allCourses, query]);
 
@@ -111,10 +109,7 @@ export function CurriculumPicker({
             {labels.selected} ({selectedCourses.length})
           </h2>
           {selectedCourses.length === 0 ? (
-            <GlassCard
-              variant="plain"
-              className="p-6 text-center text-text-soft"
-            >
+            <GlassCard variant="plain" className="p-6 text-center text-text-soft">
               {labels.empty}
             </GlassCard>
           ) : (
@@ -137,10 +132,7 @@ export function CurriculumPicker({
             {labels.available}
           </h2>
           {availableCourses.length === 0 ? (
-            <GlassCard
-              variant="plain"
-              className="p-6 text-center text-text-soft"
-            >
+            <GlassCard variant="plain" className="p-6 text-center text-text-soft">
               {labels.emptyAvailable}
             </GlassCard>
           ) : (

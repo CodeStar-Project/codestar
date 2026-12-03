@@ -9,13 +9,7 @@ interface StatCardProps {
   className?: string;
 }
 
-export function StatCard({
-  label,
-  value,
-  hint,
-  icon,
-  className,
-}: StatCardProps) {
+export function StatCard({ label, value, hint, icon, className }: StatCardProps) {
   return (
     <GlassCard variant="default" className={cn("h-full", className)}>
       <GlassCardContent className="flex h-full flex-col gap-2 p-5">
@@ -33,9 +27,7 @@ export function StatCard({
             {label}
           </div>
         </div>
-        <div className="font-display text-[2.2rem] leading-tight text-text">
-          {value}
-        </div>
+        <div className="font-display text-[2.2rem] leading-tight text-text">{value}</div>
         {hint && <div className="text-[0.82rem] text-text-soft">{hint}</div>}
       </GlassCardContent>
     </GlassCard>

@@ -46,11 +46,7 @@ export function CatalogCourseCard({
       aria-label={course.title}
       className="group block h-full focus-visible:outline-none"
     >
-      <GlassCard
-        variant="default"
-        interactive
-        className="h-full overflow-hidden p-0"
-      >
+      <GlassCard variant="default" interactive className="h-full overflow-hidden p-0">
         {/* Cover */}
         <div
           className="relative flex h-24 items-center justify-center"
@@ -69,11 +65,7 @@ export function CatalogCourseCard({
 
         {/* Body */}
         <div className="flex h-[calc(100%-6rem)] flex-col gap-3 p-5">
-          <CourseMeta
-            category={course.category}
-            level={course.level}
-            locale={locale}
-          />
+          <CourseMeta category={course.category} level={course.level} locale={locale} />
 
           <h3 className="font-display text-[1.18rem] leading-snug tracking-tight text-text">
             {course.title}

@@ -20,12 +20,7 @@ interface GroupCardActionsProps {
   labels: Labels;
 }
 
-export function GroupCardActions({
-  groupId,
-  groupName,
-  canDelete,
-  labels,
-}: GroupCardActionsProps) {
+export function GroupCardActions({ groupId, groupName, canDelete, labels }: GroupCardActionsProps) {
   const router = useRouter();
   const [pending, start] = useTransition();
 

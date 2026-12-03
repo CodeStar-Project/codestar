@@ -41,24 +41,11 @@ export default async function LearnPage() {
   for (const list of curricula) for (const c of list) courseById.set(c.id, c);
 
   const inProgress = enrollments
-    .filter(
-      (e) =>
-        parseProgress(e.progress) > 0 &&
-        parseProgress(e.progress) < 1 &&
-        !e.completedAt,
-    )
-    .sort(
-      (a, b) =>
-        new Date(b.lastActivityAt).getTime() -
-        new Date(a.lastActivityAt).getTime(),
-    );
-  const completed = enrollments.filter(
-    (e) => parseProgress(e.progress) >= 1 || e.completedAt,
-  );
+    .filter((e) => parseProgress(e.progress) > 0 && parseProgress(e.progress) < 1 && !e.completedAt)
+    .sort((a, b) => new Date(b.lastActivityAt).getTime() - new Date(a.lastActivityAt).getTime());
+  const completed = enrollments.filter((e) => parseProgress(e.progress) >= 1 || e.completedAt);
   const enrolledIds = new Set(enrollments.map((e) => e.courseId));
-  const discover = [...courseById.values()]
-    .filter((c) => !enrolledIds.has(c.id))
-    .slice(0, 6);
+  const discover = [...courseById.values()].filter((c) => !enrolledIds.has(c.id)).slice(0, 6);
 
   const firstName = me.displayName.split(/\s+/)[0] || me.displayName;
   const dateLabel = new Date().toLocaleDateString(locale, {
@@ -79,9 +66,7 @@ export default async function LearnPage() {
             {t("greeting", { name: firstName })}
           </h1>
           <p className="mt-3 max-w-lg text-[1.05rem] text-text-soft">
-            {inProgress.length > 0
-              ? t("continueWithCourse")
-              : t("startSomething")}
+            {inProgress.length > 0 ? t("continueWithCourse") : t("startSomething")}
           </p>
         </div>
 
@@ -153,15 +138,10 @@ export default async function LearnPage() {
           <h2 className="font-display text-2xl tracking-tight text-text md:text-3xl">
             {t("discoverTitle")}
           </h2>
-          <p className="mt-1 text-[0.95rem] text-text-soft">
-            {t("discoverDesc")}
-          </p>
+          <p className="mt-1 text-[0.95rem] text-text-soft">{t("discoverDesc")}</p>
         </div>
         {discover.length === 0 ? (
-          <EmptyState
-            icon={<BookIcon size={20} />}
-            title={t("discoverEmpty")}
-          />
+          <EmptyState icon={<BookIcon size={20} />} title={t("discoverEmpty")} />
         ) : (
           <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {discover.map((c) => (
@@ -187,10 +167,7 @@ export default async function LearnPage() {
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {groups.map((g) => (
               <li key={g.id}>
-                <Link
-                  href="/courses"
-                  className="block focus-visible:outline-none"
-                >
+                <Link href="/courses" className="block focus-visible:outline-none">
                   <div className="glass flex items-center gap-3 rounded-[var(--r-lg)] p-4 transition-transform hover:-translate-y-0.5">
                     <span
                       className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-[color:var(--color-accent)]"
@@ -200,9 +177,7 @@ export default async function LearnPage() {
                       <UsersIcon size={18} />
                     </span>
                     <div className="min-w-0">
-                      <div className="truncate font-medium text-text">
-                        {g.name}
-                      </div>
+                      <div className="truncate font-medium text-text">{g.name}</div>
                       <div className="text-[0.8rem] text-muted">{g.slug}</div>
                     </div>
                   </div>

@@ -24,10 +24,7 @@ const PARTICLES = [
 
 export function AuroraLayer({ className = "" }: { className?: string }) {
   return (
-    <div
-      aria-hidden
-      className={"absolute inset-0 overflow-hidden " + className}
-    >
+    <div aria-hidden className={"absolute inset-0 overflow-hidden " + className}>
       {/* Faisceau conique en rotation — coeur lumineux de la scène. */}
       <div
         className="fx-aurora absolute left-1/2 top-1/2 h-[130vmax] w-[130vmax] opacity-40 blur-[70px]"
@@ -61,10 +58,8 @@ export function AuroraLayer({ className = "" }: { className?: string }) {
           backgroundImage:
             "linear-gradient(var(--color-text-raw) 1px, transparent 1px), linear-gradient(90deg, var(--color-text-raw) 1px, transparent 1px)",
           backgroundSize: "58px 58px",
-          maskImage:
-            "radial-gradient(ellipse 72% 60% at 50% 42%, #000 28%, transparent 76%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 72% 60% at 50% 42%, #000 28%, transparent 76%)",
+          maskImage: "radial-gradient(ellipse 72% 60% at 50% 42%, #000 28%, transparent 76%)",
+          WebkitMaskImage: "radial-gradient(ellipse 72% 60% at 50% 42%, #000 28%, transparent 76%)",
         }}
       />
 
@@ -80,8 +75,7 @@ export function AuroraLayer({ className = "" }: { className?: string }) {
             height: p.size,
             animationDelay: p.delay,
             animationDuration: p.dur,
-            boxShadow:
-              "0 0 8px color-mix(in oklab, var(--color-accent) 80%, transparent)",
+            boxShadow: "0 0 8px color-mix(in oklab, var(--color-accent) 80%, transparent)",
           }}
         />
       ))}

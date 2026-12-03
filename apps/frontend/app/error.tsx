@@ -23,9 +23,7 @@ export default function GlobalError({
         </h1>
         <p className="mt-3 text-[0.95rem] text-text-soft">{t("description")}</p>
         {error.digest ? (
-          <p className="mt-2 font-mono text-[0.72rem] text-muted">
-            #{error.digest}
-          </p>
+          <p className="mt-2 font-mono text-[0.72rem] text-muted">#{error.digest}</p>
         ) : null}
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <GlassButton variant="primary" onClick={unstable_retry}>

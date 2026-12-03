@@ -66,9 +66,7 @@ export default async function GroupHubPage({ params }: PageProps) {
           <GlassCard variant="default" interactive className="h-full">
             <GlassCardContent className="flex flex-col gap-1 p-5">
               <p className="font-semibold text-text">{t("curriculum")}</p>
-              <p className="text-sm text-text-soft">
-                {t("hub.curriculumDesc")}
-              </p>
+              <p className="text-sm text-text-soft">{t("hub.curriculumDesc")}</p>
             </GlassCardContent>
           </GlassCard>
         </Link>

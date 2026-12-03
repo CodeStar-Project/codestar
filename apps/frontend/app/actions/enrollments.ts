@@ -17,13 +17,10 @@ export async function updateProgress(
   }
 
   try {
-    const data = await apiFetch<Enrollment>(
-      `/api/v1/enrollments/${courseId}/progress`,
-      {
-        method: "POST",
-        body: { progress: progress.toFixed(2), lastBlockId },
-      },
-    );
+    const data = await apiFetch<Enrollment>(`/api/v1/enrollments/${courseId}/progress`, {
+      method: "POST",
+      body: { progress: progress.toFixed(2), lastBlockId },
+    });
     return { ok: true, enrollment: data ?? undefined };
   } catch (e) {
     return { ok: false, error: e instanceof ApiError ? e.message : undefined };

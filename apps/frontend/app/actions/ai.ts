@@ -7,12 +7,7 @@ import type { AiCourseDraft, GenerateRequest } from "@/lib/types";
 import { importCourse } from "./courses";
 
 export type GenerateErrorCode =
-  | "empty"
-  | "rateLimited"
-  | "unavailable"
-  | "invalidResponse"
-  | "failed"
-  | "unexpected";
+  "empty" | "rateLimited" | "unavailable" | "invalidResponse" | "failed" | "unexpected";
 
 export type GenerateResult =
   { ok: true; draft: AiCourseDraft } | { ok: false; error: GenerateErrorCode };
@@ -30,14 +25,10 @@ function isValidDraft(value: unknown): value is AiCourseDraft {
     return false;
   }
   if (!Array.isArray(draft.pages) || draft.pages.length === 0) return false;
-  return draft.pages.every(
-    (p) => p != null && typeof p === "object" && Array.isArray(p.blocks),
-  );
+  return draft.pages.every((p) => p != null && typeof p === "object" && Array.isArray(p.blocks));
 }
 
-export async function generateAiCourse(
-  request: GenerateRequest,
-): Promise<GenerateResult> {
+export async function generateAiCourse(request: GenerateRequest): Promise<GenerateResult> {
   try {
     const draft = await apiFetch<AiCourseDraft>("/api/v1/ai/courses/generate", {
       method: "POST",

@@ -35,9 +35,7 @@ export default async function AdminCoursesPage() {
     <AdminShell>
       <PageHeader
         kicker={
-          admin
-            ? t("kicker", { name: branding.name })
-            : t("kickerTeacher", { name: branding.name })
+          admin ? t("kicker", { name: branding.name }) : t("kickerTeacher", { name: branding.name })
         }
         title={t("recentTitle")}
         actions={
@@ -72,9 +70,7 @@ export default async function AdminCoursesPage() {
                   <th className="hidden px-4 py-3 font-medium md:table-cell">
                     {t("table.category")}
                   </th>
-                  <th className="hidden px-4 py-3 font-medium md:table-cell">
-                    {t("table.level")}
-                  </th>
+                  <th className="hidden px-4 py-3 font-medium md:table-cell">{t("table.level")}</th>
                   <th className="px-4 py-3 font-medium">{t("table.status")}</th>
                   {admin && (
                     <th className="hidden px-4 py-3 font-medium lg:table-cell">
@@ -84,9 +80,7 @@ export default async function AdminCoursesPage() {
                   <th className="hidden px-4 py-3 font-medium sm:table-cell">
                     {t("table.updated")}
                   </th>
-                  <th className="px-4 py-3 text-right font-medium">
-                    {t("table.actions")}
-                  </th>
+                  <th className="px-4 py-3 text-right font-medium">{t("table.actions")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[color:var(--glass-border)]">
@@ -115,9 +109,7 @@ export default async function AdminCoursesPage() {
                       {levelLabel(c.level, locale) || "—"}
                     </td>
                     <td className="px-4 py-3">
-                      <span className="text-text-soft">
-                        {statusLabel(c.status, locale)}
-                      </span>
+                      <span className="text-text-soft">{statusLabel(c.status, locale)}</span>
                     </td>
                     {admin && (
                       <td className="hidden px-4 py-3 text-text-soft lg:table-cell">

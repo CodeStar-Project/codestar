@@ -11,14 +11,8 @@ export function blockSlug(block: CourseBlock): string {
   return `block-${block.id}`;
 }
 
-export function BlockToc({
-  blocks,
-  className,
-  label = "Sommaire",
-}: BlockTocProps) {
-  const headings = blocks.filter(
-    (b) => b.kind === "H1" || b.kind === "H2" || b.kind === "H3",
-  );
+export function BlockToc({ blocks, className, label = "Sommaire" }: BlockTocProps) {
+  const headings = blocks.filter((b) => b.kind === "H1" || b.kind === "H2" || b.kind === "H3");
 
   if (headings.length === 0) return null;
 
@@ -34,8 +28,7 @@ export function BlockToc({
             const t = (p["text"] ?? p["content"]) as unknown;
             return typeof t === "string" ? t : "";
           })();
-          const indent =
-            h.kind === "H2" ? "pl-3" : h.kind === "H3" ? "pl-6" : "";
+          const indent = h.kind === "H2" ? "pl-3" : h.kind === "H3" ? "pl-6" : "";
           return (
             <li key={h.id}>
               <a

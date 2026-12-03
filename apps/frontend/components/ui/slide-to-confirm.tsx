@@ -42,28 +42,9 @@ function usePrefersReducedMotion() {
 }
 
 const Spinner = () => (
-  <svg
-    className="animate-spin"
-    width="20"
-    height="20"
-    viewBox="0 0 24 24"
-    fill="none"
-    aria-hidden
-  >
-    <circle
-      cx="12"
-      cy="12"
-      r="9"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeOpacity="0.3"
-    />
-    <path
-      d="M21 12a9 9 0 0 1-9 9"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-    />
+  <svg className="animate-spin" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
+    <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2.5" strokeOpacity="0.3" />
+    <path d="M21 12a9 9 0 0 1-9 9" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
   </svg>
 );
 
@@ -114,10 +95,7 @@ export function SlideToConfirm({
     const rect = track.getBoundingClientRect();
     const usable = rect.width - rect.height; // largeur moins la poignée
     if (usable <= 0) return 0;
-    return Math.min(
-      1,
-      Math.max(0, (clientX - rect.left - rect.height / 2) / usable),
-    );
+    return Math.min(1, Math.max(0, (clientX - rect.left - rect.height / 2) / usable));
   };
 
   const onPointerDown = (e: React.PointerEvent) => {

@@ -39,10 +39,7 @@ type FieldSize = NonNullable<VariantProps<typeof glassFieldVariants>["size"]>;
 
 /* ---- Input ---- */
 
-export interface GlassInputProps extends Omit<
-  React.InputHTMLAttributes<HTMLInputElement>,
-  "size"
-> {
+export interface GlassInputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
   size?: FieldSize;
 }
 
@@ -135,10 +132,7 @@ const GlassLabel = React.forwardRef<
 >(({ className, children, required, ...props }, ref) => (
   <label
     ref={ref}
-    className={cn(
-      "block text-[0.8rem] font-medium text-text-soft mb-1.5",
-      className,
-    )}
+    className={cn("block text-[0.8rem] font-medium text-text-soft mb-1.5", className)}
     {...props}
   >
     {children}
@@ -155,11 +149,7 @@ const GlassFieldHelper = React.forwardRef<
   HTMLParagraphElement,
   React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, ...props }, ref) => (
-  <p
-    ref={ref}
-    className={cn("mt-1.5 text-[0.78rem] text-muted", className)}
-    {...props}
-  />
+  <p ref={ref} className={cn("mt-1.5 text-[0.78rem] text-muted", className)} {...props} />
 ));
 GlassFieldHelper.displayName = "GlassFieldHelper";
 
@@ -196,10 +186,7 @@ interface GlassFieldProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const GlassField = React.forwardRef<HTMLDivElement, GlassFieldProps>(
-  (
-    { className, label, htmlFor, required, helper, error, children, ...props },
-    ref,
-  ) => (
+  ({ className, label, htmlFor, required, helper, error, children, ...props }, ref) => (
     <div ref={ref} className={cn("w-full", className)} {...props}>
       {label && (
         <GlassLabel htmlFor={htmlFor} required={required}>

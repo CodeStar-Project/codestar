@@ -15,9 +15,7 @@ export async function getMyBookmarks(): Promise<BookmarkEnriched[]> {
   return (await apiFetch<BookmarkEnriched[]>("/api/v1/bookmarks/mine")) ?? [];
 }
 
-export async function getCourseBookmarks(
-  courseId: string,
-): Promise<BookmarkEnriched[]> {
+export async function getCourseBookmarks(courseId: string): Promise<BookmarkEnriched[]> {
   return (
     (await apiFetch<BookmarkEnriched[]>(
       `/api/v1/bookmarks?courseId=${encodeURIComponent(courseId)}`,
@@ -40,9 +38,7 @@ export async function createBookmark(
   }
 }
 
-export async function deleteBookmark(
-  id: string,
-): Promise<{ ok: boolean; error?: string }> {
+export async function deleteBookmark(id: string): Promise<{ ok: boolean; error?: string }> {
   try {
     await apiFetch<void>(`/api/v1/bookmarks/${id}`, { method: "DELETE" });
     return { ok: true };

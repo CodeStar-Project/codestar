@@ -19,13 +19,10 @@ export async function getAllUsers(filters?: {
 }): Promise<UserSummary[]> {
   const params = new URLSearchParams();
   if (filters?.role) params.set("role", filters.role);
-  if (filters?.disabled !== undefined)
-    params.set("disabled", String(filters.disabled));
+  if (filters?.disabled !== undefined) params.set("disabled", String(filters.disabled));
   if (filters?.q) params.set("q", filters.q);
   const qs = params.toString();
-  return (
-    (await apiFetch<UserSummary[]>(`/api/v1/users${qs ? `?${qs}` : ""}`)) ?? []
-  );
+  return (await apiFetch<UserSummary[]>(`/api/v1/users${qs ? `?${qs}` : ""}`)) ?? [];
 }
 
 export async function updateUserRole(

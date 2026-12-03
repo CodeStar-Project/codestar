@@ -18,18 +18,11 @@ export function BrandingProvider({
   branding: InstanceBranding;
   children: React.ReactNode;
 }) {
-  return (
-    <BrandingContext.Provider value={branding}>
-      {children}
-    </BrandingContext.Provider>
-  );
+  return <BrandingContext.Provider value={branding}>{children}</BrandingContext.Provider>;
 }
 
 export function useInstanceBranding(): InstanceBranding {
   const ctx = React.useContext(BrandingContext);
-  if (!ctx)
-    throw new Error(
-      "useInstanceBranding must be used within <BrandingProvider>",
-    );
+  if (!ctx) throw new Error("useInstanceBranding must be used within <BrandingProvider>");
   return ctx;
 }

@@ -14,11 +14,7 @@ export {
   type GlassCardProps,
 } from "./glass-card";
 
-export {
-  GlassButton,
-  glassButtonVariants,
-  type GlassButtonProps,
-} from "./glass-button";
+export { GlassButton, glassButtonVariants, type GlassButtonProps } from "./glass-button";
 
 export {
   GlassInput,
@@ -34,11 +30,7 @@ export {
   type GlassSelectProps,
 } from "./glass-input";
 
-export {
-  GlassChip,
-  glassChipVariants,
-  type GlassChipProps,
-} from "./glass-chip";
+export { GlassChip, glassChipVariants, type GlassChipProps } from "./glass-chip";
 
 export { GlassNav, GlassNavInner, GlassNavLink } from "./glass-nav";
 

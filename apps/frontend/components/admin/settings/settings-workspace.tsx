@@ -74,15 +74,11 @@ const SECTIONS: {
 
 /* ---- diff helpers (only send changed fields) ---- */
 
-function brandingDiff(
-  a: InstanceBranding,
-  b: InstanceBranding,
-): UpdateBrandingPayload {
+function brandingDiff(a: InstanceBranding, b: InstanceBranding): UpdateBrandingPayload {
   const out: UpdateBrandingPayload = {};
   if (a.name !== b.name) out.name = b.name;
   if (a.tagline !== b.tagline) out.tagline = b.tagline;
-  if (a.logo.kind !== b.logo.kind || a.logo.value !== b.logo.value)
-    out.logo = b.logo;
+  if (a.logo.kind !== b.logo.kind || a.logo.value !== b.logo.value) out.logo = b.logo;
   if (a.accent !== b.accent) out.accent = b.accent;
   if (a.heroTitle !== b.heroTitle) out.heroTitle = b.heroTitle;
   if (a.heroSubtitle !== b.heroSubtitle) out.heroSubtitle = b.heroSubtitle;
@@ -90,21 +86,16 @@ function brandingDiff(
   if (a.locale !== b.locale) out.locale = b.locale;
   if (a.favicon !== b.favicon) out.favicon = b.favicon;
   if (a.metaTitle !== b.metaTitle) out.metaTitle = b.metaTitle;
-  if (a.metaDescription !== b.metaDescription)
-    out.metaDescription = b.metaDescription;
+  if (a.metaDescription !== b.metaDescription) out.metaDescription = b.metaDescription;
   if (a.fontPreset !== b.fontPreset) out.fontPreset = b.fontPreset;
   if (JSON.stringify(a.theme) !== JSON.stringify(b.theme)) out.theme = b.theme;
   return out;
 }
 
-function settingsDiff(
-  a: InstanceSettings,
-  b: InstanceSettings,
-): UpdateSettingsPayload {
+function settingsDiff(a: InstanceSettings, b: InstanceSettings): UpdateSettingsPayload {
   const out: UpdateSettingsPayload = {};
   if (a.signupOpen !== b.signupOpen) out.signupOpen = b.signupOpen;
-  if (a.mediaUserQuotaMb !== b.mediaUserQuotaMb)
-    out.mediaUserQuotaMb = b.mediaUserQuotaMb;
+  if (a.mediaUserQuotaMb !== b.mediaUserQuotaMb) out.mediaUserQuotaMb = b.mediaUserQuotaMb;
   if (a.mediaInstanceQuotaMb !== b.mediaInstanceQuotaMb)
     out.mediaInstanceQuotaMb = b.mediaInstanceQuotaMb;
   if (a.aiApiUrl !== b.aiApiUrl) out.aiApiUrl = b.aiApiUrl;
@@ -169,10 +160,7 @@ export function SettingsWorkspace({
     )
       s.add("hero");
     if (sDiff.signupOpen !== undefined) s.add("access");
-    if (
-      sDiff.mediaUserQuotaMb !== undefined ||
-      sDiff.mediaInstanceQuotaMb !== undefined
-    )
+    if (sDiff.mediaUserQuotaMb !== undefined || sDiff.mediaInstanceQuotaMb !== undefined)
       s.add("media");
     if (
       sDiff.aiApiUrl !== undefined ||
@@ -185,20 +173,14 @@ export function SettingsWorkspace({
     return s;
   }, [bDiff, sDiff, apiKeyDirty]);
 
-  const patchBranding = React.useCallback(
-    (partial: Partial<InstanceBranding>) => {
-      setSaved(false);
-      setBranding((prev) => ({ ...prev, ...partial }));
-    },
-    [],
-  );
-  const patchSettings = React.useCallback(
-    (partial: Partial<InstanceSettings>) => {
-      setSaved(false);
-      setSettings((prev) => ({ ...prev, ...partial }));
-    },
-    [],
-  );
+  const patchBranding = React.useCallback((partial: Partial<InstanceBranding>) => {
+    setSaved(false);
+    setBranding((prev) => ({ ...prev, ...partial }));
+  }, []);
+  const patchSettings = React.useCallback((partial: Partial<InstanceSettings>) => {
+    setSaved(false);
+    setSettings((prev) => ({ ...prev, ...partial }));
+  }, []);
 
   function discard() {
     setBranding(savedBranding);
@@ -357,9 +339,7 @@ export function SettingsWorkspace({
                     <span className="text-[color:var(--color-danger)]">
                       <AlertCircleIcon size={16} />
                     </span>
-                    <span className="text-[color:var(--color-danger)]">
-                      {error}
-                    </span>
+                    <span className="text-[color:var(--color-danger)]">{error}</span>
                   </>
                 ) : saved && !dirty ? (
                   <>
@@ -398,9 +378,7 @@ export function SettingsWorkspace({
           <GlassCardContent className="p-6">
             <header className="mb-5 flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <h2 className="font-display text-xl text-text">
-                  {t(`nav.${active}`)}
-                </h2>
+                <h2 className="font-display text-xl text-text">{t(`nav.${active}`)}</h2>
                 <p className="mt-1 text-[0.85rem] text-text-soft">
                   {t(`sectionDescription.${active}`)}
                 </p>
@@ -415,9 +393,7 @@ export function SettingsWorkspace({
               </GlassButton>
             </header>
 
-            {active === "identity" && (
-              <IdentitySection branding={branding} patch={patchBranding} />
-            )}
+            {active === "identity" && <IdentitySection branding={branding} patch={patchBranding} />}
             {active === "theme" && (
               <ThemeSection
                 branding={branding}
@@ -426,15 +402,9 @@ export function SettingsWorkspace({
                 onMode={setThemeMode}
               />
             )}
-            {active === "hero" && (
-              <HeroSeoSection branding={branding} patch={patchBranding} />
-            )}
-            {active === "access" && (
-              <AccessSection settings={settings} patch={patchSettings} />
-            )}
-            {active === "media" && (
-              <MediaSection settings={settings} patch={patchSettings} />
-            )}
+            {active === "hero" && <HeroSeoSection branding={branding} patch={patchBranding} />}
+            {active === "access" && <AccessSection settings={settings} patch={patchSettings} />}
+            {active === "media" && <MediaSection settings={settings} patch={patchSettings} />}
             {active === "ai" && (
               <AiSection
                 settings={settings}
