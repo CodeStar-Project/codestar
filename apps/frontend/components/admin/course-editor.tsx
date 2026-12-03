@@ -216,7 +216,6 @@ export function CourseEditor({
     setError(null);
   };
 
-  // ---- page ops ----
   function updateCurrentPage(fn: (p: DraftPage) => DraftPage) {
     setPages((prev) => prev.map((p) => (p.localId === currentPage?.localId ? fn(p) : p)));
     markDirty();
@@ -262,7 +261,6 @@ export function CourseEditor({
     updateCurrentPage((p) => ({ ...p, title: value }));
   }
 
-  // ---- block ops (scoped to current page) ----
   function patchBlock(localId: string, patch: BlockPayload) {
     updateCurrentPage((p) => ({
       ...p,
@@ -320,7 +318,6 @@ export function CourseEditor({
     });
   }
 
-  // ---- persistence ----
   const buildPayload = useCallback(
     (): PageInput[] =>
       pages.map((p) => ({
@@ -359,7 +356,6 @@ export function CourseEditor({
     return () => clearTimeout(id);
   }, [dirty, mode, persist]);
 
-  // Warn before leaving with unsaved changes.
   useEffect(() => {
     if (!dirty) return;
     const handler = (e: BeforeUnloadEvent) => {
@@ -377,7 +373,6 @@ export function CourseEditor({
     });
   }
 
-  // ---- publish ----
   async function onPublish() {
     const ok = await persist();
     if (!ok) return;
@@ -388,7 +383,6 @@ export function CourseEditor({
         return;
       }
       setStatus("PUBLISHED");
-      // Publication terminée : on renvoie vers le tableau de bord des cours.
       router.push("/admin/courses");
       router.refresh();
     });
@@ -406,7 +400,6 @@ export function CourseEditor({
     });
   }
 
-  // ---- export ----
   async function onExport() {
     if (dirty) await persist();
     const r = await exportCourse(courseId);
@@ -425,7 +418,6 @@ export function CourseEditor({
     URL.revokeObjectURL(url);
   }
 
-  // ---- import (fills the CURRENT course) ----
   function onImportFile(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     e.target.value = "";
@@ -466,13 +458,12 @@ export function CourseEditor({
         }));
 
         startImport(async () => {
-          // 1) Replace the course content.
           const r = await saveCoursePages(courseId, payload);
           if (!r.ok) {
             setError(r.error ?? tErr("unknown"));
             return;
           }
-          // 2) Overwrite the course metadata from the file (slug stays untouched).
+          // The file's slug is ignored: the course keeps its own.
           const meta = parsed.course;
           const metaPatch: UpdateCoursePayload = {};
           if (meta.title) metaPatch.title = meta.title;
@@ -482,7 +473,6 @@ export function CourseEditor({
           if (Object.keys(metaPatch).length > 0) {
             await updateCourse(courseId, metaPatch);
           }
-          // 3) Reflect the imported content locally.
           setPages(importedPages);
           setCurrentPageId(importedPages[0].localId);
           setPickerAt(null);
@@ -513,7 +503,6 @@ export function CourseEditor({
     />
   );
 
-  // ---- START SCREEN ----
   if (mode === "start") {
     return (
       <div className="mx-auto max-w-3xl">
@@ -570,7 +559,6 @@ export function CourseEditor({
     );
   }
 
-  // ---- block picker (shared between inserters) ----
   function renderInserter(index: number) {
     const open = pickerAt === index;
     return (
@@ -622,12 +610,10 @@ export function CourseEditor({
     );
   }
 
-  // ---- BUILD EDITOR ----
   return (
     <div className="mx-auto max-w-3xl">
       {fileInput}
 
-      {/* HEADER */}
       <div className="sticky top-20 z-10 space-y-2.5 rounded-[var(--r-lg)] border border-[color:var(--glass-border)] bg-[color:var(--glass-bg-strong)] p-3 backdrop-blur-xl">
         <div className="flex flex-wrap items-center gap-2">
           <GlassInput
@@ -705,7 +691,6 @@ export function CourseEditor({
             </>
           )}
 
-          {/* Overflow menu — secondary actions */}
           <details className="group relative">
             <summary className="flex h-9 cursor-pointer list-none items-center gap-1 rounded-full border border-[color:var(--glass-border)] px-3 text-[0.8rem] text-text-soft transition-colors hover:text-text [&::-webkit-details-marker]:hidden">
               {t("more")}
@@ -756,7 +741,6 @@ export function CourseEditor({
         )}
       </div>
 
-      {/* PAGES STRIP */}
       <div className="mt-4 flex flex-wrap items-center gap-1.5 rounded-[var(--r-lg)] border border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] p-2 backdrop-blur-md">
         {pages.map((p, i) => (
           <button
@@ -832,7 +816,6 @@ export function CourseEditor({
         )}
       </div>
 
-      {/* DOCUMENT */}
       <div className="mt-5">
         {view === "preview" ? (
           <div className="rounded-[var(--r-lg)] border border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] p-6 backdrop-blur-md">
@@ -997,7 +980,6 @@ function BlockCard({
   );
 }
 
-// Small chevrons (rotated reuse of the shared chevron set kept inline to avoid new icon files).
 function ChevronUp() {
   return <ChevronLeftIcon size={15} className="rotate-90" />;
 }

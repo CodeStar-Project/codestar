@@ -1,7 +1,6 @@
 version: 2
 
 updates:
-  # ── Backend (Maven) ──────────────────────────────────────
   - package-ecosystem: maven
     directory: /apps/backend
     schedule:
@@ -12,7 +11,6 @@ updates:
       backend-minor-patch:
         update-types: [minor, patch]
 
-  # ── Frontend (npm/pnpm) ──────────────────────────────────
   - package-ecosystem: npm
     directory: /apps/frontend
     schedule:
@@ -23,10 +21,8 @@ updates:
       frontend-minor-patch:
         update-types: [minor, patch]
     ignore:
-      # Next.js is an internal fork — never auto-bump (see apps/frontend/AGENTS.md)
       - dependency-name: next
 
-  # ── Docker base images ───────────────────────────────────
   - package-ecosystem: docker
     directory: /apps/backend
     schedule:
@@ -38,7 +34,6 @@ updates:
       interval: weekly
     labels: [dependencies, docker]
 
-  # ── Docker Compose images (Postgres, monitoring stack) ───
   # Covers docker-compose.yml and its overlays (docker-compose.*.yml).
   - package-ecosystem: docker-compose
     directory: /
@@ -54,7 +49,6 @@ updates:
       - dependency-name: postgres
         update-types: [version-update:semver-major]
 
-  # ── GitHub Actions ───────────────────────────────────────
   - package-ecosystem: github-actions
     directory: /
     schedule:

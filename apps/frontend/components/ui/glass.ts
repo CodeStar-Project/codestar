@@ -1,7 +1,3 @@
-/**
- * Liquid Glass UI primitives — barrel export.
- * DA validée 2026-05-09. Source : /hand-off.md §7 + apps/frontend/CLAUDE.md.
- */
 export {
   GlassCard,
   GlassCardHeader,

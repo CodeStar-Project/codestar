@@ -1,7 +1,3 @@
-/**
- * Frontend role hierarchy helpers.
- */
-
 import type { Role } from "./types";
 
 const PRIVILEGE_LEVEL: Record<Role, number> = {

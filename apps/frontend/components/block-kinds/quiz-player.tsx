@@ -15,10 +15,6 @@ interface QuizPlayerProps {
   explanation?: string;
 }
 
-/**
- * Interactive quiz block for the reader. Reveals correctness against
- * `correctIndex` on selection. XP awarding is v3 (hand-off §11.1).
- */
 export function QuizPlayer({ id, question, options, correctIndex, explanation }: QuizPlayerProps) {
   const t = useTranslations("courseBuilder");
   const [picked, setPicked] = useState<number | null>(null);

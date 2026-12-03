@@ -1,7 +1,6 @@
 /**
- * Fond mesh-gradient pastel pour la DA Liquid Glass.
- * 3 spots radiaux animés en parallax doux. Fixed full-viewport, derrière tout.
- * Désactivé automatiquement par `prefers-reduced-motion` (cf. globals.css).
+ * L'animation inline est neutralisée sous `prefers-reduced-motion` via `.mesh-spot`
+ * (cf. globals.css).
  */
 export function MeshBackground() {
   return (

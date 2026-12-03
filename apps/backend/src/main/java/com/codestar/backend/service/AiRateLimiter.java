@@ -8,7 +8,6 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 /**
- * Per-user token-bucket rate limiter for AI course generation requests.
  * Prevents a single user from exhausting the shared API quota.
  */
 @Component
@@ -25,11 +24,6 @@ public class AiRateLimiter {
         this.idleTtlNanos = props.rateLimitIdleTtlMinutes() * 60L * 1_000_000_000L;
     }
 
-    /**
-     * Attempts to consume one token for the given user.
-     *
-     * @return true if the request is allowed, false if the user is rate-limited
-     */
     public boolean tryAcquire(UUID userId) {
         return buckets.computeIfAbsent(userId, k -> new Bucket(capacity)).tryConsume(capacity, refillPerSecond);
     }

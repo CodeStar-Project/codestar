@@ -92,7 +92,6 @@ export default async function AdminDashboardPage() {
         className="mb-10"
       />
 
-      {/* KPIs */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
           label={t("stats.totalCourses")}
@@ -115,7 +114,6 @@ export default async function AdminDashboardPage() {
         />
       </div>
 
-      {/* Catalog health + users by role */}
       <div className="mt-6 grid gap-4 lg:grid-cols-2">
         <GlassCard variant="default">
           <GlassCardContent className="p-6">
@@ -166,7 +164,6 @@ export default async function AdminDashboardPage() {
         </GlassCard>
       </div>
 
-      {/* Super-admin instance block */}
       {superAdmin && (
         <section className="mt-6">
           <GlassCard variant="tinted">
@@ -227,7 +224,6 @@ export default async function AdminDashboardPage() {
         </section>
       )}
 
-      {/* Recent courses + groups */}
       <div className="mt-12 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <section>
           <div className="mb-4 flex items-end justify-between">

@@ -6,20 +6,12 @@ import { cn } from "@/lib/utils";
 
 import { GlassFieldHelper, GlassLabel } from "./glass-input";
 
-/* ============================================================
-   Glass form controls: toggle switch, color field, range slider.
-   Built on the same glass tokens as GlassInput.
-   ============================================================ */
-
-/* ---- Toggle (switch) ---- */
-
 interface GlassToggleProps {
   id?: string;
   checked: boolean;
   onChange: (next: boolean) => void;
   label: React.ReactNode;
   description?: React.ReactNode;
-  /** Short text shown next to the switch reflecting the current state. */
   stateLabel?: { on: string; off: string };
   disabled?: boolean;
 }
@@ -78,8 +70,6 @@ export function GlassToggle({
     </div>
   );
 }
-
-/* ---- Color field (swatch + hex) ---- */
 
 const HEX_RE = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
 
@@ -141,8 +131,6 @@ export function ColorField({ id, label, value, onChange, helper }: ColorFieldPro
     </div>
   );
 }
-
-/* ---- Range slider ---- */
 
 interface RangeFieldProps {
   id?: string;

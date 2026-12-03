@@ -1,7 +1,6 @@
 "use server";
 
 /**
- * Instance branding — backed by GET/PATCH /api/v1/settings/branding.
  * Branding read is public (consumed by the landing before login); writes are Admin+.
  */
 
@@ -13,7 +12,6 @@ import type { InstanceBranding, UpdateBrandingPayload } from "@/lib/types";
 
 const BRANDING_TAG = "instance-branding";
 
-/** Fill any field the backend might omit so consumers always get a complete object. */
 function withDefaults(data: Partial<InstanceBranding> | null): InstanceBranding {
   if (!data) return DEFAULT_INSTANCE;
   return {
@@ -35,7 +33,6 @@ export async function getInstanceBranding(): Promise<InstanceBranding> {
     });
     return withDefaults(data ?? null);
   } catch {
-    // Frontend static fallback
     return DEFAULT_INSTANCE;
   }
 }

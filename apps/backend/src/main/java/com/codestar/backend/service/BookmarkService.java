@@ -93,8 +93,6 @@ public class BookmarkService {
         return enrich(bookmarks.findByUserIdAndCourseId(principal.getId(), courseId), principal);
     }
 
-    // helpers
-
     private List<BookmarkEnrichedDto> enrich(List<Bookmark> rows, AuthenticatedUser principal) {
         if (rows.isEmpty()) return List.of();
 

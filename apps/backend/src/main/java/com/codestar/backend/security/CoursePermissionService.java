@@ -9,9 +9,6 @@ import org.springframework.stereotype.Service;
 
 /**
  * Permission helper exposed to {@code @PreAuthorize} SpEL expressions.
- * - SUPER_ADMIN / ADMIN : full access to any course
- * - TEACHER : edit / publish / delete only their own courses; create allowed
- * - STUDENT / VISITOR : read-only (published courses)
  */
 @Service("coursePermissionService")
 public class CoursePermissionService {
@@ -47,12 +44,6 @@ public class CoursePermissionService {
         return role == Role.ADMIN || role == Role.SUPER_ADMIN;
     }
 
-    /**
-     * Read-visibility rule (hand-off §3 matrix) :
-     *  - Anonymous / VISITOR : no access (catalogue is not public)
-     *  - Authenticated user : may read PUBLISHED courses
-     *  - DRAFT / ARCHIVED : author and ADMIN+ only
-     */
     public boolean canReadCourse(Object principal, Course course) {
         if (course == null) return false;
         if (!(principal instanceof AuthenticatedUser user)) return false;

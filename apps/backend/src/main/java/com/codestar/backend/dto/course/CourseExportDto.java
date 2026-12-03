@@ -3,15 +3,6 @@ package com.codestar.backend.dto.course;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Versioned import/export envelope for a course (same for AI features)
- *
- * <pre>
- * { "version": 1,
- *   "course": { title, slug, description, category, level },
- *   "pages": [ { title, blocks: [ { kind, payload } ] } ] }
- * </pre>
- */
 public record CourseExportDto(int version, CourseMeta course, List<PageExport> pages) {
 
     public static final int CURRENT_VERSION = 1;

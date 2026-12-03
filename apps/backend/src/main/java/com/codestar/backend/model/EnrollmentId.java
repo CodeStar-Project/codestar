@@ -6,9 +6,6 @@ import java.io.Serializable;
 import java.util.Objects;
 import java.util.UUID;
 
-/**
- * Composite key of {@link Enrollment} -> (user_id, course_id)
- */
 @Embeddable
 public class EnrollmentId implements Serializable {
 

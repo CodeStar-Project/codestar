@@ -4,9 +4,6 @@ import jakarta.persistence.*;
 import java.time.OffsetDateTime;
 import org.hibernate.annotations.CreationTimestamp;
 
-/**
- * Course assigned to a group (N:N).
- */
 @Entity
 @Table(name = "group_curriculum")
 public class GroupCurriculum {

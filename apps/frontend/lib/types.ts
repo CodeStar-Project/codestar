@@ -120,7 +120,6 @@ export interface PageInput {
 }
 
 /**
- * Course payload SCHEMA version.
  * Must match the backend's CourseExportDto.CURRENT_VERSION.
  * Endpoint /courses/import rejects any other version value.
  */
@@ -157,7 +156,7 @@ export interface AiCourseDraft {
 }
 
 /**
- * Platform settings — mirrors backend SettingsDto (GET /api/v1/settings).
+ * Platform settings: mirrors backend SettingsDto (GET /api/v1/settings).
  * The AI API key is never returned; `aiApiKeySet` only tells whether one is configured.
  */
 export interface InstanceSettings {
@@ -169,11 +168,9 @@ export interface InstanceSettings {
   aiMaxTokens: number;
   aiTemperature: number;
   aiApiKeySet: boolean;
-  /** Course builder: max blocks per page. */
   maxBlocksPerPage?: number;
 }
 
-/** Partial patch payload for PATCH /api/v1/settings (only changed fields). */
 export interface UpdateSettingsPayload {
   maxBlocksPerPage?: number;
   signupOpen?: boolean;
@@ -220,7 +217,7 @@ export interface BookmarkEnriched {
   createdAt: string;
 }
 
-/** One light/dark set of theme color tokens — mirrors backend ThemeTokens. */
+/** Mirrors backend ThemeTokens. */
 export interface ThemeTokens {
   bgBase: string;
   bgMesh1: string;
@@ -241,10 +238,7 @@ export interface BrandingTheme {
   dark: ThemeTokens;
 }
 
-/**
- * Instance branding — mirrors backend BrandingDto (GET /api/v1/settings/branding).
- * Public read (landing before login); writes are Admin+.
- */
+/** Mirrors backend BrandingDto (GET /api/v1/settings/branding). */
 export interface InstanceBranding {
   name: string;
   tagline: string;
@@ -261,7 +255,6 @@ export interface InstanceBranding {
   theme: BrandingTheme;
 }
 
-/** Partial patch payload for PATCH /api/v1/settings/branding (only changed fields). */
 export interface UpdateBrandingPayload {
   name?: string;
   tagline?: string;

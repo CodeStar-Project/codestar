@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────
-# Monitoring overlay — Prometheus + Grafana + Loki stack.
+# Monitoring overlay: Prometheus + Grafana + Loki stack.
 #
 # Usage (always combined with the base, prod optional):
 #   docker compose \
@@ -7,7 +7,7 @@
 #     -f docker-compose.prod.yml \
 #     -f docker-compose.monitoring.yml up -d
 #
-# The app runs perfectly WITHOUT this file — monitoring is opt-in.
+# The app runs perfectly WITHOUT this file: monitoring is opt-in.
 #
 # Security model (same as the rest of the stack):
 #   • No service is published to the Internet.
@@ -17,7 +17,6 @@
 #     the app containers by their service/container names.
 # ─────────────────────────────────────────────────────────────
 services:
-  # ── Metrics store ──────────────────────────────────────────
   prometheus:
     image: prom/prometheus:v3.16.0
     container_name: codestar-prometheus
@@ -25,7 +24,7 @@ services:
     command:
       - "--config.file=/etc/prometheus/prometheus.yml"
       - "--storage.tsdb.path=/prometheus"
-      - "--storage.tsdb.retention.time=15d" # retention decided: 15 days
+      - "--storage.tsdb.retention.time=15d"
       - "--web.enable-lifecycle"
     volumes:
       - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
@@ -33,7 +32,6 @@ services:
     networks:
       - codestar-net
 
-  # ── Logs store ─────────────────────────────────────────────
   loki:
     image: grafana/loki:3.7.11
     container_name: codestar-loki
@@ -45,7 +43,6 @@ services:
     networks:
       - codestar-net
 
-  # ── Log collector (containers' stdout → Loki) ──────────────
   promtail:
     image: grafana/promtail:3.6.11
     container_name: codestar-promtail
@@ -62,7 +59,6 @@ services:
     networks:
       - codestar-net
 
-  # ── Host metrics (CPU / RAM / disk of the VPS) ─────────────
   node-exporter:
     image: prom/node-exporter:v1.13.1
     container_name: codestar-node-exporter
@@ -75,7 +71,6 @@ services:
     networks:
       - codestar-net
 
-  # ── Per-container metrics (CPU / RAM / net per service) ────
   cadvisor:
     image: ghcr.io/google/cadvisor:0.61.1
     container_name: codestar-cadvisor
@@ -92,7 +87,6 @@ services:
     networks:
       - codestar-net
 
-  # ── Dashboards (SSH-tunnel access only) ────────────────────
   grafana:
     image: grafana/grafana:13.3.2
     container_name: codestar-grafana

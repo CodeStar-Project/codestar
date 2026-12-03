@@ -25,7 +25,6 @@ public class CourseBlock {
     @Column(nullable = false, length = 20)
     private String kind;
 
-    // Stocké en JSONB dans psql
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb", nullable = false)
     private Map<String, Object> payload;

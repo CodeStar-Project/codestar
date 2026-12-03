@@ -5,9 +5,6 @@ import java.time.OffsetDateTime;
 import java.util.UUID;
 import org.hibernate.annotations.CreationTimestamp;
 
-/**
- * Index row for an uploaded media file (course image)
- */
 @Entity
 @Table(
         name = "media_assets",

@@ -1,11 +1,5 @@
 "use client";
 
-/**
- * Shell client de la page /login.
- * Layout split 50/50 desktop, stack 100% mobile.
- * Tabs glass pour basculer signin / signup / join.
- */
-
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -138,10 +132,6 @@ export function LoginShell({
   );
 }
 
-/* ============================================================
-   Mode tabs
-   ============================================================ */
-
 function ModeTabs({ mode, onChange }: { mode: LoginMode; onChange: (m: LoginMode) => void }) {
   const t = useTranslations("login.modes");
   const tAria = useTranslations("login");
@@ -175,10 +165,6 @@ function ModeTabs({ mode, onChange }: { mode: LoginMode; onChange: (m: LoginMode
     </div>
   );
 }
-
-/* ============================================================
-   Form
-   ============================================================ */
 
 interface FormState {
   email: string;
@@ -223,7 +209,7 @@ function LoginForm({
   const requireCode = mode === "join";
   const showCode = mode === "join" || mode === "signup";
 
-  // Validité live par champ — alimente la coche « pop » de validation.
+  // Validité live par champ : alimente la coche « pop » de validation.
   // Uniquement quand un critère de format réel existe (on ne « valide »
   // jamais un mot de passe en signin, on ne le connaît pas).
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email);
@@ -269,14 +255,10 @@ function LoginForm({
         result = await signUpAction({
           email: state.email,
           password: state.password,
-          // TODO
-          // V1 — pas de champ displayName dans le form. Fallback : partie locale
-          // de l'email. À remplacer par un input dédié ou une étape post-signup.
           displayName: state.email.split("@")[0] || state.email,
           invitationCode: trimmedCode || undefined,
         });
       } else {
-        // join : signin existant puis join du groupe via le code.
         result = await signInAction({
           email: state.email,
           password: state.password,
@@ -287,7 +269,6 @@ function LoginForm({
       }
 
       if (result.ok) {
-        // Default landing ("/") → role dispatcher. A real deep-link is honored.
         router.push(nextPath === "/" ? "/dashboard" : nextPath);
         // Force le re-fetch du RootLayout (auth + branding) pour que la nav
         // bascule immédiatement en état authentifié.
@@ -393,7 +374,7 @@ function LoginForm({
         </div>
       )}
 
-      {/* Validation par glissement — geste volontaire plutôt qu'un clic.
+      {/* Validation par glissement : geste volontaire plutôt qu'un clic.
           Le bouton submit caché préserve l'envoi via la touche Entrée. */}
       <SlideToConfirm
         onConfirm={() => formRef.current?.requestSubmit()}
@@ -421,11 +402,8 @@ function LoginForm({
   );
 }
 
-/* ============================================================
-   Coche de validation live — surgit en « pop » élastique dès
-   qu'un champ devient valide. Purement décoratif (a11y : la
-   validation réelle reste portée par aria-invalid + erreurs).
-   ============================================================ */
+/* Purement décoratif : la validation accessible reste portée par
+   aria-invalid et les messages d'erreur. */
 
 function ValidCheck({ show }: { show: boolean }) {
   if (!show) return null;
@@ -439,10 +417,7 @@ function ValidCheck({ show }: { show: boolean }) {
   );
 }
 
-/* ============================================================
-   Panneau de marque (droite) — sobre. Aucune donnée inventée :
-   la phrase de l'instance (tagline) + des faits réels uniquement.
-   ============================================================ */
+/* Aucune donnée inventée : la tagline de l'instance et des faits réels uniquement. */
 
 function DecorativeAside() {
   const branding = useInstanceBranding();
@@ -469,7 +444,6 @@ function DecorativeAside() {
         }}
       />
 
-      {/* Décor animé : aurora + orbes + particules. */}
       <AuroraLayer />
 
       <div className="relative flex h-full flex-col justify-between p-12">

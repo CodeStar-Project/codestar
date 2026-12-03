@@ -16,7 +16,6 @@ export default async function BookmarksPage() {
   await requireAuth();
   const [t, bookmarks] = await Promise.all([getTranslations("bookmarks"), getMyBookmarks()]);
 
-  // One saved course per courseId (the bookmark is anchored on the first block).
   const byCourse = new Map<string, { title: string; slug: string }>();
   for (const b of bookmarks) {
     if (!byCourse.has(b.courseId)) {

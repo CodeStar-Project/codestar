@@ -10,7 +10,6 @@ import { getMatrix, getStrArray } from "./utils";
 const MAX_COLS = 12;
 const MAX_ROWS = 100;
 
-/** Reshape rows to exactly `cols` columns (pad/truncate) — keeps payload rectangular. */
 function rectangular(rows: string[][], cols: number): string[][] {
   return rows.map((row) => {
     const next = row.slice(0, cols);

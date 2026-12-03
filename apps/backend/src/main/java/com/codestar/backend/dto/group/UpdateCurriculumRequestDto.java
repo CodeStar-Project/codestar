@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Full curriculum replacement for a group — the request lists the courses
+ * Full curriculum replacement for a group: the request lists the courses
  * to keep, anything else is removed.
  */
 public class UpdateCurriculumRequestDto {

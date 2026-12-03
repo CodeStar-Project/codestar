@@ -1,5 +1,3 @@
-// Group hub — quick links to members/curriculum and the invitations panel.
-
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";

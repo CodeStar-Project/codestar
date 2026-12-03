@@ -25,23 +25,20 @@ import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-/**
- * Filesystem-backed media storage (course images)
- */
 @Service
 public class MediaStorageService {
 
     private static final Logger log = LoggerFactory.getLogger(MediaStorageService.class);
 
-    // Extension → content-type for serving. SVG excluded (script/XSS vector).
+    // SVG excluded (script/XSS vector).
     private static final Map<String, String> EXT_CONTENT_TYPE = Map.of(
             "png", "image/png",
             "jpg", "image/jpeg",
             "webp", "image/webp",
             "gif", "image/gif");
-    private static final long MAX_BYTES = 5L * 1024 * 1024; // 5 MB
-    private static final long MAX_PIXELS = 50L * 1_000_000; // 50 MP decoded
-    private static final int MAX_DIM = 12_000; // px per side
+    private static final long MAX_BYTES = 5L * 1024 * 1024;
+    private static final long MAX_PIXELS = 50L * 1_000_000;
+    private static final int MAX_DIM = 12_000;
     private static final Pattern ID_PATTERN =
             Pattern.compile("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.[a-z0-9]+$");
 
@@ -103,7 +100,7 @@ public class MediaStorageService {
         if (ext == null) {
             throw ApiException.badRequest("unsupported image type (png, jpg, webp, gif only)");
         }
-        int[] dim = readDimensions(bytes); // bomb guard; null when unknown (e.g. webp)
+        int[] dim = readDimensions(bytes);
 
         long newBytes = bytes.length;
         enforceQuota(ownerId, newBytes);
@@ -127,7 +124,6 @@ public class MediaStorageService {
             try {
                 Files.deleteIfExists(target);
             } catch (IOException ignored) {
-                // best-effort
             }
             throw e;
         }
@@ -165,7 +161,6 @@ public class MediaStorageService {
                 .normalize();
     }
 
-    // Rejects when the upload would push the owner or the instance over quota.
     private void enforceQuota(UUID ownerId, long newBytes) {
         long userQuotaMb = settingsService.getMediaUserQuotaMb();
         long instanceQuotaMb = settingsService.getMediaInstanceQuotaMb();
@@ -251,7 +246,6 @@ public class MediaStorageService {
         }
     }
 
-    // Writes to a temp file then atomically moves it into place
     private void writeAtomic(Path target, byte[] bytes) {
         Path tmp = null;
         try {
@@ -273,7 +267,6 @@ public class MediaStorageService {
                 try {
                     Files.deleteIfExists(tmp);
                 } catch (IOException ignored) {
-                    // best-effort temp cleanup
                 }
             }
         }

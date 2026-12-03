@@ -11,7 +11,7 @@ public class CreateInvitationRequestDto {
     @Max(value = 1000, message = "maxUses must be <= 1000")
     private int maxUses = 1;
 
-    // optional, if null the code wont expire; when set, must be in the future
+    // if null, the code never expires
     @Future(message = "expiresAt must be in the future")
     private OffsetDateTime expiresAt;
 

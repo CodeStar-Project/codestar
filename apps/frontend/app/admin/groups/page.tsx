@@ -1,5 +1,3 @@
-// Groups list page — all groups for admins, own groups otherwise.
-
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 

@@ -1,16 +1,5 @@
 "use client";
 
-/**
- * SlideToConfirm — on valide en faisant glisser la poignée jusqu'au bout,
- * au lieu d'un simple clic. Fantaisie maîtrisée : geste volontaire, retour
- * élastique si on relâche trop tôt, état « confirmé » puis chargement.
- *
- * Accessibilité :
- * - la poignée est un bouton focusable (rôle slider) ;
- * - au clavier : ←/→ déplacent, Entrée/Espace confirment directement ;
- * - `prefers-reduced-motion` → bascule en bouton plein classique (1 clic).
- */
-
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
@@ -20,7 +9,6 @@ interface SlideToConfirmProps {
   onConfirm: () => void;
   label: string;
   confirmedLabel: string;
-  /** Libellé accessible de l'action (ex. « Créer mon compte »). */
   ariaLabel: string;
   loading?: boolean;
   disabled?: boolean;
@@ -76,7 +64,7 @@ export function SlideToConfirm({
 
   // Après une tentative, on réarme la poignée si on est toujours là
   // (échec de validation / d'auth). En cas de succès, le composant est
-  // démonté par la navigation — aucun reset visible.
+  // démonté par la navigation : aucun reset visible.
   React.useEffect(() => {
     if (!confirmed || loading) return;
     const id = window.setTimeout(() => {
@@ -115,7 +103,7 @@ export function SlideToConfirm({
   const endDrag = () => {
     if (!dragging) return;
     setDragging(false);
-    if (!confirmedRef.current) setProgress(0); // retour élastique
+    if (!confirmedRef.current) setProgress(0);
   };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -136,7 +124,6 @@ export function SlideToConfirm({
     }
   };
 
-  // ── Fallback mouvement réduit : bouton plein classique ──
   if (reduce) {
     return (
       <button
@@ -173,7 +160,6 @@ export function SlideToConfirm({
       onPointerLeave={endDrag}
       onPointerCancel={endDrag}
     >
-      {/* Remplissage accent qui suit la poignée. */}
       <div
         className={cn(
           "fx-track-flow absolute inset-y-0 left-0 rounded-full",
@@ -183,7 +169,6 @@ export function SlideToConfirm({
         aria-hidden
       />
 
-      {/* Libellé centré, qui s'efface à mesure qu'on glisse. */}
       <span
         className="pointer-events-none absolute inset-0 flex items-center justify-center pl-8 text-[0.95rem] font-medium text-text-soft"
         style={{ opacity: confirmed ? 0 : 1 - progress * 1.4 }}
@@ -199,7 +184,6 @@ export function SlideToConfirm({
         {confirmedLabel}
       </span>
 
-      {/* Poignée. */}
       <button
         type="button"
         role="slider"

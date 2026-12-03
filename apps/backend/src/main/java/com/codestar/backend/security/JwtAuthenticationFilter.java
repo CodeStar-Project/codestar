@@ -19,8 +19,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 /**
- * JWT filter that authenticates users via the {@code Authorization} header.
- * Validates the token and populates the {@code SecurityContext} if successful.
  * If validation fails, continues the filter chain without authentication.
  */
 @Component
@@ -63,7 +61,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 MDC.put("userId", user.getId().toString());
             }
         } catch (JwtException | IllegalArgumentException ignored) {
-            // invalid / expired / malformed token = no authentication
             SecurityContextHolder.clearContext();
         }
 

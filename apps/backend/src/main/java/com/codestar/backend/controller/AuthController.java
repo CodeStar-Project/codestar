@@ -24,9 +24,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
-/**
- * authentification endpoints
- */
 @RestController
 @RequestMapping("/api/v1/auth")
 public class AuthController {
@@ -124,10 +121,6 @@ public class AuthController {
         return ResponseEntity.ok(new ApiResponseDto<>(true, "OK", body));
     }
 
-    // TODO v2
-    /**
-     * Logout stateless : avec JWT, la déconnexion serveur nécessite une blacklist symétrie + futur durcissement.
-     */
     @PostMapping("/logout")
     public ResponseEntity<ApiResponseDto<Void>> logout() {
         return ResponseEntity.noContent().build();

@@ -6,9 +6,6 @@ import java.time.OffsetDateTime;
 import java.util.UUID;
 import org.hibernate.annotations.CreationTimestamp;
 
-/**
- * Learner group - {@link GroupMembership}
- */
 @Entity
 @Table(name = "groups")
 public class Group {

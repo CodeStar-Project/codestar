@@ -4,9 +4,6 @@ import jakarta.persistence.*;
 import java.time.OffsetDateTime;
 import org.hibernate.annotations.CreationTimestamp;
 
-/**
- * User membership/role with/in a group
- */
 @Entity
 @Table(name = "group_memberships")
 public class GroupMembership {

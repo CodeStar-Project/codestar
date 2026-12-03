@@ -21,8 +21,6 @@ TEST_DB_IMAGE = $(shell awk '$$1 == "image:" && $$2 ~ /^postgres:/ { print $$2; 
 help: ## List the targets
 	@awk 'BEGIN { FS = ":.*## " } /^[a-zA-Z_-]+:.*## / { printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
 
-# ── Stack ────────────────────────────────────────────────────
-
 setup: ## Create .env from .env.example if missing
 	@test -f .env || (cp .env.example .env && echo ".env created, fill in your secrets before deploying.")
 
@@ -51,8 +49,6 @@ logs: ## Stream logs (Ctrl-C to quit)
 
 ps: ## Service status
 	$(COMPOSE) ps
-
-# ── Code (what the CI runs) ──────────────────────────────────
 
 format: ## Format the frontend (Prettier) and the Java (Spotless)
 	$(FRONTEND) pnpm format

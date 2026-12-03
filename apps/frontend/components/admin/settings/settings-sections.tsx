@@ -1,7 +1,5 @@
 "use client";
 
-// Settings sections: identity, theme, hero/SEO, access, media, AI.
-
 import * as React from "react";
 import { useTranslations } from "next-intl";
 
@@ -29,9 +27,6 @@ export interface SettingsSectionProps {
   patch: (partial: Partial<InstanceSettings>) => void;
 }
 
-/* ===================== Identity ===================== */
-
-/** Small two-option segmented control. */
 function Segmented<T extends string>({
   value,
   options,
@@ -83,7 +78,6 @@ function LogoField({ branding, patch }: BrandingSectionProps) {
           value={mode}
           onChange={(m) => {
             setMode(m);
-            // Switching back to preset restores a default glyph.
             if (m === "preset" && branding.logo.kind !== "preset") {
               patch({ logo: { kind: "preset", value: "star" } });
             }
@@ -190,8 +184,6 @@ export function IdentitySection({ branding, patch }: BrandingSectionProps) {
   );
 }
 
-/* ===================== Theme ===================== */
-
 const TOKEN_GROUPS: {
   group: "backgrounds" | "text" | "status";
   keys: (keyof ThemeTokens)[];
@@ -266,8 +258,6 @@ export function ThemeSection({ branding, patch, mode, onMode }: ThemeSectionProp
     </div>
   );
 }
-
-/* ===================== Hero & SEO ===================== */
 
 function CharCount({ value, max }: { value: string; max: number }) {
   return (
@@ -382,8 +372,6 @@ export function HeroSeoSection({ branding, patch }: BrandingSectionProps) {
   );
 }
 
-/* ===================== Access ===================== */
-
 export function AccessSection({ settings, patch }: SettingsSectionProps) {
   const t = useTranslations("adminSettings.access");
   return (
@@ -399,8 +387,6 @@ export function AccessSection({ settings, patch }: SettingsSectionProps) {
     </div>
   );
 }
-
-/* ===================== Media ===================== */
 
 export function MediaSection({ settings, patch }: SettingsSectionProps) {
   const t = useTranslations("adminSettings.media");
@@ -443,8 +429,6 @@ export function MediaSection({ settings, patch }: SettingsSectionProps) {
     </div>
   );
 }
-
-/* ===================== AI ===================== */
 
 export interface AiSectionProps extends SettingsSectionProps {
   apiKey: string;

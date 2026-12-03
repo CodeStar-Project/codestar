@@ -49,7 +49,6 @@ public class SecurityConfig {
                                 .permitAll()
                                 .requestMatchers(HttpMethod.GET, "/api/v1/media/**")
                                 .permitAll()
-                                // actuator: health probes + info + Prometheus scrape.
                                 // Not internet-facing (backend runs on loopback + internal network).
                                 .requestMatchers(
                                         HttpMethod.GET,
@@ -58,7 +57,6 @@ public class SecurityConfig {
                                         "/actuator/info",
                                         "/actuator/prometheus")
                                 .permitAll()
-                                // swagger / OpenAPI
                                 .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html")
                                 .permitAll()
                                 .anyRequest()

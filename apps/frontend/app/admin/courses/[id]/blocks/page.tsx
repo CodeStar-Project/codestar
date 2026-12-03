@@ -36,7 +36,6 @@ export default async function CourseBlocksPage({ params }: PageProps) {
       ...p,
       blocks: [...p.blocks].sort((a, b) => a.orderIndex - b.orderIndex),
     }));
-  // Course-builder block cap (was an instance setting; now a fixed default).
   const maxBlocksPerPage = 50;
 
   return (

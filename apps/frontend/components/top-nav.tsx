@@ -1,11 +1,3 @@
-/**
- * TopNav publique — adaptative selon l'état d'authentification.
- * - Visiteur : CTA "Rejoindre avec un code" + "Se connecter"
- * - Authentifié : avatar + UserMenu (rôle, groupes, déconnexion)
- *
- * Liens contextuels supplémentaires affichés selon le rôle (admin, teacher).
- */
-
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 

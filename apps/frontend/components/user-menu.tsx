@@ -1,10 +1,5 @@
 "use client";
 
-/**
- * Menu utilisateur authentifié dans le TopNav.
- * Avatar + popover (rôle, groupes, déconnexion).
- */
-
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";

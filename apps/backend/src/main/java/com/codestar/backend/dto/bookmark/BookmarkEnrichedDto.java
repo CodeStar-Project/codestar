@@ -3,9 +3,6 @@ package com.codestar.backend.dto.bookmark;
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
-/**
- * Bookmark with course + block context for display.
- */
 public record BookmarkEnrichedDto(
         UUID id,
         UUID courseId,

@@ -8,7 +8,6 @@ import { UploadIcon } from "@/components/ui/icons";
 
 const ACCEPT = "image/png,image/jpeg,image/webp,image/gif";
 
-/** Client island: pick a file → upload → hand back the served URL. */
 export function ImageUploader({
   onUploaded,
   label,

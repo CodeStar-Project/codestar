@@ -115,7 +115,6 @@ public class GroupService {
         audit.event("group.delete").field("groupId", id).log();
     }
 
-    // helpers
     private static GroupResponseDto toDto(Group g) {
         return new GroupResponseDto(
                 g.getId(),

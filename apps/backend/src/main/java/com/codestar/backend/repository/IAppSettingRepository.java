@@ -9,9 +9,6 @@ import org.springframework.data.repository.query.Param;
 
 public interface IAppSettingRepository extends JpaRepository<AppSetting, String> {
 
-    /**
-     * Atomic insert-or-update on the {@code key} primary key.
-     */
     @Modifying
     @Query(value = """
             INSERT INTO app_settings (key, value, updated_at, updated_by)

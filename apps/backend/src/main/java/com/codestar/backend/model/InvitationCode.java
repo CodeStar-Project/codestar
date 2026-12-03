@@ -5,11 +5,6 @@ import java.time.OffsetDateTime;
 import java.util.UUID;
 import org.hibernate.annotations.CreationTimestamp;
 
-/**
- * Group invitation code
- * Format : {@code XXXX-XXXX-XXXX}
- * Validity : {@code revoked_at IS NULL} AND ({@code expires_at IS NULL} OR {@code expires_at > now()}) AND {@code used_count < max_uses}
- */
 @Entity
 @Table(name = "invitation_codes")
 public class InvitationCode {

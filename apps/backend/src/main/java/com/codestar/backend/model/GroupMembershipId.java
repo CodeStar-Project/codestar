@@ -6,10 +6,6 @@ import java.io.Serializable;
 import java.util.Objects;
 import java.util.UUID;
 
-/**
- * Composite key of {@link GroupMembership} -> (user_id, group_id)
- * N:N users <=> group
- */
 @Embeddable
 public class GroupMembershipId implements Serializable {
 

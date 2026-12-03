@@ -15,9 +15,6 @@ import java.util.UUID;
 import javax.crypto.SecretKey;
 import org.springframework.stereotype.Component;
 
-/**
- * Generates and verifies JWTs
- */
 @Component
 public class JwtUtils {
 

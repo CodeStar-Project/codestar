@@ -19,7 +19,6 @@ export function getStrArray(payload: BlockPayload, key: string): string[] {
   return Array.isArray(v) ? v.map((x) => (typeof x === "string" ? x : String(x))) : [];
 }
 
-/** Rectangular string matrix from payload (table rows). */
 export function getMatrix(payload: BlockPayload, key: string): string[][] {
   const v = payload[key];
   if (!Array.isArray(v)) return [];

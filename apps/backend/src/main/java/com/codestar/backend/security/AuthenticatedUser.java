@@ -9,9 +9,6 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
-/**
- * Custom principal representing the authenticated user after JWT validation.
- */
 public class AuthenticatedUser implements UserDetails {
 
     private final UUID id;

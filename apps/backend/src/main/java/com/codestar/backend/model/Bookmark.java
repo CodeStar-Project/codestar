@@ -5,9 +5,6 @@ import java.time.OffsetDateTime;
 import java.util.UUID;
 import org.hibernate.annotations.CreationTimestamp;
 
-/**
- * User-saved bookmark on a course block.
- */
 @Entity
 @Table(
         name = "bookmarks",

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ─────────────────────────────────────────────────────────────
-# Codestar — instance updater (day-N).
+# Codestar: instance updater (day-N).
 #
 # Pulls the latest code, rebuilds the stack and verifies health.
 # Safe by design: backs up the database first, and on a failed
@@ -21,7 +21,6 @@ set -euo pipefail
 
 cd "$(dirname "$0")"
 
-# ── options ──────────────────────────────────────────────────
 ASSUME_YES=0
 DO_BACKUP=1
 for arg in "$@"; do
@@ -33,7 +32,6 @@ for arg in "$@"; do
   esac
 done
 
-# ── logging ──────────────────────────────────────────────────
 # Toute la journalisation part sur stderr : stdout reste reserve aux valeurs
 # de retour des fonctions (cf. BACKUP_FILE="$(backup_db)").
 c_blue=$'\033[1;34m'; c_green=$'\033[1;32m'; c_yellow=$'\033[1;33m'; c_red=$'\033[1;31m'; c_reset=$'\033[0m'
@@ -42,11 +40,9 @@ ok()   { printf '%s✓%s %s\n'   "$c_green"  "$c_reset" "$*" >&2; }
 warn() { printf '%s!%s %s\n'   "$c_yellow" "$c_reset" "$*" >&2; }
 err()  { printf '%s✗%s %s\n'   "$c_red"    "$c_reset" "$*" >&2; }
 
-# ── single-instance lock (avoid concurrent updates) ──────────
 exec 9>.update.lock
 if ! flock -n 9; then err "Another update is already running."; exit 1; fi
 
-# ── prerequisites ────────────────────────────────────────────
 [ -f .env ] || { err "No .env found — is this an installed instance?"; exit 1; }
 command -v docker >/dev/null || { err "docker not found."; exit 1; }
 docker info >/dev/null 2>&1 || { err "Cannot talk to Docker. Add your user to the 'docker' group."; exit 1; }
@@ -60,7 +56,6 @@ DB_CONTAINER="codestar-db"
 BACKUP_DIR="./backups"
 KEEP_BACKUPS=7
 
-# ── helpers ──────────────────────────────────────────────────
 wait_healthy() {
   local name="$1" tries="${2:-60}" status
   for _ in $(seq 1 "$tries"); do
@@ -79,7 +74,6 @@ backup_db() {
   if docker exec "$DB_CONTAINER" pg_dump --clean --if-exists -U "$DB_USER" "$DB_NAME" | gzip > "$f"; then
     ok "Backup done"
     echo "$f"
-    # rotation: keep the most recent $KEEP_BACKUPS
     ls -1t "$BACKUP_DIR"/db-*.sql.gz 2>/dev/null | tail -n +$((KEEP_BACKUPS + 1)) | xargs -r rm -f
   else
     rm -f "$f"; err "Backup failed — aborting (no update applied)."; exit 1
@@ -97,7 +91,6 @@ restore_db() {
   ok "Database restored"
 }
 
-# ── 1. is there anything new? ────────────────────────────────
 log "Checking for updates…"
 git fetch --quiet
 OLD_COMMIT="$(git rev-parse HEAD)"
@@ -115,18 +108,15 @@ if [ "$ASSUME_YES" -ne 1 ]; then
   [ "$a" = "y" ] || [ "$a" = "Y" ] || { warn "Cancelled."; exit 0; }
 fi
 
-# ── 2. backup ────────────────────────────────────────────────
 BACKUP_FILE=""
 [ "$DO_BACKUP" -eq 1 ] && BACKUP_FILE="$(backup_db)"
 
-# ── 3. apply ─────────────────────────────────────────────────
 log "Pulling new code…"
 git merge --ff-only "$NEW_COMMIT"
 
 log "Rebuilding and restarting…"
 $COMPOSE up --build -d
 
-# ── 4. verify, else rollback ─────────────────────────────────
 log "Waiting for backend health…"
 if wait_healthy codestar-backend 60; then
   ok "Update applied successfully → $(git rev-parse --short HEAD)"

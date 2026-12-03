@@ -13,9 +13,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-/**
- * Create or promotes a super-admin on boot or desactivate if both variables aren't set
- */
 @Configuration
 public class SuperAdminBootstrap {
 

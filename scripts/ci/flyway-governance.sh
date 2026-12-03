@@ -25,7 +25,6 @@ if ! git rev-parse --verify --quiet "$BASE" >/dev/null; then
   echo "! base ref '$BASE' not found — skipping modified/deleted check"
 else
   echo "==> Checking migrations against $BASE"
-  # Status of migration files between base and HEAD: A=added M=modified D=deleted R=renamed
   while IFS=$'\t' read -r status path rest; do
     [ -z "$status" ] && continue
     case "$status" in
@@ -37,7 +36,6 @@ else
   done < <(git diff --name-status "$BASE"...HEAD -- "$MIG_DIR")
 fi
 
-# Numbering integrity on the current tree: unique + contiguous (V001, V002, …).
 echo "==> Checking version numbering"
 nums="$(find "$MIG_DIR" -maxdepth 1 -type f -name 'V*' -exec basename {} \; 2>/dev/null | grep -oE '^V[0-9]+' | grep -oE '[0-9]+' | sed 's/^0*//;s/^$/0/' | sort -n || true)"
 if [ -n "$nums" ]; then

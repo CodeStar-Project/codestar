@@ -4,9 +4,6 @@ import jakarta.persistence.*;
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
-/**
- * Runtime, instance-wide setting (key/value).
- */
 @Entity
 @Table(name = "app_settings")
 public class AppSetting {

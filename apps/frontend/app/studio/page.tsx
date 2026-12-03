@@ -81,7 +81,6 @@ export default async function StudioPage() {
       </div>
 
       <div className="mt-12 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-        {/* My courses */}
         <section>
           <div className="mb-4 flex items-end justify-between">
             <h2 className="font-display text-xl tracking-tight text-text md:text-2xl">
@@ -116,7 +115,6 @@ export default async function StudioPage() {
           )}
         </section>
 
-        {/* Teaching groups + settings peek */}
         <section className="space-y-8">
           <div>
             <h2 className="mb-4 font-display text-xl tracking-tight text-text md:text-2xl">

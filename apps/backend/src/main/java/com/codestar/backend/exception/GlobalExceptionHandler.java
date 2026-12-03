@@ -14,14 +14,10 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-/**
- * Converts common exceptions into a consistent {@link ApiResponseDto} JSON.
- */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    private static final Logger log =
-            LoggerFactory.getLogger(GlobalExceptionHandler.class); // on en a toujours besoin ?
+    private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
     private final AuditLogger audit;
 
     public GlobalExceptionHandler(AuditLogger audit) {

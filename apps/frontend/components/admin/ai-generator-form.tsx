@@ -23,10 +23,6 @@ import {
 } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
-// ---------------------------------------------------------------------------
-// Types
-// ---------------------------------------------------------------------------
-
 type Level = "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
 type Language = "fr" | "en";
 
@@ -45,10 +41,6 @@ const BLOCK_COLORS: Record<string, string> = {
   QUOTE: "bg-sky-500/15 text-sky-300",
   TABLE: "bg-blue-500/15 text-blue-300",
 };
-
-// ---------------------------------------------------------------------------
-// Sub-components
-// ---------------------------------------------------------------------------
 
 function KeyIdeasInput({
   ideas,
@@ -203,7 +195,6 @@ function DraftPreview({
   const t = useTranslations("adminAi");
   return (
     <div className="space-y-6">
-      {/* Course header */}
       <GlassCard variant="strong">
         <GlassCardContent className="p-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
@@ -233,7 +224,6 @@ function DraftPreview({
         </GlassCardContent>
       </GlassCard>
 
-      {/* Pages grid */}
       <div className="grid gap-3 sm:grid-cols-2">
         {draft.pages.map((page, i) => {
           const kinds = [...new Set(page.blocks.map((b) => b.kind))];
@@ -270,7 +260,6 @@ function DraftPreview({
         })}
       </div>
 
-      {/* Actions */}
       <div className="flex flex-wrap items-center gap-3">
         <GlassButton
           variant="primary"
@@ -291,10 +280,6 @@ function DraftPreview({
     </div>
   );
 }
-
-// ---------------------------------------------------------------------------
-// Prompt help popover
-// ---------------------------------------------------------------------------
 
 const PROMPT_TIPS = [
   {
@@ -355,7 +340,6 @@ function PromptHelpPopover() {
           onMouseLeave={() => setOpen(false)}
           className="absolute left-1/2 top-full z-50 mt-2 w-80 -translate-x-1/2 rounded-xl border border-white/10 bg-[var(--glass-bg)] p-4 shadow-xl backdrop-blur-md"
         >
-          {/* Arrow */}
           <div className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-l border-t border-white/10 bg-[var(--glass-bg)]" />
 
           <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-accent">
@@ -382,10 +366,6 @@ function PromptHelpPopover() {
     </div>
   );
 }
-
-// ---------------------------------------------------------------------------
-// Main form
-// ---------------------------------------------------------------------------
 
 export function AiGeneratorForm() {
   const router = useRouter();
@@ -442,7 +422,6 @@ export function AiGeneratorForm() {
 
   return (
     <div className="max-w-3xl space-y-6">
-      {/* Form card */}
       {!generating && !draft && (
         <GlassCard variant="strong">
           <GlassCardHeader className="px-6 pt-6 pb-0">
@@ -452,7 +431,6 @@ export function AiGeneratorForm() {
             </div>
           </GlassCardHeader>
           <GlassCardContent className="p-6 space-y-6">
-            {/* Topic */}
             <div className="space-y-2">
               <label className="block text-sm font-medium text-text">
                 {t("topicLabel")} <span className="text-red-400">*</span>
@@ -471,7 +449,6 @@ export function AiGeneratorForm() {
               </p>
             </div>
 
-            {/* Level */}
             <div className="space-y-2">
               <label className="block text-sm font-medium text-text">{t("levelLabel")}</label>
               <div className="grid gap-2 sm:grid-cols-3">
@@ -496,7 +473,6 @@ export function AiGeneratorForm() {
               </div>
             </div>
 
-            {/* Language */}
             <div className="space-y-2">
               <label className="block text-sm font-medium text-text">{t("languageLabel")}</label>
               <div className="flex gap-2">
@@ -518,7 +494,6 @@ export function AiGeneratorForm() {
               </div>
             </div>
 
-            {/* Key ideas */}
             <div className="space-y-2">
               <label className="block text-sm font-medium text-text">
                 {t("keyIdeasLabel")}{" "}
@@ -527,14 +502,12 @@ export function AiGeneratorForm() {
               <KeyIdeasInput ideas={keyIdeas} onChange={setKeyIdeas} />
             </div>
 
-            {/* Error */}
             {error && (
               <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
                 {error}
               </div>
             )}
 
-            {/* Submit */}
             <GlassButton
               variant="primary"
               size="lg"
@@ -549,10 +522,8 @@ export function AiGeneratorForm() {
         </GlassCard>
       )}
 
-      {/* Loading state */}
       {generating && <GeneratingAnimation />}
 
-      {/* Error after generation attempt */}
       {!generating && error && !draft && (
         <div className="space-y-4">
           <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
@@ -569,7 +540,6 @@ export function AiGeneratorForm() {
         </div>
       )}
 
-      {/* Draft result */}
       {!generating && draft && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">

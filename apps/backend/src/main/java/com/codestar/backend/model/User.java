@@ -6,9 +6,6 @@ import java.time.OffsetDateTime;
 import java.util.UUID;
 import org.hibernate.annotations.CreationTimestamp;
 
-/**
- * CodeStar user (learner, teacher, admin) - {@code users}.
- */
 @Entity
 @Table(name = "users")
 public class User {

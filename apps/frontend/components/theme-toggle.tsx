@@ -1,10 +1,5 @@
 "use client";
 
-/**
- * Light/dark toggle (glass pill). Shows the icon of the theme it will switch
- * TO. Placed in the top-nav next to the locale switcher.
- */
-
 import * as React from "react";
 import { useTranslations } from "next-intl";
 

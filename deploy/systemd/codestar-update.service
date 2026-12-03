@@ -1,4 +1,4 @@
-# Codestar — auto-update unit (oneshot, triggered by codestar-update.timer).
+# Codestar: auto-update unit (oneshot, triggered by codestar-update.timer).
 #
 # Install (edit User and the repo path to match your setup):
 #   sudo cp deploy/systemd/codestar-update.* /etc/systemd/system/

@@ -1,10 +1,5 @@
 "use client";
 
-/**
- * Expose le branding de l'instance aux client components.
- * Initial value injectée par le RootLayout (server) via `getInstanceBranding()`.
- */
-
 import * as React from "react";
 
 import type { InstanceBranding } from "@/lib/types";

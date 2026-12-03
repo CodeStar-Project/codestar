@@ -13,7 +13,7 @@ public class UpdateProgressRequestDto {
     @DecimalMax(value = "1.00", message = "progress must be <= 1")
     private BigDecimal progress;
 
-    /** Optional — block where the user was last reading, used for resume. */
+    /** Optional: block where the user was last reading, used for resume. */
     private UUID lastBlockId;
 
     public UpdateProgressRequestDto() {}

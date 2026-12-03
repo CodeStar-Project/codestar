@@ -1,7 +1,7 @@
 package com.codestar.backend.model;
 
 /**
- * User role in a group (student or teacher). Independent of the global role
+ * Independent of the global {@link Role}.
  */
 public enum GroupMemberRole {
     STUDENT,

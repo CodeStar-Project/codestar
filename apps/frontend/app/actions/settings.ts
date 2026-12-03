@@ -1,9 +1,5 @@
 "use server";
 
-/**
- * Platform settings — backed by GET/PATCH /api/v1/settings (Admin+).
- */
-
 import { ApiError, apiFetch } from "@/lib/api";
 import type { InstanceSettings, UpdateSettingsPayload } from "@/lib/types";
 

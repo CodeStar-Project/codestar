@@ -15,9 +15,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 /**
- * Instance settings
- *
- * <p>Branding read is public (consumed by the landing before login); everything else is Admin+.
+ * Branding read is public (consumed by the landing before login).
  */
 @RestController
 @RequestMapping("/api/v1/settings")

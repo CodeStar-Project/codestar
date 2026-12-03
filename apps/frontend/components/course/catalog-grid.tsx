@@ -54,7 +54,6 @@ export function CatalogGrid({ allCourses, groupCourseIds, locale }: CatalogGridP
 
   return (
     <div>
-      {/* Toolbar */}
       <div className="mb-8 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex rounded-full border border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] p-0.5 backdrop-blur-md">

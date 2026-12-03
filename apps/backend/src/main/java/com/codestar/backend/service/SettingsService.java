@@ -25,9 +25,7 @@ import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
 
 /**
- * Single source of truth for runtime-configurable settings.
- *
- * <p>An in-memory cache mirrors the table; it is warmed at boot and refreshed on every write.
+ * An in-memory cache mirrors the table; it is warmed at boot and refreshed on every write.
  */
 @Service
 public class SettingsService {

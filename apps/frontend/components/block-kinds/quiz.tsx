@@ -6,7 +6,6 @@ import { QuizPlayer } from "./quiz-player";
 import type { BlockKindModule, BlockPayload } from "./types";
 import { getNum, getStr, getStrArray } from "./utils";
 
-/** Parse the editor-local raw textarea (one option per line) into a clean list. */
 function parseOptions(payload: BlockPayload): string[] {
   const raw = payload["_optionsRaw"];
   if (typeof raw === "string") {
@@ -99,7 +98,6 @@ export const QuizModule: BlockKindModule = {
     const out: BlockPayload = {
       question: getStr(payload, "question"),
       options,
-      // backend requires a valid in-range index; clamp/default to 0 when unset.
       correctIndex: ci !== null && ci >= 0 && ci < options.length ? ci : 0,
     };
     const explanation = getStr(payload, "explanation").trim();

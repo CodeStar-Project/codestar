@@ -21,7 +21,6 @@ export const SandboxModule: BlockKindModule = {
           <span className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-muted">
             {language || t("sandbox.codeLabel")}
           </span>
-          {/* Execution = v2 (hand-off §11.1). Placeholder for SandboxRunner. */}
           <button
             type="button"
             disabled

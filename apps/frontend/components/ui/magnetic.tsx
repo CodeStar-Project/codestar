@@ -1,12 +1,5 @@
 "use client";
 
-/**
- * Magnetic — l'enfant est légèrement attiré vers le curseur quand il
- * l'approche, puis revient en place avec un ressort doux. Effet discret
- * (amplitude faible) pour des CTA un peu hors du commun, sans surcharge.
- * No-op sous `prefers-reduced-motion`.
- */
-
 import * as React from "react";
 
 import { cn } from "@/lib/utils";

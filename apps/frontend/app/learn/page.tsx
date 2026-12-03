@@ -56,7 +56,6 @@ export default async function LearnPage() {
 
   return (
     <StudentShell maxWidth="wide">
-      {/* Hero greeting */}
       <section className="mb-12 grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:items-stretch">
         <div className="flex flex-col justify-center">
           <div className="font-mono text-[0.72rem] uppercase tracking-[0.18em] text-muted">
@@ -89,7 +88,6 @@ export default async function LearnPage() {
         </div>
       </section>
 
-      {/* Resume */}
       <section className="mb-14">
         <div className="mb-5 flex items-end justify-between">
           <h2 className="font-display text-2xl tracking-tight text-text md:text-3xl">
@@ -132,7 +130,6 @@ export default async function LearnPage() {
         )}
       </section>
 
-      {/* Discover */}
       <section className="mb-14">
         <div className="mb-5">
           <h2 className="font-display text-2xl tracking-tight text-text md:text-3xl">
@@ -158,7 +155,6 @@ export default async function LearnPage() {
         )}
       </section>
 
-      {/* My groups */}
       {groups.length > 0 && (
         <section>
           <h2 className="mb-5 font-display text-2xl tracking-tight text-text md:text-3xl">

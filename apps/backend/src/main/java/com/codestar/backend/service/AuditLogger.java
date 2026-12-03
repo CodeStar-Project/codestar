@@ -7,9 +7,6 @@ import org.slf4j.LoggerFactory;
 import org.slf4j.event.Level;
 import org.springframework.stereotype.Component;
 
-/**
- * Central audit-trail logger.
- */
 @Component
 public class AuditLogger {
 

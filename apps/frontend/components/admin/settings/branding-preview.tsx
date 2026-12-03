@@ -9,11 +9,6 @@ import { brandingToCssVars, type ResolvedTheme } from "@/lib/branding-css";
 import { cn } from "@/lib/utils";
 import type { InstanceBranding } from "@/lib/types";
 
-/**
- * Sticky live preview of the branding — reacts to unsaved changes (accent,
- * theme tokens, fonts, logo, hero copy). The light/dark switch is shared with
- * the Theme section so editing a mode's colors always shows here immediately.
- */
 export function BrandingPreview({
   branding,
   theme,
@@ -61,8 +56,8 @@ export function BrandingPreview({
         </div>
       </div>
 
-      {/* Preview canvas — data-theme picks the right glass surfaces; inline
-          vars override the raw color/font tokens for descendants. */}
+      {/* data-theme picks the right glass surfaces; inline vars override the raw
+          color/font tokens for descendants. */}
       <div
         data-theme={theme}
         style={vars}
@@ -76,7 +71,6 @@ export function BrandingPreview({
             fontFamily: "var(--font-sans)",
           }}
         >
-          {/* Top bar */}
           <div className="flex items-center justify-between">
             <span className="flex items-center gap-2">
               <BrandMark size={26} logo={branding.logo} accent={branding.accent} />
@@ -92,7 +86,6 @@ export function BrandingPreview({
             </GlassChip>
           </div>
 
-          {/* Hero */}
           <div className="mt-5">
             <h3
               className="text-[1.35rem] leading-tight"
@@ -116,7 +109,6 @@ export function BrandingPreview({
             </button>
           </div>
 
-          {/* Token swatches */}
           <div className="mt-5 flex flex-wrap gap-1.5">
             {(
               [

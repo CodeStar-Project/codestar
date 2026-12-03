@@ -1,7 +1,5 @@
 "use client";
 
-// Invitation codes panel — list plus a create form with optimistic insert.
-
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 
@@ -38,7 +36,6 @@ export function InvitationsPanel({ groupId, initialInvitations, labels }: Invita
   const [showForm, setShowForm] = useState(false);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState<string | null>(null);
-  // Local copy for optimistic updates
   const [invitations, setInvitations] = useState<Invitation[]>(initialInvitations);
 
   function handleCopy(code: string) {
@@ -49,7 +46,6 @@ export function InvitationsPanel({ groupId, initialInvitations, labels }: Invita
         setTimeout(() => setCopied(null), 2000);
       })
       .catch(() => {
-        // Fallback for non-secure contexts
         setCopied(code);
         setTimeout(() => setCopied(null), 2000);
       });

@@ -1,7 +1,7 @@
 package com.codestar.backend.dto.settings;
 
 /**
- * Instance branding — persisted as a JSON blob in app_settings.
+ * Instance branding: persisted as a JSON blob in app_settings.
  */
 public record BrandingDto(
         String name,

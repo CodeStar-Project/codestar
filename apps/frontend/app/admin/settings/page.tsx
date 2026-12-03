@@ -1,5 +1,3 @@
-// Admin settings page — loads branding + platform settings, renders the editor.
-
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
@@ -18,7 +16,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("title") };
 }
 
-/** Safe defaults if the backend hasn't persisted settings yet. */
 const FALLBACK_SETTINGS: InstanceSettings = {
   signupOpen: true,
   mediaUserQuotaMb: 100,
@@ -51,7 +48,6 @@ export default async function AdminSettingsPage() {
         initialSettings={settings ?? FALLBACK_SETTINGS}
       />
 
-      {/* Course builder settings (kept from the existing settings page). */}
       <GlassCard variant="default" className="mt-6">
         <GlassCardContent className="p-6">
           <h2 className="mb-4 font-display text-[1.2rem] text-text">{t("courseBuilderSection")}</h2>

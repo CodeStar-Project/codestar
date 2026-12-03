@@ -489,8 +489,6 @@ public class CourseService {
         return s.length() > 120 ? s.substring(0, 120).replaceAll("-+$", "") : s;
     }
 
-    // helpers
-
     private static CourseStatus parseStatus(String raw) {
         if (raw == null) throw ApiException.badRequest("status is required");
         try {

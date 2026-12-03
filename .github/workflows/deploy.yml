@@ -4,9 +4,6 @@ name: Deploy
 # server and run ./update.sh, which pulls, rebuilds, health-checks and
 # rolls back on failure.
 #
-# GUARDED: each job runs only if its host secret is set, so a fork without
-# deployment secrets simply skips this workflow (no red runs).
-#
 # Required secrets (per environment):
 #   prod    : SSH_HOST,         SSH_USER, SSH_KEY  (+ optional SSH_PORT, SSH_PATH)
 #   staging : SSH_HOST_STAGING, SSH_USER, SSH_KEY  (+ optional SSH_PORT, SSH_PATH)

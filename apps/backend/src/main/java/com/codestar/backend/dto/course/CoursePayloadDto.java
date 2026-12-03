@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Portable course payload
  * Used both as the /api/v1/courses/import request body and as the AI generation output
  */
 public class CoursePayloadDto {

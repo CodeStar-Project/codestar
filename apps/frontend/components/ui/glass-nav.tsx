@@ -4,17 +4,8 @@ import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
-/* ============================================================
-   GlassNav — sticky top navigation with strengthened glass on scroll.
-   - Renders <header role="banner"> with sticky positioning + safe-area top inset.
-   - Adds `data-scrolled="true"` once user scrolls past `scrollThreshold` (default 8px)
-     so consumers can adapt visual weight via CSS selectors if needed.
-   - Children layout fully delegated to caller (logo / nav / actions).
-   ============================================================ */
-
 interface GlassNavProps extends React.HTMLAttributes<HTMLElement> {
   scrollThreshold?: number;
-  /** When false, stays at static position (no sticky). */
   sticky?: boolean;
 }
 

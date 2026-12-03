@@ -8,7 +8,6 @@ import { BookmarkFilledIcon, BookmarkIcon } from "@/components/ui/icons";
 
 interface CourseSaveButtonProps {
   courseId: string;
-  /** First block of the course — used as the (hidden) anchor of the course-level bookmark. */
   firstBlockId: string | null;
   initialId: string | null;
   labelSave: string;
@@ -16,12 +15,6 @@ interface CourseSaveButtonProps {
   size?: "sm" | "md" | "lg";
 }
 
-/**
- * Course-level "save" toggle. The backend only stores block-level bookmarks,
- * so a saved course is materialised as a single bookmark anchored on its first
- * block. This anchor is invisible to the user: the UI only ever talks about
- * saving the course.
- */
 export function CourseSaveButton({
   courseId,
   firstBlockId,

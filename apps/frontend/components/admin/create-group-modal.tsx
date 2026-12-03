@@ -1,7 +1,5 @@
 "use client";
 
-// Modal form to create a group (name, slug, date range).
-
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 

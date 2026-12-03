@@ -8,9 +8,6 @@ import java.util.Set;
 import java.util.regex.Pattern;
 import org.springframework.stereotype.Component;
 
-/**
- * Validates and normalizes the {@code payload} map of a course block per kind
- */
 @Component
 public class BlockPayloadValidator {
     private static final int TEXT_MAX = 4000;
@@ -33,9 +30,6 @@ public class BlockPayloadValidator {
     private static final Pattern INTERNAL_MEDIA_PATH =
             Pattern.compile("^/api/v1/media/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.[a-z0-9]+$");
 
-    /**
-     * Returns a normalized payload (only the allowed keys, with their values).
-     */
     public Map<String, Object> validate(String kind, Map<String, Object> raw, int index) {
         Map<String, Object> payload = raw == null ? Map.of() : raw;
         try {
@@ -199,8 +193,6 @@ public class BlockPayloadValidator {
         return out;
     }
 
-    // helpers
-
     private static String requireString(Map<String, Object> p, String key, int max) {
         Object v = p.get(key);
         if (!(v instanceof String s) || s.isBlank()) {
@@ -224,9 +216,6 @@ public class BlockPayloadValidator {
         return s;
     }
 
-    /**
-     * Throws badRequest if {@code p} contains any key not listed in {@code allowed}.
-     */
     private static void rejectUnknown(Map<String, Object> p, Set<String> allowed) {
         for (String key : p.keySet()) {
             if (!allowed.contains(key)) {

@@ -14,7 +14,6 @@ indent_size = 2
 [*.{java,sql}]
 indent_size = 4
 
-# Tab-indented files
 [{Makefile,Caddyfile,pom.xml}]
 indent_style = tab
 indent_size = 4

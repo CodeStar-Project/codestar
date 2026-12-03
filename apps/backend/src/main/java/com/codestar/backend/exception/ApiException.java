@@ -2,9 +2,6 @@ package com.codestar.backend.exception;
 
 import org.springframework.http.HttpStatus;
 
-/**
- * Business exception carrying an HTTP status
- */
 public class ApiException extends RuntimeException {
 
     private final HttpStatus status;

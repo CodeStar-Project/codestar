@@ -41,7 +41,7 @@ public class InvitationService {
             throw ApiException.notFound("Invalid group");
         }
 
-        // Attempts until a unique code is found. Probability of collision = ~10^-18
+        // Probability of collision = ~10^-18
         String code;
         do {
             code = generator.generate();

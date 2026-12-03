@@ -1,8 +1,3 @@
-/**
- * Footer figé — mention "Built on Codestar" non retirable (licence GPLv3).
- * Spec : hand-off §2 + §6 Écran 1.
- */
-
 import { getTranslations } from "next-intl/server";
 
 import { getInstanceBranding } from "@/app/actions/instance";
@@ -45,7 +40,7 @@ export async function SiteFooter() {
           <LocaleSwitcher />
 
           {/*
-            MENTION FIGÉE — imposée par licence GPLv3.
+            MENTION FIGÉE : imposée par licence GPLv3.
             Ne pas masquer, retirer ou rendre conditionnelle.
           */}
           <a

@@ -8,7 +8,6 @@ import { GlassCard } from "@/components/ui/glass-card";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import type { CourseSummary } from "@/lib/types";
 
-/** Citron-aligned accent tokens used to give each cover a distinct hue. */
 const COVER_TOKENS = [
   "--color-accent",
   "--color-success",
@@ -47,7 +46,6 @@ export function CatalogCourseCard({
       className="group block h-full focus-visible:outline-none"
     >
       <GlassCard variant="default" interactive className="h-full overflow-hidden p-0">
-        {/* Cover */}
         <div
           className="relative flex h-24 items-center justify-center"
           style={{
@@ -63,7 +61,6 @@ export function CatalogCourseCard({
           </span>
         </div>
 
-        {/* Body */}
         <div className="flex h-[calc(100%-6rem)] flex-col gap-3 p-5">
           <CourseMeta category={course.category} level={course.level} locale={locale} />
 

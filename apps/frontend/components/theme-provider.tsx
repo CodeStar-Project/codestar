@@ -1,11 +1,5 @@
 "use client";
 
-/**
- * Client theme context. Flips `document.documentElement.dataset.theme`
- * immediately for instant feedback, then persists the choice via the
- * `setThemeAction` server action. Initial value injected by RootLayout.
- */
-
 import * as React from "react";
 
 import { setThemeAction } from "@/app/actions/theme";
@@ -17,7 +11,6 @@ interface ThemeContextValue {
   /** The currently applied theme (system resolved to light|dark). */
   resolved: ResolvedTheme;
   setTheme: (next: Theme) => void;
-  /** Convenience toggle between light and dark. */
   toggle: () => void;
 }
 
@@ -50,7 +43,6 @@ export function ThemeProvider({
   const [theme, setThemeState] = React.useState<Theme>(initialTheme);
   const [resolved, setResolved] = React.useState<ResolvedTheme>(initialResolved);
 
-  // Keep `system` in sync with OS changes while the page is open.
   React.useEffect(() => {
     if (theme !== "system") return;
     const mq = window.matchMedia("(prefers-color-scheme: dark)");

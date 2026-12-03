@@ -1,7 +1,5 @@
 "use client";
 
-// Admin settings editor — section rail, dirty-tracking save bar, live branding preview.
-
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -38,7 +36,6 @@ import {
   ThemeSection,
 } from "./settings-sections";
 
-// Default values used by the per-section reset (platform settings side).
 const DEFAULT_SETTINGS: Pick<
   InstanceSettings,
   | "signupOpen"
@@ -71,8 +68,6 @@ const SECTIONS: {
   { id: "media", icon: ImageIcon },
   { id: "ai", icon: CodeIcon },
 ];
-
-/* ---- diff helpers (only send changed fields) ---- */
 
 function brandingDiff(a: InstanceBranding, b: InstanceBranding): UpdateBrandingPayload {
   const out: UpdateBrandingPayload = {};
@@ -127,7 +122,6 @@ export function SettingsWorkspace({
   const [apiKey, setApiKey] = React.useState("");
 
   const [active, setActive] = React.useState<SectionId>("identity");
-  // Light/dark mode currently edited in the Theme section.
   const [themeMode, setThemeMode] = React.useState<"light" | "dark">("light");
   const [pending, start] = React.useTransition();
   const [error, setError] = React.useState<string | null>(null);
@@ -190,7 +184,6 @@ export function SettingsWorkspace({
     setSaved(false);
   }
 
-  // Reset the active section's fields back to their default values.
   function resetSection(id: SectionId) {
     switch (id) {
       case "identity":
@@ -246,7 +239,6 @@ export function SettingsWorkspace({
     setError(null);
     setSaved(false);
     start(async () => {
-      // Branding
       if (hasKeys(bDiff)) {
         const r = await updateBranding(bDiff);
         if (!r.ok) {
@@ -260,7 +252,6 @@ export function SettingsWorkspace({
           setSavedBranding(branding);
         }
       }
-      // Platform settings (+ optional write-only key)
       const settingsPayload: UpdateSettingsPayload = { ...sDiff };
       if (apiKeyDirty) settingsPayload.aiApiKey = apiKey.trim();
       if (hasKeys(settingsPayload)) {
@@ -285,7 +276,6 @@ export function SettingsWorkspace({
 
   return (
     <div className="lg:grid lg:grid-cols-[180px_minmax(0,1fr)] lg:gap-6">
-      {/* ── Rail nav ── */}
       <nav aria-label={t("title")} className="mb-4 lg:mb-0">
         <ul className="flex gap-1 overflow-x-auto pb-1 lg:sticky lg:top-24 lg:flex-col lg:overflow-visible lg:pb-0">
           {SECTIONS.map(({ id, icon: Icon }) => {
@@ -320,9 +310,8 @@ export function SettingsWorkspace({
         </ul>
       </nav>
 
-      {/* ── Content ── */}
       <div className="min-w-0">
-        {/* Save bar — opaque backing so scrolled content never shows through. */}
+        {/* Opaque backing so scrolled content never shows through the glass save bar. */}
         <div
           className={cn(
             "sticky top-20 z-30 mb-5 rounded-[var(--r-lg)] bg-bg-base shadow-xl transition-all duration-200",

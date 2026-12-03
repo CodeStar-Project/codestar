@@ -8,7 +8,6 @@ on:
   pull_request:
     branches: [dev, main]
 
-# Cancel superseded runs on the same ref.
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -84,7 +83,6 @@ jobs:
       run:
         working-directory: apps/backend
     # Ephemeral Postgres for @SpringBootTest (context load runs Flyway against it).
-    # Created before the steps, reachable at localhost:5432, destroyed with the runner.
     services:
       postgres:
         image: postgres:18-alpine
@@ -162,8 +160,6 @@ jobs:
         run: |
           BASE="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
           ARCHIVE="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
-          # Verifier l'archive contre les sommes publiees par le projet plutot que
-          # de figer un hash ici : la version est deja epinglee par GITLEAKS_VERSION.
           curl -sSfL -o "$ARCHIVE" "$BASE/$ARCHIVE"
           curl -sSfL -o checksums.txt "$BASE/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
           sha256sum --check --ignore-missing --strict checksums.txt
@@ -207,7 +203,6 @@ jobs:
       - name: Build images
         run: docker compose build
 
-  # Single required status check for branch protection.
   shellcheck:
     name: Shell scripts - ShellCheck
     runs-on: ubuntu-latest
@@ -220,6 +215,7 @@ jobs:
       - name: ShellCheck (preinstalled on ubuntu runners)
         run: git ls-files -z '*.sh' | xargs -0 shellcheck --severity=warning
 
+  # Single required status check for branch protection.
   ci-required:
     name: CI required
     needs: [frontend, backend, governance, secrets, docker, shellcheck]
@@ -235,7 +231,7 @@ jobs:
             *) echo "All required jobs passed (or were skipped)." ;;
           esac
 
-  # Discord notification. No-ops when DISCORD_WEBHOOK_URL is unset (fork-safe).
+  # No-ops when DISCORD_WEBHOOK_URL is unset (fork-safe).
   notify:
     name: Discord notification
     needs: [frontend, backend, governance, secrets, docker, shellcheck]

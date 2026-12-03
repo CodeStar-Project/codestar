@@ -7,9 +7,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
-/**
- * Per-user, in-memory token-bucket rate limiter for media uploads.
- */
 @Component
 public class UploadRateLimiter {
 
@@ -25,7 +22,6 @@ public class UploadRateLimiter {
         this.idleTtlNanos = rl.idleTtlMinutes() * 60L * 1_000_000_000L;
     }
 
-    // @return true if the upload is allowed, false if the user is over their rate.
     public boolean tryAcquire(UUID userId) {
         return buckets.computeIfAbsent(userId, k -> new Bucket(capacity)).tryConsume(capacity, refillPerSecond);
     }

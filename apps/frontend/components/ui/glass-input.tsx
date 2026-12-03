@@ -3,11 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 
-/* ============================================================
-   GlassInput — glass-styled <input>, <textarea>, <select>
-   Always pair with a visible <GlassLabel /> (a11y).
-   For password fields, use type="password" + autoComplete handled by parent.
-   ============================================================ */
+/* Always pair with a visible <GlassLabel /> (a11y). */
 
 const glassFieldVariants = cva(
   [
@@ -37,8 +33,6 @@ const glassFieldVariants = cva(
 
 type FieldSize = NonNullable<VariantProps<typeof glassFieldVariants>["size"]>;
 
-/* ---- Input ---- */
-
 export interface GlassInputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
   size?: FieldSize;
 }
@@ -54,8 +48,6 @@ const GlassInput = React.forwardRef<HTMLInputElement, GlassInputProps>(
   ),
 );
 GlassInput.displayName = "GlassInput";
-
-/* ---- Textarea ---- */
 
 export interface GlassTextareaProps extends Omit<
   React.TextareaHTMLAttributes<HTMLTextAreaElement>,
@@ -79,8 +71,6 @@ const GlassTextarea = React.forwardRef<HTMLTextAreaElement, GlassTextareaProps>(
   ),
 );
 GlassTextarea.displayName = "GlassTextarea";
-
-/* ---- Select ---- */
 
 export interface GlassSelectProps extends Omit<
   React.SelectHTMLAttributes<HTMLSelectElement>,
@@ -123,8 +113,6 @@ const GlassSelect = React.forwardRef<HTMLSelectElement, GlassSelectProps>(
   ),
 );
 GlassSelect.displayName = "GlassSelect";
-
-/* ---- Label / helper / error ---- */
 
 const GlassLabel = React.forwardRef<
   HTMLLabelElement,
@@ -174,8 +162,6 @@ const GlassFieldError = React.forwardRef<
   );
 });
 GlassFieldError.displayName = "GlassFieldError";
-
-/* ---- Field wrapper ---- */
 
 interface GlassFieldProps extends React.HTMLAttributes<HTMLDivElement> {
   label?: React.ReactNode;

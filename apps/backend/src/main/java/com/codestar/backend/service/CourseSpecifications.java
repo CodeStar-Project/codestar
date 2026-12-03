@@ -8,9 +8,6 @@ import java.util.List;
 import java.util.UUID;
 import org.springframework.data.jpa.domain.Specification;
 
-/**
- * Composable JPA Criteria specs for course filtering.
- */
 public final class CourseSpecifications {
 
     private CourseSpecifications() {}
@@ -35,7 +32,6 @@ public final class CourseSpecifications {
         return (root, query, cb) -> cb.equal(root.get("author").get("id"), authorId);
     }
 
-    /** Case-insensitive substring search on title + description. */
     public static Specification<Course> byQuery(String q) {
         if (q == null || q.isBlank()) return null;
         String like = "%" + q.toLowerCase() + "%";

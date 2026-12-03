@@ -19,9 +19,6 @@ function jwtSecretKey(): Uint8Array {
   return (_jwtSecretKey ??= new TextEncoder().encode(requireEnv("JWT_SECRET")));
 }
 
-/**
- * Verifies the JWT signature against the shared backend secret and rejects disallowed algorithms
- */
 async function verifyToken(token: string): Promise<"valid" | "expired" | "invalid"> {
   const key = jwtSecretKey();
   try {

@@ -56,10 +56,8 @@ export default async function CourseIntroPage({ params }: PageProps) {
   const allBlocks = sortedPages.flatMap((p) => p.blocks);
   const blocksCount = allBlocks.length;
   const headings = allBlocks.filter((b) => ["H1", "H2"].includes(b.kind));
-  // A page maps to a lesson; fall back to headings/blocks for legacy single-page courses.
   const lessonCount = (course.pages?.length ?? 0) || headings.length || blocksCount;
 
-  // Course-level "save": anchored on the first block (cf. CourseSaveButton).
   const firstBlockId =
     [...(sortedPages[0]?.blocks ?? [])].sort((a, b) => a.orderIndex - b.orderIndex)[0]?.id ?? null;
   const savedId = bookmarks[0]?.id ?? null;

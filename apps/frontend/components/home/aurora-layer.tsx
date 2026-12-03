@@ -1,7 +1,4 @@
 /**
- * Couche décorative animée pour les pages publiques (home, auth).
- * Aurora conique + orbes flottants + grille en fondu + particules
- * scintillantes. Purement décoratif (`aria-hidden`), sans JS.
  * Toutes les animations sont neutralisées par `prefers-reduced-motion`
  * (cf. globals.css).
  */
@@ -25,7 +22,6 @@ const PARTICLES = [
 export function AuroraLayer({ className = "" }: { className?: string }) {
   return (
     <div aria-hidden className={"absolute inset-0 overflow-hidden " + className}>
-      {/* Faisceau conique en rotation — coeur lumineux de la scène. */}
       <div
         className="fx-aurora absolute left-1/2 top-1/2 h-[130vmax] w-[130vmax] opacity-40 blur-[70px]"
         style={{
@@ -34,7 +30,6 @@ export function AuroraLayer({ className = "" }: { className?: string }) {
         }}
       />
 
-      {/* Orbes flottants. */}
       <div
         className="fx-orb absolute left-[10%] top-[20%] h-44 w-44 rounded-full opacity-55 blur-2xl"
         style={{
@@ -51,7 +46,6 @@ export function AuroraLayer({ className = "" }: { className?: string }) {
         }}
       />
 
-      {/* Grille fine, en fondu radial vers les bords. */}
       <div
         className="absolute inset-0 opacity-[0.07]"
         style={{
@@ -63,7 +57,6 @@ export function AuroraLayer({ className = "" }: { className?: string }) {
         }}
       />
 
-      {/* Particules scintillantes. */}
       {PARTICLES.map((p, i) => (
         <span
           key={i}

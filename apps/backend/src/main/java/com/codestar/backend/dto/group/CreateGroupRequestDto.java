@@ -12,7 +12,6 @@ public class CreateGroupRequestDto {
     @Size(min = 1, max = 120)
     private String name;
 
-    // optional
     @Pattern(
             regexp = "^[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?$",
             message = "Slug : lowercase, alphanumeric + hyphens, 1..80 chars")

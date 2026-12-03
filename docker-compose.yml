@@ -45,7 +45,6 @@ services:
       AI_RATE_LIMIT_CAPACITY: ${AI_RATE_LIMIT_CAPACITY:-5}
       AI_RATE_LIMIT_REFILL_PER_MINUTE: ${AI_RATE_LIMIT_REFILL_PER_MINUTE:-2}
     volumes:
-      # uploaded course images (persisted across restarts)
       - media_data:/app/media
     ports:
       # Bound to loopback only: never public. In prod, Caddy reaches the

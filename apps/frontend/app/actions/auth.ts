@@ -1,9 +1,5 @@
 "use server";
 
-/**
- * Auth server actions
- */
-
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { getTranslations } from "next-intl/server";
@@ -105,9 +101,7 @@ export async function signOutAction(): Promise<AuthActionResult> {
   if (hasToken) {
     try {
       await apiFetch("/api/v1/auth/logout", { method: "POST" });
-    } catch {
-      // logout backend stateless / ignore failure
-    }
+    } catch {}
   }
 
   store.delete(authCookieName());

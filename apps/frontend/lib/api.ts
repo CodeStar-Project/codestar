@@ -1,9 +1,5 @@
 import "server-only";
 
-/**
- * HTTP Client server-side to backend.
- */
-
 import { cookies } from "next/headers";
 import { decodeJwt } from "jose";
 
@@ -127,9 +123,7 @@ export async function apiFetch<T>(
   if (!isNoContent && isJson) {
     try {
       parsed = (await res.json()) as ApiResponse<T>;
-    } catch {
-      /* malformed JSON body */
-    }
+    } catch {}
   }
 
   if (!res.ok) {
@@ -144,9 +138,6 @@ export async function apiFetch<T>(
   return parsed.data as T;
 }
 
-/**
- * Multipart upload (FormData)
- */
 export async function apiUpload<T>(
   path: string,
   formData: FormData,
@@ -186,9 +177,7 @@ export async function apiUpload<T>(
   if (isJson) {
     try {
       parsed = (await res.json()) as ApiResponse<T>;
-    } catch {
-      /* malformed JSON */
-    }
+    } catch {}
   }
 
   if (!res.ok) {

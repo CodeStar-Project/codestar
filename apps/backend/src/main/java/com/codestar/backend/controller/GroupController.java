@@ -17,7 +17,6 @@ import com.codestar.backend.security.AuthenticatedUser;
 import com.codestar.backend.service.GroupCurriculumService;
 import com.codestar.backend.service.GroupMemberService;
 import com.codestar.backend.service.GroupService;
-// import com.codestar.backend.service.GroupStatsService;
 import com.codestar.backend.service.InvitationService;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -28,9 +27,6 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
-/**
- * groups + invitations endpoints
- */
 @RestController
 @RequestMapping("/api/v1/groups")
 public class GroupController {
@@ -40,7 +36,6 @@ public class GroupController {
     private final IInvitationCodeRepository invitations;
     private final GroupCurriculumService curriculumService;
     private final GroupMemberService memberService;
-    // private final GroupStatsService statsService;
 
     public GroupController(
             GroupService groupService,
@@ -53,7 +48,6 @@ public class GroupController {
         this.invitations = invitations;
         this.curriculumService = curriculumService;
         this.memberService = memberService;
-        // this.statsService = statsService;
     }
 
     @GetMapping
@@ -169,17 +163,6 @@ public class GroupController {
                 true, "Member role updated", memberService.updateRole(groupId, userId, request.getRoleInGroup())));
     }
 
-    // TODO : add stats to groups, courses and users
-    // @GetMapping(value = "/{groupId}/stats/export.csv", produces = "text/csv; charset=utf-8")
-    // @PreAuthorize("@groupPermissionService.canManageGroup(principal, #groupId)")
-    // public ResponseEntity<String> exportStatsCsv(@PathVariable UUID groupId) {
-    //     String csv = statsService.exportCsv(groupId);
-    //     return ResponseEntity.ok()
-    //             .header("Content-Disposition", "attachment; filename=\"group-" + groupId + "-stats.csv\"")
-    //             .body(csv);
-    // }
-
-    // helper
     private static InvitationResponseDto toDto(InvitationCode i) {
         return new InvitationResponseDto(
                 i.getId(),

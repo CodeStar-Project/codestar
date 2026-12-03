@@ -14,7 +14,6 @@ interface ToneSpec {
   icon: typeof InfoIcon;
   /** i18n key under `courseBuilder.tone`. */
   labelKey: string;
-  /** Emoji surfaced in the insertion palette. */
   emoji: string;
 }
 

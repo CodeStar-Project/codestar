@@ -13,9 +13,8 @@ import { SITE_URL } from "@/lib/site";
 import type { InstanceBranding } from "@/lib/types";
 
 /**
- * Branding color tokens injected in <head> so saved branding overrides the
- * globals.css defaults. `html[data-theme]` selectors win over `:root`, and the
- * light/dark split keeps both modes correct.
+ * Injected in <head> so saved branding overrides the globals.css defaults:
+ * `html[data-theme]` selectors win over `:root`.
  */
 function brandingStyle(branding: InstanceBranding): string {
   const vars = (o: Record<string, string>) =>
@@ -78,7 +77,6 @@ const baseMetadata: Metadata = {
   icons: { icon: "/favicon.ico" },
 };
 
-// Favicon (and title) follow the saved branding.
 export async function generateMetadata(): Promise<Metadata> {
   const branding = await getInstanceBranding();
   return {

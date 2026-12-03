@@ -26,7 +26,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return { title: course.title };
 }
 
-/** 1-based page number clamped to [1, total]. */
 function clampPage(raw: string | string[] | undefined, total: number): number {
   const v = Array.isArray(raw) ? raw[0] : raw;
   const n = Number.parseInt(v ?? "1", 10);
@@ -52,7 +51,7 @@ export default async function CourseReaderPage({ params, searchParams }: PagePro
     }));
 
   const total = pages.length;
-  const current = clampPage(sp.page, total); // 1-based
+  const current = clampPage(sp.page, total);
   const page = pages[current - 1];
   const pageBlocks = page?.blocks ?? [];
 
