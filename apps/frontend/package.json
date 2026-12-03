@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=26"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
