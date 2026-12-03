@@ -208,9 +208,21 @@ jobs:
         run: docker compose build
 
   # Single required status check for branch protection.
+  shellcheck:
+    name: Shell scripts - ShellCheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # install.sh / update.sh run on the server: fail on warnings, not on style notes.
+      - name: ShellCheck (preinstalled on ubuntu runners)
+        run: git ls-files -z '*.sh' | xargs -0 shellcheck --severity=warning
+
   ci-required:
     name: CI required
-    needs: [frontend, backend, governance, secrets, docker]
+    needs: [frontend, backend, governance, secrets, docker, shellcheck]
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -226,7 +238,7 @@ jobs:
   # Discord notification. No-ops when DISCORD_WEBHOOK_URL is unset (fork-safe).
   notify:
     name: Discord notification
-    needs: [frontend, backend, governance, secrets, docker]
+    needs: [frontend, backend, governance, secrets, docker, shellcheck]
     if: always()
     runs-on: ubuntu-latest
     steps:

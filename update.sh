@@ -73,7 +73,8 @@ wait_healthy() {
 
 backup_db() {
   mkdir -p "$BACKUP_DIR"
-  local f="$BACKUP_DIR/db-$(date +%Y%m%d-%H%M%S).sql.gz"
+  local f
+  f="$BACKUP_DIR/db-$(date +%Y%m%d-%H%M%S).sql.gz"
   log "Backing up database → $f"
   if docker exec "$DB_CONTAINER" pg_dump --clean --if-exists -U "$DB_USER" "$DB_NAME" | gzip > "$f"; then
     ok "Backup done"

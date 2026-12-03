@@ -39,7 +39,7 @@ fi
 
 # Numbering integrity on the current tree: unique + contiguous (V001, V002, …).
 echo "==> Checking version numbering"
-nums="$(ls "$MIG_DIR" 2>/dev/null | grep -oE '^V[0-9]+' | grep -oE '[0-9]+' | sed 's/^0*//;s/^$/0/' | sort -n || true)"
+nums="$(find "$MIG_DIR" -maxdepth 1 -type f -name 'V*' -exec basename {} \; 2>/dev/null | grep -oE '^V[0-9]+' | grep -oE '[0-9]+' | sed 's/^0*//;s/^$/0/' | sort -n || true)"
 if [ -n "$nums" ]; then
   dups="$(echo "$nums" | uniq -d)"
   if [ -n "$dups" ]; then echo "✗ Duplicate migration version(s): $dups"; fail=1; fi

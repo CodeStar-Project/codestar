@@ -53,9 +53,11 @@ ask() {
     err "Missing required value '$__var' and no TTY to prompt."; exit 1
   fi
   if [ "$__secret" = "secret" ]; then
+    # shellcheck disable=SC2229 # reads into the variable *named* by $__var
     read -rsp "$__prompt: " "$__var"; echo
   else
     local __hint=""; [ -n "$__default" ] && __hint=" [$__default]"
+    # shellcheck disable=SC2229 # reads into the variable *named* by $__var
     read -rp "$__prompt$__hint: " "$__var"
     if [ -z "${!__var}" ] && [ -n "$__default" ]; then printf -v "$__var" '%s' "$__default"; fi
   fi
