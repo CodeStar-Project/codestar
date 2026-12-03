@@ -1,7 +1,6 @@
 package com.codestar.backend.model;
 
 import jakarta.persistence.*;
-
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -34,21 +33,46 @@ public class CoursePage {
 
     public CoursePage() {}
 
-    public UUID getId() { return id; }
-    public Course getCourse() { return course; }
-    public int getOrderIndex() { return orderIndex; }
-    public String getTitle() { return title; }
-    public OffsetDateTime getCreatedAt() { return createdAt; }
-    public List<CourseBlock> getBlocks() { return blocks; }
+    public UUID getId() {
+        return id;
+    }
 
-    public void setCourse(Course course) { this.course = course; }
-    public void setOrderIndex(int orderIndex) { this.orderIndex = orderIndex; }
-    public void setTitle(String title) { this.title = title; }
-    
+    public Course getCourse() {
+        return course;
+    }
+
+    public int getOrderIndex() {
+        return orderIndex;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public List<CourseBlock> getBlocks() {
+        return blocks;
+    }
+
+    public void setCourse(Course course) {
+        this.course = course;
+    }
+
+    public void setOrderIndex(int orderIndex) {
+        this.orderIndex = orderIndex;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
     public void setBlocks(List<CourseBlock> blocks) {
         this.blocks.clear();
         if (blocks == null) return;
-        
+
         for (CourseBlock block : blocks) {
             block.setPage(this);
             this.blocks.add(block);

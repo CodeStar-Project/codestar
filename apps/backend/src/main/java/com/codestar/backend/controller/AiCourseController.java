@@ -33,9 +33,13 @@ public class AiCourseController {
 
     @PostMapping("/generate")
     @PreAuthorize("hasAnyRole('TEACHER', 'ADMIN', 'SUPER_ADMIN')")
-    public ResponseEntity<ApiResponseDto<CoursePayloadDto>> generate(@Valid @RequestBody GenerateCourseRequestDto request, @AuthenticationPrincipal AuthenticatedUser principal) {
+    public ResponseEntity<ApiResponseDto<CoursePayloadDto>> generate(
+            @Valid @RequestBody GenerateCourseRequestDto request,
+            @AuthenticationPrincipal AuthenticatedUser principal) {
         if (!aiRateLimiter.tryAcquire(principal.getId())) {
-            audit.event("ai.course.rate_limited").field("actorId", principal.getId()).warn();
+            audit.event("ai.course.rate_limited")
+                    .field("actorId", principal.getId())
+                    .warn();
             throw ApiException.tooManyRequests("AI rate limit exceeded, please wait before generating another course");
         }
 

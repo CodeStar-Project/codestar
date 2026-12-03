@@ -1,9 +1,9 @@
 package com.codestar.backend.security;
 
 import com.codestar.backend.dto.ApiResponseDto;
-import tools.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.security.access.AccessDeniedException;
@@ -11,8 +11,7 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.security.web.access.AccessDeniedHandler;
 import org.springframework.stereotype.Component;
-
-import java.io.IOException;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Renders security filter-chain failures as {@link ApiResponseDto} JSON.
@@ -31,14 +30,14 @@ public class ApiSecurityExceptionHandler implements AuthenticationEntryPoint, Ac
     }
 
     @Override
-    public void commence(HttpServletRequest request, HttpServletResponse response,
-                         AuthenticationException ex) throws IOException {
+    public void commence(HttpServletRequest request, HttpServletResponse response, AuthenticationException ex)
+            throws IOException {
         write(response, HttpStatus.UNAUTHORIZED, "Unauthenticated");
     }
 
     @Override
-    public void handle(HttpServletRequest request, HttpServletResponse response,
-                       AccessDeniedException ex) throws IOException {
+    public void handle(HttpServletRequest request, HttpServletResponse response, AccessDeniedException ex)
+            throws IOException {
         write(response, HttpStatus.FORBIDDEN, "Access denied");
     }
 

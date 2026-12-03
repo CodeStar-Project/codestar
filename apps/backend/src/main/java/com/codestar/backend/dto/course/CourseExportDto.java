@@ -16,12 +16,7 @@ public record CourseExportDto(int version, CourseMeta course, List<PageExport> p
 
     public static final int CURRENT_VERSION = 1;
 
-    public record CourseMeta(
-            String title,
-            String slug,
-            String description,
-            String category,
-            String level) {}
+    public record CourseMeta(String title, String slug, String description, String category, String level) {}
 
     public record PageExport(String title, List<BlockExport> blocks) {}
 

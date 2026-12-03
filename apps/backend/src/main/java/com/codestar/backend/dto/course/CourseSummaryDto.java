@@ -14,5 +14,4 @@ public record CourseSummaryDto(
         String authorName,
         OffsetDateTime createdAt,
         OffsetDateTime updatedAt,
-        OffsetDateTime publishedAt
-) {}
+        OffsetDateTime publishedAt) {}

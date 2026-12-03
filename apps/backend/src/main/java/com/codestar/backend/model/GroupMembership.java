@@ -1,9 +1,8 @@
 package com.codestar.backend.model;
 
 import jakarta.persistence.*;
-import org.hibernate.annotations.CreationTimestamp;
-
 import java.time.OffsetDateTime;
+import org.hibernate.annotations.CreationTimestamp;
 
 /**
  * User membership/role with/in a group
@@ -30,11 +29,23 @@ public class GroupMembership {
         this.roleInGroup = role != null ? role : GroupMemberRole.STUDENT;
     }
 
-    public GroupMembershipId getId() { return id; }
-    public void setId(GroupMembershipId id) { this.id = id; }
+    public GroupMembershipId getId() {
+        return id;
+    }
 
-    public GroupMemberRole getRoleInGroup() { return roleInGroup; }
-    public void setRoleInGroup(GroupMemberRole roleInGroup) { this.roleInGroup = roleInGroup; }
+    public void setId(GroupMembershipId id) {
+        this.id = id;
+    }
 
-    public OffsetDateTime getJoinedAt() { return joinedAt; }
+    public GroupMemberRole getRoleInGroup() {
+        return roleInGroup;
+    }
+
+    public void setRoleInGroup(GroupMemberRole roleInGroup) {
+        this.roleInGroup = roleInGroup;
+    }
+
+    public OffsetDateTime getJoinedAt() {
+        return joinedAt;
+    }
 }

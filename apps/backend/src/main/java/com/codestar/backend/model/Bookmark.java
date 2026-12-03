@@ -1,19 +1,20 @@
 package com.codestar.backend.model;
 
 import jakarta.persistence.*;
-import org.hibernate.annotations.CreationTimestamp;
-
 import java.time.OffsetDateTime;
 import java.util.UUID;
+import org.hibernate.annotations.CreationTimestamp;
 
 /**
  * User-saved bookmark on a course block.
  */
 @Entity
 @Table(
-    name = "bookmarks",
-    uniqueConstraints = @UniqueConstraint(name = "bookmarks_user_block_uq", columnNames = {"user_id", "block_id"})
-)
+        name = "bookmarks",
+        uniqueConstraints =
+                @UniqueConstraint(
+                        name = "bookmarks_user_block_uq",
+                        columnNames = {"user_id", "block_id"}))
 public class Bookmark {
 
     @Id
@@ -42,16 +43,35 @@ public class Bookmark {
         this.blockId = blockId;
     }
 
-    public UUID getId() { return id; }
+    public UUID getId() {
+        return id;
+    }
 
-    public UUID getUserId() { return userId; }
-    public void setUserId(UUID userId) { this.userId = userId; }
+    public UUID getUserId() {
+        return userId;
+    }
 
-    public UUID getCourseId() { return courseId; }
-    public void setCourseId(UUID courseId) { this.courseId = courseId; }
+    public void setUserId(UUID userId) {
+        this.userId = userId;
+    }
 
-    public UUID getBlockId() { return blockId; }
-    public void setBlockId(UUID blockId) { this.blockId = blockId; }
+    public UUID getCourseId() {
+        return courseId;
+    }
 
-    public OffsetDateTime getCreatedAt() { return createdAt; }
+    public void setCourseId(UUID courseId) {
+        this.courseId = courseId;
+    }
+
+    public UUID getBlockId() {
+        return blockId;
+    }
+
+    public void setBlockId(UUID blockId) {
+        this.blockId = blockId;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
 }

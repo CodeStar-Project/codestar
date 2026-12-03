@@ -1,10 +1,9 @@
 package com.codestar.backend.model;
 
 import jakarta.persistence.*;
-import org.hibernate.annotations.CreationTimestamp;
-
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
+import org.hibernate.annotations.CreationTimestamp;
 
 /**
  * Tracks a user's progression on a course (0..1).
@@ -34,22 +33,51 @@ public class Enrollment {
 
     public Enrollment() {}
 
-    public Enrollment(EnrollmentId id) { this.id = id; }
+    public Enrollment(EnrollmentId id) {
+        this.id = id;
+    }
 
-    public EnrollmentId getId() { return id; }
-    public void setId(EnrollmentId id) { this.id = id; }
+    public EnrollmentId getId() {
+        return id;
+    }
 
-    public BigDecimal getProgress() { return progress; }
-    public void setProgress(BigDecimal progress) { this.progress = progress; }
+    public void setId(EnrollmentId id) {
+        this.id = id;
+    }
 
-    public java.util.UUID getLastBlockId() { return lastBlockId; }
-    public void setLastBlockId(java.util.UUID lastBlockId) { this.lastBlockId = lastBlockId; }
+    public BigDecimal getProgress() {
+        return progress;
+    }
 
-    public OffsetDateTime getStartedAt() { return startedAt; }
+    public void setProgress(BigDecimal progress) {
+        this.progress = progress;
+    }
 
-    public OffsetDateTime getCompletedAt() { return completedAt; }
-    public void setCompletedAt(OffsetDateTime completedAt) { this.completedAt = completedAt; }
+    public java.util.UUID getLastBlockId() {
+        return lastBlockId;
+    }
 
-    public OffsetDateTime getLastActivityAt() { return lastActivityAt; }
-    public void setLastActivityAt(OffsetDateTime lastActivityAt) { this.lastActivityAt = lastActivityAt; }
+    public void setLastBlockId(java.util.UUID lastBlockId) {
+        this.lastBlockId = lastBlockId;
+    }
+
+    public OffsetDateTime getStartedAt() {
+        return startedAt;
+    }
+
+    public OffsetDateTime getCompletedAt() {
+        return completedAt;
+    }
+
+    public void setCompletedAt(OffsetDateTime completedAt) {
+        this.completedAt = completedAt;
+    }
+
+    public OffsetDateTime getLastActivityAt() {
+        return lastActivityAt;
+    }
+
+    public void setLastActivityAt(OffsetDateTime lastActivityAt) {
+        this.lastActivityAt = lastActivityAt;
+    }
 }

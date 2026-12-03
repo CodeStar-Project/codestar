@@ -8,5 +8,4 @@ public record SettingsDto(
         String aiModel,
         int aiMaxTokens,
         double aiTemperature,
-        boolean aiApiKeySet
-) {}
+        boolean aiApiKeySet) {}

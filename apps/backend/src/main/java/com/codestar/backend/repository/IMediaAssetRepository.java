@@ -1,11 +1,10 @@
 package com.codestar.backend.repository;
 
 import com.codestar.backend.model.MediaAsset;
+import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-
-import java.util.UUID;
 
 public interface IMediaAssetRepository extends JpaRepository<MediaAsset, UUID> {
 

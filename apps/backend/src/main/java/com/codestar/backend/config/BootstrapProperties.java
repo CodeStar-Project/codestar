@@ -7,5 +7,4 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
 public record BootstrapProperties(
         @DefaultValue("") String email,
         @DefaultValue("") String password,
-        @DefaultValue("Super-admin") String displayName
-) {}
+        @DefaultValue("Super-admin") String displayName) {}

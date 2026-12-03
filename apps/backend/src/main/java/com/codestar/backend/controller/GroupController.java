@@ -1,6 +1,7 @@
 package com.codestar.backend.controller;
 
 import com.codestar.backend.dto.ApiResponseDto;
+import com.codestar.backend.dto.course.CourseSummaryDto;
 import com.codestar.backend.dto.group.CreateGroupRequestDto;
 import com.codestar.backend.dto.group.CreateInvitationRequestDto;
 import com.codestar.backend.dto.group.GroupResponseDto;
@@ -9,7 +10,6 @@ import com.codestar.backend.dto.group.InvitationResponseDto;
 import com.codestar.backend.dto.group.JoinGroupRequestDto;
 import com.codestar.backend.dto.group.UpdateCurriculumRequestDto;
 import com.codestar.backend.dto.group.UpdateGroupRequestDto;
-import com.codestar.backend.dto.course.CourseSummaryDto;
 import com.codestar.backend.exception.ApiException;
 import com.codestar.backend.model.InvitationCode;
 import com.codestar.backend.repository.IInvitationCodeRepository;
@@ -20,14 +20,13 @@ import com.codestar.backend.service.GroupService;
 // import com.codestar.backend.service.GroupStatsService;
 import com.codestar.backend.service.InvitationService;
 import jakarta.validation.Valid;
+import java.util.List;
+import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
-import java.util.UUID;
 
 /**
  * groups + invitations endpoints
@@ -43,7 +42,12 @@ public class GroupController {
     private final GroupMemberService memberService;
     // private final GroupStatsService statsService;
 
-    public GroupController(GroupService groupService, InvitationService invitationService, IInvitationCodeRepository invitations, GroupCurriculumService curriculumService, GroupMemberService memberService) {
+    public GroupController(
+            GroupService groupService,
+            InvitationService invitationService,
+            IInvitationCodeRepository invitations,
+            GroupCurriculumService curriculumService,
+            GroupMemberService memberService) {
         this.groupService = groupService;
         this.invitationService = invitationService;
         this.invitations = invitations;
@@ -59,7 +63,8 @@ public class GroupController {
     }
 
     @GetMapping("/mine")
-    public ResponseEntity<ApiResponseDto<List<GroupSummaryDto>>> listMine(@AuthenticationPrincipal AuthenticatedUser principal) {
+    public ResponseEntity<ApiResponseDto<List<GroupSummaryDto>>> listMine(
+            @AuthenticationPrincipal AuthenticatedUser principal) {
         if (principal == null) throw ApiException.unauthorized("Unauthenticated");
         return ResponseEntity.ok(new ApiResponseDto<>(true, "OK", groupService.listMine(principal.getId())));
     }
@@ -72,14 +77,16 @@ public class GroupController {
 
     @PostMapping
     @PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN')")
-    public ResponseEntity<ApiResponseDto<GroupResponseDto>> create(@Valid @RequestBody CreateGroupRequestDto request, @AuthenticationPrincipal AuthenticatedUser principal) {
+    public ResponseEntity<ApiResponseDto<GroupResponseDto>> create(
+            @Valid @RequestBody CreateGroupRequestDto request, @AuthenticationPrincipal AuthenticatedUser principal) {
         GroupResponseDto created = groupService.create(request, principal.getId());
         return ResponseEntity.status(HttpStatus.CREATED).body(new ApiResponseDto<>(true, "Group created", created));
     }
 
     @PatchMapping("/{id}")
     @PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN')")
-    public ResponseEntity<ApiResponseDto<GroupResponseDto>> update(@PathVariable UUID id, @Valid @RequestBody UpdateGroupRequestDto request) {
+    public ResponseEntity<ApiResponseDto<GroupResponseDto>> update(
+            @PathVariable UUID id, @Valid @RequestBody UpdateGroupRequestDto request) {
         return ResponseEntity.ok(new ApiResponseDto<>(true, "Group updated", groupService.update(id, request)));
     }
 
@@ -91,7 +98,8 @@ public class GroupController {
     }
 
     @PostMapping("/join")
-    public ResponseEntity<ApiResponseDto<UUID>> join(@Valid @RequestBody JoinGroupRequestDto request, @AuthenticationPrincipal AuthenticatedUser principal) {
+    public ResponseEntity<ApiResponseDto<UUID>> join(
+            @Valid @RequestBody JoinGroupRequestDto request, @AuthenticationPrincipal AuthenticatedUser principal) {
         if (principal == null) throw ApiException.unauthorized("Unauthenticated");
         UUID groupId = invitationService.consumeAndJoin(request.getCode(), principal.getId());
         return ResponseEntity.ok(new ApiResponseDto<>(true, "Group joined", groupId));
@@ -99,20 +107,27 @@ public class GroupController {
 
     @PostMapping("/{groupId}/invitations")
     @PreAuthorize("@groupPermissionService.canManageGroup(principal, #groupId)")
-    public ResponseEntity<ApiResponseDto<InvitationResponseDto>> createInvitation(@PathVariable UUID groupId, @Valid @RequestBody CreateInvitationRequestDto request, @AuthenticationPrincipal AuthenticatedUser principal) {
-        InvitationCode created = invitationService.create(
-            groupId, request.getMaxUses(), request.getExpiresAt(), principal.getId());
+    public ResponseEntity<ApiResponseDto<InvitationResponseDto>> createInvitation(
+            @PathVariable UUID groupId,
+            @Valid @RequestBody CreateInvitationRequestDto request,
+            @AuthenticationPrincipal AuthenticatedUser principal) {
+        InvitationCode created =
+                invitationService.create(groupId, request.getMaxUses(), request.getExpiresAt(), principal.getId());
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(new ApiResponseDto<>(true, "Invitation created", toDto(created)));
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(new ApiResponseDto<>(true, "Invitation created", toDto(created)));
     }
 
     @GetMapping("/{groupId}/invitations")
     @PreAuthorize("@groupPermissionService.canManageGroup(principal, #groupId)")
-    public ResponseEntity<ApiResponseDto<List<InvitationResponseDto>>> listInvitations(@PathVariable UUID groupId, @RequestParam(value = "includeRevoked", defaultValue = "false") boolean includeRevoked) {
-        List<InvitationCode> rows = includeRevoked ? invitations.findByGroupId(groupId) : invitations.findByGroupIdAndRevokedAtIsNull(groupId);
-        List<InvitationResponseDto> body = rows.stream()
-                .map(GroupController::toDto)
-                .toList();
+    public ResponseEntity<ApiResponseDto<List<InvitationResponseDto>>> listInvitations(
+            @PathVariable UUID groupId,
+            @RequestParam(value = "includeRevoked", defaultValue = "false") boolean includeRevoked) {
+        List<InvitationCode> rows = includeRevoked
+                ? invitations.findByGroupId(groupId)
+                : invitations.findByGroupIdAndRevokedAtIsNull(groupId);
+        List<InvitationResponseDto> body =
+                rows.stream().map(GroupController::toDto).toList();
         return ResponseEntity.ok(new ApiResponseDto<>(true, "OK", body));
     }
 
@@ -125,21 +140,21 @@ public class GroupController {
     @PutMapping("/{groupId}/curriculum")
     @PreAuthorize("@groupPermissionService.canManageGroup(principal, #groupId)")
     public ResponseEntity<ApiResponseDto<List<CourseSummaryDto>>> replaceCurriculum(
-            @PathVariable UUID groupId,
-            @Valid @RequestBody UpdateCurriculumRequestDto request) {
-        return ResponseEntity.ok(new ApiResponseDto<>(true, "Curriculum updated", curriculumService.replaceCurriculum(groupId, request)));
+            @PathVariable UUID groupId, @Valid @RequestBody UpdateCurriculumRequestDto request) {
+        return ResponseEntity.ok(new ApiResponseDto<>(
+                true, "Curriculum updated", curriculumService.replaceCurriculum(groupId, request)));
     }
 
     @GetMapping("/{groupId}/members")
     @PreAuthorize("@groupPermissionService.canManageGroup(principal, #groupId)")
-    public ResponseEntity<ApiResponseDto<List<com.codestar.backend.dto.group.GroupMemberDto>>> listMembers(@PathVariable UUID groupId) {
+    public ResponseEntity<ApiResponseDto<List<com.codestar.backend.dto.group.GroupMemberDto>>> listMembers(
+            @PathVariable UUID groupId) {
         return ResponseEntity.ok(new ApiResponseDto<>(true, "OK", memberService.list(groupId)));
     }
 
     @DeleteMapping("/{groupId}/members/{userId}")
     @PreAuthorize("@groupPermissionService.canManageGroup(principal, #groupId)")
-    public ResponseEntity<ApiResponseDto<Void>> removeMember(
-            @PathVariable UUID groupId, @PathVariable UUID userId) {
+    public ResponseEntity<ApiResponseDto<Void>> removeMember(@PathVariable UUID groupId, @PathVariable UUID userId) {
         memberService.remove(groupId, userId);
         return ResponseEntity.ok(new ApiResponseDto<>(true, "Member removed", null));
     }
@@ -150,7 +165,8 @@ public class GroupController {
             @PathVariable UUID groupId,
             @PathVariable UUID userId,
             @Valid @RequestBody com.codestar.backend.dto.group.UpdateGroupMemberRoleRequestDto request) {
-        return ResponseEntity.ok(new ApiResponseDto<>(true, "Member role updated", memberService.updateRole(groupId, userId, request.getRoleInGroup())));
+        return ResponseEntity.ok(new ApiResponseDto<>(
+                true, "Member role updated", memberService.updateRole(groupId, userId, request.getRoleInGroup())));
     }
 
     // TODO : add stats to groups, courses and users
@@ -166,14 +182,13 @@ public class GroupController {
     // helper
     private static InvitationResponseDto toDto(InvitationCode i) {
         return new InvitationResponseDto(
-                i.getId(), 
-                i.getCode(), 
+                i.getId(),
+                i.getCode(),
                 i.getGroupId(),
-                i.getMaxUses(), 
+                i.getMaxUses(),
                 i.getUsedCount(),
-                i.getExpiresAt(), 
-                i.getCreatedAt(), 
-                i.getRevokedAt()
-            );
+                i.getExpiresAt(),
+                i.getCreatedAt(),
+                i.getRevokedAt());
     }
 }

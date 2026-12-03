@@ -3,11 +3,10 @@ package com.codestar.backend.service;
 import com.codestar.backend.model.Course;
 import com.codestar.backend.model.CourseStatus;
 import jakarta.persistence.criteria.Predicate;
-import org.springframework.data.jpa.domain.Specification;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import org.springframework.data.jpa.domain.Specification;
 
 /**
  * Composable JPA Criteria specs for course filtering.
@@ -40,10 +39,8 @@ public final class CourseSpecifications {
     public static Specification<Course> byQuery(String q) {
         if (q == null || q.isBlank()) return null;
         String like = "%" + q.toLowerCase() + "%";
-        return (root, query, cb) -> cb.or(
-                cb.like(cb.lower(root.get("title")), like),
-                cb.like(cb.lower(root.get("description")), like)
-        );
+        return (root, query, cb) ->
+                cb.or(cb.like(cb.lower(root.get("title")), like), cb.like(cb.lower(root.get("description")), like));
     }
 
     @SafeVarargs
@@ -52,9 +49,8 @@ public final class CourseSpecifications {
         for (Specification<Course> s : specs) if (s != null) nonNull.add(s);
         if (nonNull.isEmpty()) return null;
         return (root, query, cb) -> {
-            Predicate[] predicates = nonNull.stream()
-                    .map(s -> s.toPredicate(root, query, cb))
-                    .toArray(Predicate[]::new);
+            Predicate[] predicates =
+                    nonNull.stream().map(s -> s.toPredicate(root, query, cb)).toArray(Predicate[]::new);
             return cb.and(predicates);
         };
     }

@@ -1,11 +1,10 @@
 package com.codestar.backend.model;
 
 import jakarta.persistence.*;
-import org.hibernate.annotations.CreationTimestamp;
-
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.UUID;
+import org.hibernate.annotations.CreationTimestamp;
 
 /**
  * Learner group - {@link GroupMembership}
@@ -46,22 +45,51 @@ public class Group {
         this.createdBy = createdBy;
     }
 
-    public UUID getId() { return id; }
+    public UUID getId() {
+        return id;
+    }
 
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
+    public String getName() {
+        return name;
+    }
 
-    public String getSlug() { return slug; }
-    public void setSlug(String slug) { this.slug = slug; }
+    public void setName(String name) {
+        this.name = name;
+    }
 
-    public LocalDate getStartsAt() { return startsAt; }
-    public void setStartsAt(LocalDate startsAt) { this.startsAt = startsAt; }
+    public String getSlug() {
+        return slug;
+    }
 
-    public LocalDate getEndsAt() { return endsAt; }
-    public void setEndsAt(LocalDate endsAt) { this.endsAt = endsAt; }
+    public void setSlug(String slug) {
+        this.slug = slug;
+    }
 
-    public UUID getCreatedBy() { return createdBy; }
-    public void setCreatedBy(UUID createdBy) { this.createdBy = createdBy; }
+    public LocalDate getStartsAt() {
+        return startsAt;
+    }
 
-    public OffsetDateTime getCreatedAt() { return createdAt; }
+    public void setStartsAt(LocalDate startsAt) {
+        this.startsAt = startsAt;
+    }
+
+    public LocalDate getEndsAt() {
+        return endsAt;
+    }
+
+    public void setEndsAt(LocalDate endsAt) {
+        this.endsAt = endsAt;
+    }
+
+    public UUID getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(UUID createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
 }

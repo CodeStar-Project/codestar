@@ -19,13 +19,35 @@ public class CourseBlockDto {
         this.payload = payload;
     }
 
-    public UUID getId()                     { return id; }
-    public String getKind()                 { return kind; }
-    public int getOrderIndex()              { return orderIndex; }
-    public Map<String, Object> getPayload() { return payload; }
+    public UUID getId() {
+        return id;
+    }
 
-    public void setId(UUID id)                              { this.id = id; }
-    public void setKind(String kind)                        { this.kind = kind; }
-    public void setOrderIndex(int orderIndex)               { this.orderIndex = orderIndex; }
-    public void setPayload(Map<String, Object> payload)     { this.payload = payload; }
+    public String getKind() {
+        return kind;
+    }
+
+    public int getOrderIndex() {
+        return orderIndex;
+    }
+
+    public Map<String, Object> getPayload() {
+        return payload;
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
+    public void setKind(String kind) {
+        this.kind = kind;
+    }
+
+    public void setOrderIndex(int orderIndex) {
+        this.orderIndex = orderIndex;
+    }
+
+    public void setPayload(Map<String, Object> payload) {
+        this.payload = payload;
+    }
 }

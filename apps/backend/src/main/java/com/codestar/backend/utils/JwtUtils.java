@@ -1,20 +1,19 @@
 package com.codestar.backend.utils;
 
+import com.codestar.backend.config.JwtProperties;
 import com.codestar.backend.model.Role;
 import com.codestar.backend.model.User;
 import io.jsonwebtoken.Claims;
-import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jws;
+import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import jakarta.annotation.PostConstruct;
-import com.codestar.backend.config.JwtProperties;
-import org.springframework.stereotype.Component;
-
 import java.nio.charset.StandardCharsets;
-import javax.crypto.SecretKey;
 import java.util.Date;
 import java.util.UUID;
+import javax.crypto.SecretKey;
+import org.springframework.stereotype.Component;
 
 /**
  * Generates and verifies JWTs
@@ -57,10 +56,7 @@ public class JwtUtils {
     }
 
     public Claims parse(String token) throws JwtException {
-        Jws<Claims> jws = Jwts.parser()
-                .verifyWith(key)
-                .build()
-                .parseSignedClaims(token);
+        Jws<Claims> jws = Jwts.parser().verifyWith(key).build().parseSignedClaims(token);
         return jws.getPayload();
     }
 

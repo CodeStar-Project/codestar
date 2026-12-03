@@ -1,12 +1,11 @@
 package com.codestar.backend.service;
 
 import com.codestar.backend.config.MediaProperties;
-import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.stereotype.Component;
-
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Component;
 
 /**
  * Per-user, in-memory token-bucket rate limiter for media uploads.
@@ -28,9 +27,7 @@ public class UploadRateLimiter {
 
     // @return true if the upload is allowed, false if the user is over their rate.
     public boolean tryAcquire(UUID userId) {
-        return buckets
-                .computeIfAbsent(userId, k -> new Bucket(capacity))
-                .tryConsume(capacity, refillPerSecond);
+        return buckets.computeIfAbsent(userId, k -> new Bucket(capacity)).tryConsume(capacity, refillPerSecond);
     }
 
     @Scheduled(fixedDelayString = "${codestar.media.rate-limit.sweep-ms}")

@@ -1,15 +1,14 @@
 package com.codestar.backend.service;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.event.Level;
 import org.springframework.stereotype.Component;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-
 /**
- * Central audit-trail logger. 
+ * Central audit-trail logger.
  */
 @Component
 public class AuditLogger {
@@ -50,9 +49,7 @@ public class AuditLogger {
         }
 
         private void emit(Level level) {
-            var builder = log.atLevel(level)
-                    .setMessage(message())
-                    .addKeyValue("action", action);
+            var builder = log.atLevel(level).setMessage(message()).addKeyValue("action", action);
             for (Map.Entry<String, Object> e : fields.entrySet()) {
                 builder = builder.addKeyValue(e.getKey(), e.getValue());
             }

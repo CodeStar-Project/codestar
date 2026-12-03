@@ -3,7 +3,6 @@ package com.codestar.backend.dto.group;
 import jakarta.validation.constraints.Future;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
-
 import java.time.OffsetDateTime;
 
 public class CreateInvitationRequestDto {
@@ -16,9 +15,19 @@ public class CreateInvitationRequestDto {
     @Future(message = "expiresAt must be in the future")
     private OffsetDateTime expiresAt;
 
-    public int getMaxUses() { return maxUses; }
-    public void setMaxUses(int maxUses) { this.maxUses = maxUses; }
+    public int getMaxUses() {
+        return maxUses;
+    }
 
-    public OffsetDateTime getExpiresAt() { return expiresAt; }
-    public void setExpiresAt(OffsetDateTime expiresAt) { this.expiresAt = expiresAt; }
+    public void setMaxUses(int maxUses) {
+        this.maxUses = maxUses;
+    }
+
+    public OffsetDateTime getExpiresAt() {
+        return expiresAt;
+    }
+
+    public void setExpiresAt(OffsetDateTime expiresAt) {
+        this.expiresAt = expiresAt;
+    }
 }

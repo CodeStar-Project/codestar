@@ -15,5 +15,4 @@ public record BookmarkEnrichedDto(
         String blockKind,
         int blockOrderIndex,
         String blockPreview,
-        OffsetDateTime createdAt
-) {}
+        OffsetDateTime createdAt) {}

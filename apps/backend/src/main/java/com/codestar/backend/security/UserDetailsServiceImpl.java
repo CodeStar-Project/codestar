@@ -19,7 +19,8 @@ public class UserDetailsServiceImpl implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
         String normalized = Emails.normalize(email);
-        return userRepository.findByEmail(normalized)
+        return userRepository
+                .findByEmail(normalized)
                 .map(AuthenticatedUser::new)
                 .orElseThrow(() -> new UsernameNotFoundException("Invalid credentials"));
     }

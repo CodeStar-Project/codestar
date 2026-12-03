@@ -1,13 +1,12 @@
 package com.codestar.backend.service;
 
 import com.codestar.backend.exception.ApiException;
-import org.springframework.stereotype.Component;
-
 import java.net.URI;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
+import org.springframework.stereotype.Component;
 
 /**
  * Validates and normalizes the {@code payload} map of a course block per kind
@@ -31,7 +30,8 @@ public class BlockPayloadValidator {
     private static final int TABLE_ROWS_MAX = 100;
     private static final int EXPECTED_OUTPUT_MAX = 4000;
     private static final Set<String> ALLOWED_TONES = Set.of("neutral", "warning", "danger", "success", "green", "tip");
-    private static final Pattern INTERNAL_MEDIA_PATH = Pattern.compile("^/api/v1/media/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.[a-z0-9]+$");
+    private static final Pattern INTERNAL_MEDIA_PATH =
+            Pattern.compile("^/api/v1/media/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.[a-z0-9]+$");
 
     /**
      * Returns a normalized payload (only the allowed keys, with their values).
@@ -240,7 +240,9 @@ public class BlockPayloadValidator {
         if (v instanceof Integer i) return i;
         if (v instanceof Long l) return Math.toIntExact(l);
         // JSON numbers may deserialize as Number / Double; accept only integral values.
-        if (v instanceof Number n && n.doubleValue() == Math.floor(n.doubleValue()) && !Double.isInfinite(n.doubleValue())) {
+        if (v instanceof Number n
+                && n.doubleValue() == Math.floor(n.doubleValue())
+                && !Double.isInfinite(n.doubleValue())) {
             return n.intValue();
         }
         throw ApiException.badRequest(key + " must be an integer");

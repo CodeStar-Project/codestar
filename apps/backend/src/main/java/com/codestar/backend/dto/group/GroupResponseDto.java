@@ -11,5 +11,4 @@ public record GroupResponseDto(
         LocalDate startsAt,
         LocalDate endsAt,
         UUID createdBy,
-        OffsetDateTime createdAt
-) {}
+        OffsetDateTime createdAt) {}

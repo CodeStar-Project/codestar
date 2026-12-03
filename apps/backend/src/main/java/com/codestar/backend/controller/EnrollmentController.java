@@ -7,12 +7,11 @@ import com.codestar.backend.exception.ApiException;
 import com.codestar.backend.security.AuthenticatedUser;
 import com.codestar.backend.service.EnrollmentService;
 import jakarta.validation.Valid;
+import java.util.List;
+import java.util.UUID;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
-import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/enrollments")

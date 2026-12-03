@@ -1,19 +1,17 @@
 package com.codestar.backend.model;
 
 import jakarta.persistence.*;
-import org.hibernate.annotations.CreationTimestamp;
-
 import java.time.OffsetDateTime;
 import java.util.UUID;
+import org.hibernate.annotations.CreationTimestamp;
 
 /**
  * Index row for an uploaded media file (course image)
  */
 @Entity
 @Table(
-    name = "media_assets",
-    uniqueConstraints = @UniqueConstraint(name = "media_assets_filename_uq", columnNames = "filename")
-)
+        name = "media_assets",
+        uniqueConstraints = @UniqueConstraint(name = "media_assets_filename_uq", columnNames = "filename"))
 public class MediaAsset {
 
     @Id
@@ -57,28 +55,67 @@ public class MediaAsset {
         this.height = height;
     }
 
-    public UUID getId() { return id; }
+    public UUID getId() {
+        return id;
+    }
 
-    public String getFilename() { return filename; }
-    public void setFilename(String filename) { this.filename = filename; }
+    public String getFilename() {
+        return filename;
+    }
 
-    public UUID getOwnerId() { return ownerId; }
-    public void setOwnerId(UUID ownerId) { this.ownerId = ownerId; }
+    public void setFilename(String filename) {
+        this.filename = filename;
+    }
 
-    public String getContentType() { return contentType; }
-    public void setContentType(String contentType) { this.contentType = contentType; }
+    public UUID getOwnerId() {
+        return ownerId;
+    }
 
-    public long getBytes() { return bytes; }
-    public void setBytes(long bytes) { this.bytes = bytes; }
+    public void setOwnerId(UUID ownerId) {
+        this.ownerId = ownerId;
+    }
 
-    public Integer getWidth() { return width; }
-    public void setWidth(Integer width) { this.width = width; }
+    public String getContentType() {
+        return contentType;
+    }
 
-    public Integer getHeight() { return height; }
-    public void setHeight(Integer height) { this.height = height; }
+    public void setContentType(String contentType) {
+        this.contentType = contentType;
+    }
 
-    public boolean isReferenced() { return referenced; }
-    public void setReferenced(boolean referenced) { this.referenced = referenced; }
+    public long getBytes() {
+        return bytes;
+    }
 
-    public OffsetDateTime getCreatedAt() { return createdAt; }
+    public void setBytes(long bytes) {
+        this.bytes = bytes;
+    }
+
+    public Integer getWidth() {
+        return width;
+    }
+
+    public void setWidth(Integer width) {
+        this.width = width;
+    }
+
+    public Integer getHeight() {
+        return height;
+    }
+
+    public void setHeight(Integer height) {
+        this.height = height;
+    }
+
+    public boolean isReferenced() {
+        return referenced;
+    }
+
+    public void setReferenced(boolean referenced) {
+        this.referenced = referenced;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
 }

@@ -21,10 +21,19 @@ public class CourseDto {
 
     public CourseDto() {}
 
-    public CourseDto(UUID id, String slug, String title, String description,
-                     String category, String level, String status, String authorName,
-                     OffsetDateTime createdAt, OffsetDateTime updatedAt,
-                     OffsetDateTime publishedAt, List<CoursePageDto> pages) {
+    public CourseDto(
+            UUID id,
+            String slug,
+            String title,
+            String description,
+            String category,
+            String level,
+            String status,
+            String authorName,
+            OffsetDateTime createdAt,
+            OffsetDateTime updatedAt,
+            OffsetDateTime publishedAt,
+            List<CoursePageDto> pages) {
         this.id = id;
         this.slug = slug;
         this.title = title;
@@ -39,29 +48,99 @@ public class CourseDto {
         this.pages = pages;
     }
 
-    public UUID getId() { return id; }
-    public String getSlug() { return slug; }
-    public String getTitle() { return title; }
-    public String getDescription() { return description; }
-    public String getCategory() { return category; }
-    public String getLevel() { return level; }
-    public String getStatus() { return status; }
-    public String getAuthorName() { return authorName; }
-    public OffsetDateTime getCreatedAt() { return createdAt; }
-    public OffsetDateTime getUpdatedAt() { return updatedAt; }
-    public OffsetDateTime getPublishedAt() { return publishedAt; }
-    public List<CoursePageDto> getPages() { return pages; }
+    public UUID getId() {
+        return id;
+    }
 
-    public void setId(UUID id) { this.id = id; }
-    public void setSlug(String slug) { this.slug = slug; }
-    public void setTitle(String title) { this.title = title; }
-    public void setDescription(String description) { this.description = description; }
-    public void setCategory(String category) { this.category = category; }
-    public void setLevel(String level) { this.level = level; }
-    public void setStatus(String status) { this.status = status; }
-    public void setAuthorName(String authorName) { this.authorName = authorName; }
-    public void setCreatedAt(OffsetDateTime createdAt) { this.createdAt = createdAt; }
-    public void setUpdatedAt(OffsetDateTime updatedAt) { this.updatedAt = updatedAt; }
-    public void setPublishedAt(OffsetDateTime publishedAt) { this.publishedAt = publishedAt; }
-    public void setPages(List<CoursePageDto> pages) { this.pages = pages; }
+    public String getSlug() {
+        return slug;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public String getLevel() {
+        return level;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public String getAuthorName() {
+        return authorName;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public OffsetDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public OffsetDateTime getPublishedAt() {
+        return publishedAt;
+    }
+
+    public List<CoursePageDto> getPages() {
+        return pages;
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
+    public void setSlug(String slug) {
+        this.slug = slug;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public void setLevel(String level) {
+        this.level = level;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public void setAuthorName(String authorName) {
+        this.authorName = authorName;
+    }
+
+    public void setCreatedAt(OffsetDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public void setUpdatedAt(OffsetDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+
+    public void setPublishedAt(OffsetDateTime publishedAt) {
+        this.publishedAt = publishedAt;
+    }
+
+    public void setPages(List<CoursePageDto> pages) {
+        this.pages = pages;
+    }
 }

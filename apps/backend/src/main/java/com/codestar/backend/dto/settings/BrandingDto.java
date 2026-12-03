@@ -16,8 +16,7 @@ public record BrandingDto(
         String metaTitle,
         String metaDescription,
         String fontPreset,
-        ThemeDto theme
-) {
+        ThemeDto theme) {
     public record LogoDto(String kind, String value) {}
 
     public record ThemeDto(ThemeTokens light, ThemeTokens dark) {}
@@ -34,8 +33,7 @@ public record BrandingDto(
             String warning,
             String danger,
             String green,
-            String tip
-    ) {}
+            String tip) {}
 
     public static final BrandingDto DEFAULT = new BrandingDto(
             "Codestar",
@@ -52,13 +50,9 @@ public record BrandingDto(
             "outfit-instrument",
             new ThemeDto(
                     new ThemeTokens(
-                            "#f4f6fb", "#dce8ff", "#ffe4d6", "#e1f5e8",
-                            "#1a1f2e", "#4a5366", "#8892a6",
-                            "#5dc9a8", "#ffb672", "#ff8a95", "#7bc86c", "#ffd66b"),
+                            "#f4f6fb", "#dce8ff", "#ffe4d6", "#e1f5e8", "#1a1f2e", "#4a5366", "#8892a6", "#5dc9a8",
+                            "#ffb672", "#ff8a95", "#7bc86c", "#ffd66b"),
                     new ThemeTokens(
-                            "#0e1422", "#1a2440", "#2a1f30", "#14283a",
-                            "#edf1f9", "#b6c0d6", "#7c8ba8",
-                            "#5dc9a8", "#ffb672", "#ff8a95", "#7bc86c", "#ffd66b")
-                        )
-    );
+                            "#0e1422", "#1a2440", "#2a1f30", "#14283a", "#edf1f9", "#b6c0d6", "#7c8ba8", "#5dc9a8",
+                            "#ffb672", "#ff8a95", "#7bc86c", "#ffd66b")));
 }

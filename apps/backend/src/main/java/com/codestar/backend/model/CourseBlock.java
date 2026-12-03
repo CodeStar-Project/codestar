@@ -1,12 +1,11 @@
 package com.codestar.backend.model;
 
 import jakarta.persistence.*;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
-
 import java.time.OffsetDateTime;
 import java.util.Map;
 import java.util.UUID;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 @Entity
 @Table(name = "course_blocks")
@@ -36,15 +35,43 @@ public class CourseBlock {
 
     public CourseBlock() {}
 
-    public UUID getId() { return id; }
-    public CoursePage getPage() { return page; }
-    public int getOrderIndex() { return orderIndex; }
-    public String getKind() { return kind; }
-    public Map<String, Object> getPayload() { return payload; }
-    public OffsetDateTime getCreatedAt() { return createdAt; }
+    public UUID getId() {
+        return id;
+    }
 
-    public void setPage(CoursePage page) { this.page = page; }
-    public void setOrderIndex(int orderIndex) { this.orderIndex = orderIndex; }
-    public void setKind(String kind) { this.kind = kind; }
-    public void setPayload(Map<String, Object> payload) { this.payload = payload; }
+    public CoursePage getPage() {
+        return page;
+    }
+
+    public int getOrderIndex() {
+        return orderIndex;
+    }
+
+    public String getKind() {
+        return kind;
+    }
+
+    public Map<String, Object> getPayload() {
+        return payload;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setPage(CoursePage page) {
+        this.page = page;
+    }
+
+    public void setOrderIndex(int orderIndex) {
+        this.orderIndex = orderIndex;
+    }
+
+    public void setKind(String kind) {
+        this.kind = kind;
+    }
+
+    public void setPayload(Map<String, Object> payload) {
+        this.payload = payload;
+    }
 }

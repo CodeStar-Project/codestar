@@ -15,7 +15,8 @@ public class OpenApiConfig {
         return new OpenAPI()
                 .addSecurityItem(new SecurityRequirement().addList("BearerAuth"))
                 .components(new Components()
-                        .addSecuritySchemes("BearerAuth",
+                        .addSecuritySchemes(
+                                "BearerAuth",
                                 new SecurityScheme()
                                         .name("BearerAuth")
                                         .type(SecurityScheme.Type.HTTP)

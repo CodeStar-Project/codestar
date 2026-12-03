@@ -1,13 +1,12 @@
 package com.codestar.backend.model;
 
 import jakarta.persistence.*;
-import org.hibernate.annotations.CreationTimestamp;
-
 import java.time.OffsetDateTime;
 import java.util.UUID;
+import org.hibernate.annotations.CreationTimestamp;
 
 /**
- * Group invitation code 
+ * Group invitation code
  * Format : {@code XXXX-XXXX-XXXX}
  * Validity : {@code revoked_at IS NULL} AND ({@code expires_at IS NULL} OR {@code expires_at > now()}) AND {@code used_count < max_uses}
  */
@@ -61,28 +60,67 @@ public class InvitationCode {
         return usedCount < maxUses;
     }
 
-    public UUID getId() { return id; }
+    public UUID getId() {
+        return id;
+    }
 
-    public String getCode() { return code; }
-    public void setCode(String code) { this.code = code; }
+    public String getCode() {
+        return code;
+    }
 
-    public UUID getGroupId() { return groupId; }
-    public void setGroupId(UUID groupId) { this.groupId = groupId; }
+    public void setCode(String code) {
+        this.code = code;
+    }
 
-    public int getMaxUses() { return maxUses; }
-    public void setMaxUses(int maxUses) { this.maxUses = maxUses; }
+    public UUID getGroupId() {
+        return groupId;
+    }
 
-    public int getUsedCount() { return usedCount; }
-    public void setUsedCount(int usedCount) { this.usedCount = usedCount; }
+    public void setGroupId(UUID groupId) {
+        this.groupId = groupId;
+    }
 
-    public OffsetDateTime getExpiresAt() { return expiresAt; }
-    public void setExpiresAt(OffsetDateTime expiresAt) { this.expiresAt = expiresAt; }
+    public int getMaxUses() {
+        return maxUses;
+    }
 
-    public UUID getCreatedBy() { return createdBy; }
-    public void setCreatedBy(UUID createdBy) { this.createdBy = createdBy; }
+    public void setMaxUses(int maxUses) {
+        this.maxUses = maxUses;
+    }
 
-    public OffsetDateTime getCreatedAt() { return createdAt; }
+    public int getUsedCount() {
+        return usedCount;
+    }
 
-    public OffsetDateTime getRevokedAt() { return revokedAt; }
-    public void setRevokedAt(OffsetDateTime revokedAt) { this.revokedAt = revokedAt; }
+    public void setUsedCount(int usedCount) {
+        this.usedCount = usedCount;
+    }
+
+    public OffsetDateTime getExpiresAt() {
+        return expiresAt;
+    }
+
+    public void setExpiresAt(OffsetDateTime expiresAt) {
+        this.expiresAt = expiresAt;
+    }
+
+    public UUID getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(UUID createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public OffsetDateTime getRevokedAt() {
+        return revokedAt;
+    }
+
+    public void setRevokedAt(OffsetDateTime revokedAt) {
+        this.revokedAt = revokedAt;
+    }
 }

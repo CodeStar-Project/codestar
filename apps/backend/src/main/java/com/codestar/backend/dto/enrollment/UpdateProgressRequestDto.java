@@ -3,7 +3,6 @@ package com.codestar.backend.dto.enrollment;
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotNull;
-
 import java.math.BigDecimal;
 import java.util.UUID;
 
@@ -19,9 +18,19 @@ public class UpdateProgressRequestDto {
 
     public UpdateProgressRequestDto() {}
 
-    public BigDecimal getProgress() { return progress; }
-    public void setProgress(BigDecimal progress) { this.progress = progress; }
+    public BigDecimal getProgress() {
+        return progress;
+    }
 
-    public UUID getLastBlockId() { return lastBlockId; }
-    public void setLastBlockId(UUID lastBlockId) { this.lastBlockId = lastBlockId; }
+    public void setProgress(BigDecimal progress) {
+        this.progress = progress;
+    }
+
+    public UUID getLastBlockId() {
+        return lastBlockId;
+    }
+
+    public void setLastBlockId(UUID lastBlockId) {
+        this.lastBlockId = lastBlockId;
+    }
 }

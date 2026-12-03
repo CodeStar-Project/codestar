@@ -4,9 +4,8 @@ import com.codestar.backend.model.Course;
 import com.codestar.backend.model.CourseStatus;
 import com.codestar.backend.model.Role;
 import com.codestar.backend.repository.ICourseRepository;
-import org.springframework.stereotype.Service;
-
 import java.util.UUID;
+import org.springframework.stereotype.Service;
 
 /**
  * Permission helper exposed to {@code @PreAuthorize} SpEL expressions.
@@ -61,14 +60,11 @@ public class CoursePermissionService {
 
         Role role = user.getRole();
         if (role == Role.ADMIN || role == Role.SUPER_ADMIN) return true;
-        return course.getAuthor() != null
-                && course.getAuthor().getId().equals(user.getId());
+        return course.getAuthor() != null && course.getAuthor().getId().equals(user.getId());
     }
 
     public boolean canReadCourse(Object principal, UUID courseId) {
         if (courseId == null) return false;
-        return courses.findById(courseId)
-                .map(c -> canReadCourse(principal, c))
-                .orElse(false);
+        return courses.findById(courseId).map(c -> canReadCourse(principal, c)).orElse(false);
     }
 }

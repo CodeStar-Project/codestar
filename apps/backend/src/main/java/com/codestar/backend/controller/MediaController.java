@@ -27,12 +27,12 @@ public class MediaController {
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @PreAuthorize("hasAnyRole('TEACHER', 'ADMIN', 'SUPER_ADMIN')")
-    public ResponseEntity<ApiResponseDto<MediaUploadDto>> upload(@RequestParam("file") MultipartFile file, @AuthenticationPrincipal AuthenticatedUser principal) {
+    public ResponseEntity<ApiResponseDto<MediaUploadDto>> upload(
+            @RequestParam("file") MultipartFile file, @AuthenticationPrincipal AuthenticatedUser principal) {
         if (principal == null) throw ApiException.unauthorized("Unauthenticated");
         String id = mediaStorage.store(file, principal.getId());
         MediaUploadDto dto = new MediaUploadDto(id, "/api/v1/media/" + id);
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(new ApiResponseDto<>(true, "Media uploaded", dto));
+        return ResponseEntity.status(HttpStatus.CREATED).body(new ApiResponseDto<>(true, "Media uploaded", dto));
     }
 
     @GetMapping("/{id}")
