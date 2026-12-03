@@ -1,0 +1,10 @@
+# Toolchain to work on Codestar: install https://mise.jdx.dev, then run
+# `mise install` at the repo root (and `lefthook install` once for the git hooks).
+#
+# Keep these versions in step with the CI (.github/workflows, .gitlab-ci.yml)
+# and the Dockerfiles (apps/backend, apps/frontend).
+[tools]
+java = "temurin-25"
+node = "26"
+pnpm = "12.26.0"
+lefthook = "2.2.4"

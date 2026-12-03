@@ -71,6 +71,8 @@ make check # what the CI runs: format, lint, type-check, tests, build
 
 ### Development Mode
 
+Toolchain (Java 25, Node 26, pnpm 12, lefthook) pinned in `mise.toml`: install [mise](https://mise.jdx.dev), then run `mise install` and `lefthook install` once.
+
 Run only the database in Docker, and the apps locally:
 
 ```bash
