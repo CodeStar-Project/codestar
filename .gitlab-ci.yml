@@ -30,6 +30,7 @@ frontend:
     - pnpm config set store-dir .pnpm-store
     - pnpm install --frozen-lockfile
   script:
+    - pnpm format:check
     - pnpm lint
     - pnpm typecheck
     - pnpm build

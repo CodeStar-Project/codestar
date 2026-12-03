@@ -160,6 +160,12 @@
 						<removeUnusedImports/>
 					</java>
 				</configuration>
+				<executions>
+					<!-- Fails `mvn verify` (CI) on unformatted Java: fix with ./mvnw spotless:apply -->
+					<execution>
+						<goals><goal>check</goal></goals>
+					</execution>
+				</executions>
 			</plugin>
 		</plugins>
 	</build>

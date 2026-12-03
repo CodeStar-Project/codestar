@@ -43,7 +43,7 @@ jobs:
               - 'apps/frontend/messages/**'
 
   frontend:
-    name: Frontend - lint, typecheck, build
+    name: Frontend - format, lint, typecheck, build
     needs: changes
     if: needs.changes.outputs.frontend == 'true'
     runs-on: ubuntu-latest
@@ -65,6 +65,8 @@ jobs:
           cache-dependency-path: apps/frontend/pnpm-lock.yaml
       - name: Install
         run: pnpm install --frozen-lockfile
+      - name: Format check (Prettier)
+        run: pnpm format:check
       - name: Lint
         run: pnpm lint
       - name: Type-check
