@@ -72,7 +72,7 @@ Phase v1 **terminée**, phase v2 **largement avancée** (cours, progression, boo
 | Couche | Choix | Notes |
 |---|---|---|
 | Backend | Spring Boot **4.2** / Java 25 | Spring Security + Flyway + jjwt. |
-| DB | PostgreSQL 19 | Migrations Flyway. **JSONB** pour `payload` des blocs. |
+| DB | PostgreSQL 18 | Migrations Flyway. **JSONB** pour `payload` des blocs. |
 | Frontend | **Next.js (App Router, fork interne)** | ⚠️ voir gotcha ci-dessous. |
 | Styling | Tailwind v4 + tokens CSS custom | Glass via classes utilitaires + `@layer components`. |
 | State | React local + server actions / SWR | Pas de Redux. |
@@ -452,7 +452,7 @@ Principe **12-factor** : les deux apps logguent sur **stdout/stderr** (JSON en p
 | Slice | Spring Test (`@WebMvcTest`, `@DataJpaTest`) | couche web / repo + SQL |
 | Intégration | Spring Test + **Testcontainers** | routing→validation→sécurité→DB |
 
-**Testcontainers, pas H2** : le projet utilise JSONB + dialecte Postgres + Flyway `validate` → H2 simule mal (faux positifs). Testcontainers lance un vrai `postgres:19-alpine`, `@ServiceConnection` câble la datasource, Flyway applique `V001.sql` → test contre le **vrai schéma**.
+**Testcontainers, pas H2** : le projet utilise JSONB + dialecte Postgres + Flyway `validate` → H2 simule mal (faux positifs). Testcontainers lance un vrai `postgres:18-alpine`, `@ServiceConnection` câble la datasource, Flyway applique `V001.sql` → test contre le **vrai schéma**.
 
 **Cibles backend (roadmap B8–B12)** : socle `IntegrationTest` (B8) → `GroupPermissionService` unitaire (B12, quick-win sécurité) → `AuthController` intégration (B9) → `InvitationService` (B11) → `GroupService` (B10). Convention : tests d'intégration `*IT`, unitaires/slice `*Test`. Spring Boot 3.4 : `@MockitoBean` (pas `@MockBean`).
 
