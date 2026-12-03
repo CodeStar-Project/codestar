@@ -11,13 +11,14 @@ export async function getSettings(): Promise<InstanceSettings | null> {
   try {
     return (await apiFetch<InstanceSettings>("/api/v1/settings")) ?? null;
   } catch (e) {
-    if (e instanceof ApiError && (e.status === 401 || e.status === 403)) return null;
+    if (e instanceof ApiError && (e.status === 401 || e.status === 403))
+      return null;
     throw e;
   }
 }
 
 export async function updateSettings(
-  payload: UpdateSettingsPayload
+  payload: UpdateSettingsPayload,
 ): Promise<{ ok: boolean; error?: string; data?: InstanceSettings }> {
   try {
     const data = await apiFetch<InstanceSettings>("/api/v1/settings", {

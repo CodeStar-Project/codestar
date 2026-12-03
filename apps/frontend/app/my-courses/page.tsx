@@ -36,7 +36,7 @@ export default async function MyCoursesPage() {
   for (const list of curricula) for (const c of list) courseById.set(c.id, c);
 
   const enrollmentMap = new Map<string, Enrollment>(
-    enrollments.map((e) => [e.courseId, e])
+    enrollments.map((e) => [e.courseId, e]),
   );
 
   const inProgress: Row[] = [];
@@ -51,7 +51,7 @@ export default async function MyCoursesPage() {
   inProgress.sort(
     (a, b) =>
       new Date(b.enrollment!.lastActivityAt).getTime() -
-      new Date(a.enrollment!.lastActivityAt).getTime()
+      new Date(a.enrollment!.lastActivityAt).getTime(),
   );
 
   const assignedFromGroups = new Map<string, CourseSummary>();

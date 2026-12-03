@@ -40,9 +40,7 @@ interface LoginPageProps {
 
 export default async function LoginPage({ searchParams }: LoginPageProps) {
   const params = await searchParams;
-  const initialMode: LoginMode = VALID_MODES.includes(
-    params.mode as LoginMode
-  )
+  const initialMode: LoginMode = VALID_MODES.includes(params.mode as LoginMode)
     ? (params.mode as LoginMode)
     : "signin";
 

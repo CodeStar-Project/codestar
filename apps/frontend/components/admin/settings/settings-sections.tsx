@@ -86,7 +86,7 @@ function LogoField({ branding, patch }: BrandingSectionProps) {
   const t = useTranslations("adminSettings.identity");
   const isImage = branding.logo.kind !== "preset";
   const [mode, setMode] = React.useState<"preset" | "image">(
-    isImage ? "image" : "preset"
+    isImage ? "image" : "preset",
   );
 
   return (
@@ -129,13 +129,19 @@ function LogoField({ branding, patch }: BrandingSectionProps) {
       ) : (
         <div className="flex items-center gap-3">
           <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[var(--r-sm)] border border-[color:var(--glass-border)] bg-[color:var(--glass-bg-strong)]">
-            <BrandMark size={32} logo={branding.logo} accent={branding.accent} />
+            <BrandMark
+              size={32}
+              logo={branding.logo}
+              accent={branding.accent}
+            />
           </span>
           <div className="min-w-0 flex-1">
             <ImageUploader
               label={isImage ? t("logoReplace") : t("logoUpload")}
               errorLabel={t("uploadError")}
-              onUploaded={(url) => patch({ logo: { kind: "upload", value: url } })}
+              onUploaded={(url) =>
+                patch({ logo: { kind: "upload", value: url } })
+              }
             />
           </div>
         </div>
@@ -312,13 +318,15 @@ export function HeroSeoSection({ branding, patch }: BrandingSectionProps) {
         <legend className="mb-1 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-muted">
           {t("heroGroup")}
         </legend>
-        <GlassField label={t("heroTitle")} htmlFor="h-title" helper={t("heroTitleHelper")}>
+        <GlassField
+          label={t("heroTitle")}
+          htmlFor="h-title"
+          helper={t("heroTitleHelper")}
+        >
           <GlassInput
             id="h-title"
             value={branding.heroTitle ?? ""}
-            onChange={(e) =>
-              patch({ heroTitle: e.target.value || null })
-            }
+            onChange={(e) => patch({ heroTitle: e.target.value || null })}
           />
         </GlassField>
         <GlassField label={t("heroSubtitle")} htmlFor="h-sub">
@@ -326,9 +334,7 @@ export function HeroSeoSection({ branding, patch }: BrandingSectionProps) {
             id="h-sub"
             rows={2}
             value={branding.heroSubtitle ?? ""}
-            onChange={(e) =>
-              patch({ heroSubtitle: e.target.value || null })
-            }
+            onChange={(e) => patch({ heroSubtitle: e.target.value || null })}
           />
         </GlassField>
         <GlassField label={t("heroCta")} htmlFor="h-cta">
@@ -376,12 +382,14 @@ export function HeroSeoSection({ branding, patch }: BrandingSectionProps) {
             rows={3}
             maxLength={180}
             value={metaDesc}
-            onChange={(e) =>
-              patch({ metaDescription: e.target.value || null })
-            }
+            onChange={(e) => patch({ metaDescription: e.target.value || null })}
           />
         </GlassField>
-        <GlassField label={t("favicon")} htmlFor="m-favicon" helper={t("faviconHelper")}>
+        <GlassField
+          label={t("favicon")}
+          htmlFor="m-favicon"
+          helper={t("faviconHelper")}
+        >
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-[var(--r-sm)] border border-[color:var(--glass-border)] bg-[color:var(--glass-bg-strong)]">
               {branding.favicon ? (

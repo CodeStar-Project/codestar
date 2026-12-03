@@ -40,7 +40,7 @@ export default async function StudioPage() {
   const drafts = courses.filter((c) => c.status === "DRAFT").length;
   const teachingGroups = groups.filter((g) => g.roleInGroup === "TEACHER");
   const recent = [...courses].sort(
-    (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+    (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
   );
 
   return (
@@ -179,7 +179,6 @@ export default async function StudioPage() {
               </ul>
             )}
           </div>
-
         </section>
       </div>
     </AdminShell>

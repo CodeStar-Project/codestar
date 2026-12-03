@@ -3,7 +3,7 @@
  */
 export function sanitizeNextPath(
   value: string | undefined | null,
-  fallback = "/"
+  fallback = "/",
 ): string {
   if (!value || typeof value !== "string") return fallback;
   if (value.length > 2048) return fallback;

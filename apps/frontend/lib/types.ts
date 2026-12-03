@@ -66,12 +66,7 @@ export type CourseBlockKind =
   | "SANDBOX";
 
 export type CalloutTone =
-  | "neutral"
-  | "warning"
-  | "danger"
-  | "success"
-  | "green"
-  | "tip";
+  "neutral" | "warning" | "danger" | "success" | "green" | "tip";
 
 export interface CourseBlock {
   id: string;

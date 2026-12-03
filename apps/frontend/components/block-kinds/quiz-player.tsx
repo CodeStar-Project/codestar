@@ -53,15 +53,21 @@ export function QuizPlayer({
                   showCorrect &&
                     "border-[color:var(--color-success)] bg-[color:color-mix(in_oklab,var(--color-success)_15%,transparent)] text-text",
                   showWrong &&
-                    "border-[color:var(--color-danger)] bg-[color:color-mix(in_oklab,var(--color-danger)_15%,transparent)] text-text"
+                    "border-[color:var(--color-danger)] bg-[color:color-mix(in_oklab,var(--color-danger)_15%,transparent)] text-text",
                 )}
               >
                 <span>{opt}</span>
                 {showCorrect && (
-                  <CheckCircleIcon size={18} className="text-[color:var(--color-success)]" />
+                  <CheckCircleIcon
+                    size={18}
+                    className="text-[color:var(--color-success)]"
+                  />
                 )}
                 {showWrong && (
-                  <AlertCircleIcon size={18} className="text-[color:var(--color-danger)]" />
+                  <AlertCircleIcon
+                    size={18}
+                    className="text-[color:var(--color-danger)]"
+                  />
                 )}
               </button>
             </li>
@@ -71,14 +77,18 @@ export function QuizPlayer({
       {answered && (
         <div
           className="mt-4 text-[0.9rem] font-medium"
-          style={{ color: isCorrect ? "var(--color-success)" : "var(--color-danger)" }}
+          style={{
+            color: isCorrect ? "var(--color-success)" : "var(--color-danger)",
+          }}
           role="status"
         >
           {isCorrect ? t("quiz.correct") : t("quiz.wrong")}
         </div>
       )}
       {answered && explanation && (
-        <p className="mt-2 text-[0.88rem] leading-relaxed text-text-soft">{explanation}</p>
+        <p className="mt-2 text-[0.88rem] leading-relaxed text-text-soft">
+          {explanation}
+        </p>
       )}
     </GlassCard>
   );

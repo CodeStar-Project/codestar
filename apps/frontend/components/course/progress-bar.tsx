@@ -27,7 +27,7 @@ export function ProgressBar({
         aria-valuemax={100}
         className={cn(
           "relative w-full overflow-hidden rounded-full bg-[color:var(--glass-border)]",
-          height
+          height,
         )}
       >
         <div
@@ -40,7 +40,9 @@ export function ProgressBar({
         />
       </div>
       {showLabel && (
-        <div className="mt-1 text-[0.78rem] text-muted">{formatPercent(value)}</div>
+        <div className="mt-1 text-[0.78rem] text-muted">
+          {formatPercent(value)}
+        </div>
       )}
     </div>
   );

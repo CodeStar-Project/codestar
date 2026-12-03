@@ -25,18 +25,22 @@ export async function getGroup(id: string): Promise<GroupResponse | null> {
 
 export async function getCurriculum(groupId: string): Promise<CourseSummary[]> {
   return (
-    (await apiFetch<CourseSummary[]>(`/api/v1/groups/${groupId}/curriculum`)) ?? []
+    (await apiFetch<CourseSummary[]>(`/api/v1/groups/${groupId}/curriculum`)) ??
+    []
   );
 }
 
-export async function replaceCurriculum(groupId: string, courseIds: string[]): Promise<{ ok: boolean; error?: string; courses?: CourseSummary[] }> {
+export async function replaceCurriculum(
+  groupId: string,
+  courseIds: string[],
+): Promise<{ ok: boolean; error?: string; courses?: CourseSummary[] }> {
   try {
     const data = await apiFetch<CourseSummary[]>(
       `/api/v1/groups/${groupId}/curriculum`,
       {
         method: "PUT",
         body: { courseIds },
-      }
+      },
     );
     return { ok: true, courses: data ?? [] };
   } catch (e) {
@@ -55,10 +59,15 @@ export interface GroupMember {
 }
 
 export async function getGroupMembers(groupId: string): Promise<GroupMember[]> {
-  return (await apiFetch<GroupMember[]>(`/api/v1/groups/${groupId}/members`)) ?? [];
+  return (
+    (await apiFetch<GroupMember[]>(`/api/v1/groups/${groupId}/members`)) ?? []
+  );
 }
 
-export async function removeGroupMember(groupId: string, userId: string): Promise<{ ok: boolean; error?: string }> {
+export async function removeGroupMember(
+  groupId: string,
+  userId: string,
+): Promise<{ ok: boolean; error?: string }> {
   try {
     await apiFetch<void>(`/api/v1/groups/${groupId}/members/${userId}`, {
       method: "DELETE",
@@ -69,14 +78,18 @@ export async function removeGroupMember(groupId: string, userId: string): Promis
   }
 }
 
-export async function updateGroupMemberRole(groupId: string, userId: string, roleInGroup: "STUDENT" | "TEACHER"): Promise<{ ok: boolean; error?: string; member?: GroupMember }> {
+export async function updateGroupMemberRole(
+  groupId: string,
+  userId: string,
+  roleInGroup: "STUDENT" | "TEACHER",
+): Promise<{ ok: boolean; error?: string; member?: GroupMember }> {
   try {
     const m = await apiFetch<GroupMember>(
       `/api/v1/groups/${groupId}/members/${userId}`,
       {
         method: "PATCH",
         body: { roleInGroup },
-      }
+      },
     );
     return { ok: true, member: m ?? undefined };
   } catch (e) {
@@ -84,7 +97,9 @@ export async function updateGroupMemberRole(groupId: string, userId: string, rol
   }
 }
 
-export async function deleteGroup(id: string): Promise<{ ok: boolean; error?: string }> {
+export async function deleteGroup(
+  id: string,
+): Promise<{ ok: boolean; error?: string }> {
   try {
     await apiFetch<void>(`/api/v1/groups/${id}`, { method: "DELETE" });
     return { ok: true };
@@ -93,7 +108,9 @@ export async function deleteGroup(id: string): Promise<{ ok: boolean; error?: st
   }
 }
 
-export async function exportGroupStatsCsv(id: string): Promise<{ ok: boolean; error?: string; csv?: string }> {
+export async function exportGroupStatsCsv(
+  id: string,
+): Promise<{ ok: boolean; error?: string; csv?: string }> {
   try {
     const csv = await apiFetchText(`/api/v1/groups/${id}/stats/export.csv`);
     return { ok: true, csv };
@@ -113,12 +130,20 @@ export interface Invitation {
   revokedAt: string | null;
 }
 
-export async function getInvitations(groupId: string, includeRevoked = false): Promise<Invitation[]> {
+export async function getInvitations(
+  groupId: string,
+  includeRevoked = false,
+): Promise<Invitation[]> {
   const qs = includeRevoked ? "?includeRevoked=true" : "";
   try {
-    return (await apiFetch<Invitation[]>(`/api/v1/groups/${groupId}/invitations${qs}`)) ?? [];
+    return (
+      (await apiFetch<Invitation[]>(
+        `/api/v1/groups/${groupId}/invitations${qs}`,
+      )) ?? []
+    );
   } catch (e) {
-    if (e instanceof ApiError && (e.status === 403 || e.status === 404)) return [];
+    if (e instanceof ApiError && (e.status === 403 || e.status === 404))
+      return [];
     throw e;
   }
 }
@@ -142,7 +167,7 @@ export async function createGroup(payload: {
 
 export async function updateGroup(
   id: string,
-  payload: { name?: string; startsAt?: string | null; endsAt?: string | null }
+  payload: { name?: string; startsAt?: string | null; endsAt?: string | null },
 ): Promise<{ ok: boolean; error?: string; group?: GroupResponse }> {
   try {
     const g = await apiFetch<GroupResponse>(`/api/v1/groups/${id}`, {
@@ -158,7 +183,7 @@ export async function updateGroup(
 export async function createInvitation(
   groupId: string,
   maxUses: number,
-  expiresAt?: string
+  expiresAt?: string,
 ): Promise<{ ok: boolean; error?: string; invitation?: Invitation }> {
   try {
     const inv = await apiFetch<Invitation>(
@@ -166,7 +191,7 @@ export async function createInvitation(
       {
         method: "POST",
         body: { maxUses, ...(expiresAt ? { expiresAt } : {}) },
-      }
+      },
     );
     return { ok: true, invitation: inv ?? undefined };
   } catch (e) {

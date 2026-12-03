@@ -1,6 +1,10 @@
 import { useTranslations } from "next-intl";
 
-import { GlassInput, GlassSelect, GlassTextarea } from "@/components/ui/glass-input";
+import {
+  GlassInput,
+  GlassSelect,
+  GlassTextarea,
+} from "@/components/ui/glass-input";
 
 import { QuizPlayer } from "./quiz-player";
 import type { BlockKindModule, BlockPayload } from "./types";
@@ -63,7 +67,10 @@ export const QuizModule: BlockKindModule = {
         <GlassSelect
           value={correctIndex ?? ""}
           onChange={(e) =>
-            onPatch({ correctIndex: e.target.value === "" ? null : Number(e.target.value) })
+            onPatch({
+              correctIndex:
+                e.target.value === "" ? null : Number(e.target.value),
+            })
           }
           aria-label={t("field.correctAnswer")}
         >

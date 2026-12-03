@@ -31,7 +31,7 @@ export default async function CoursesCatalogPage() {
     all.set(c.id, c);
   }
   const allList = [...all.values()].sort((a, b) =>
-    a.title.localeCompare(b.title, locale)
+    a.title.localeCompare(b.title, locale),
   );
 
   return (

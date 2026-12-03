@@ -14,7 +14,9 @@ import type { InstanceBranding, UpdateBrandingPayload } from "@/lib/types";
 const BRANDING_TAG = "instance-branding";
 
 /** Fill any field the backend might omit so consumers always get a complete object. */
-function withDefaults(data: Partial<InstanceBranding> | null): InstanceBranding {
+function withDefaults(
+  data: Partial<InstanceBranding> | null,
+): InstanceBranding {
   if (!data) return DEFAULT_INSTANCE;
   return {
     ...DEFAULT_INSTANCE,
@@ -41,7 +43,7 @@ export async function getInstanceBranding(): Promise<InstanceBranding> {
 }
 
 export async function updateBranding(
-  payload: UpdateBrandingPayload
+  payload: UpdateBrandingPayload,
 ): Promise<{ ok: boolean; error?: string; data?: InstanceBranding }> {
   try {
     const data = await apiFetch<InstanceBranding>("/api/v1/settings/branding", {

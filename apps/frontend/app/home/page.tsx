@@ -11,10 +11,7 @@ import { CourseCard } from "@/components/course/course-card";
 import { EmptyState } from "@/components/course/empty-state";
 import { StudentShell } from "@/components/course/student-shell";
 import { GlassButton } from "@/components/ui/glass-button";
-import {
-  GlassCard,
-  GlassCardContent,
-} from "@/components/ui/glass-card";
+import { GlassCard, GlassCardContent } from "@/components/ui/glass-card";
 import { ArrowRightIcon, BookIcon, FlameIcon } from "@/components/ui/icons";
 import { parseProgress } from "@/lib/format";
 import type { CourseSummary, Enrollment } from "@/lib/types";
@@ -33,7 +30,7 @@ export default async function StudentHomePage() {
   ]);
 
   const curriculaLists = await Promise.all(
-    groups.map((g) => getCurriculum(g.id))
+    groups.map((g) => getCurriculum(g.id)),
   );
   const curriculumMap = new Map<string, CourseSummary>();
   for (const list of curriculaLists) {
@@ -50,11 +47,13 @@ export default async function StudentHomePage() {
       return p > 0 && p < 1;
     })
     .map((e) => ({ enrollment: e, course: courseById.get(e.courseId) }))
-    .filter((x): x is { enrollment: Enrollment; course: CourseSummary } => !!x.course)
+    .filter(
+      (x): x is { enrollment: Enrollment; course: CourseSummary } => !!x.course,
+    )
     .sort(
       (a, b) =>
         new Date(b.enrollment.lastActivityAt).getTime() -
-        new Date(a.enrollment.lastActivityAt).getTime()
+        new Date(a.enrollment.lastActivityAt).getTime(),
     )
     .slice(0, 3);
 
@@ -84,7 +83,9 @@ export default async function StudentHomePage() {
             {t("greeting", { name: me.displayName })}
             <br />
             <span className="text-text-soft italic">
-              {streak > 0 ? t("streak", { count: streak }) : t("streakNoStreak")}{" "}
+              {streak > 0
+                ? t("streak", { count: streak })
+                : t("streakNoStreak")}{" "}
               {streak > 0 && t("continue")}
             </span>
           </h1>
@@ -109,7 +110,10 @@ export default async function StudentHomePage() {
                 </div>
               </div>
             </div>
-            <div className="h-10 w-px bg-[color:var(--glass-border)]" aria-hidden />
+            <div
+              className="h-10 w-px bg-[color:var(--glass-border)]"
+              aria-hidden
+            />
             <div>
               <div className="text-[0.72rem] uppercase tracking-[0.14em] text-muted">
                 {t("statRank")}
@@ -120,7 +124,10 @@ export default async function StudentHomePage() {
             </div>
             <div className="ml-auto text-[0.85rem] text-muted">
               {bookmarks.length > 0 && (
-                <Link href="/bookmarks" className="text-text-soft hover:text-text">
+                <Link
+                  href="/bookmarks"
+                  className="text-text-soft hover:text-text"
+                >
                   ★ {bookmarks.length}
                 </Link>
               )}

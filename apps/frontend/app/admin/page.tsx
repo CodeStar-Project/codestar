@@ -33,9 +33,8 @@ const ROLE_ORDER: Role[] = ["STUDENT", "TEACHER", "ADMIN", "SUPER_ADMIN"];
 /** Module-scope (not a component) so the `now` read stays out of render. */
 function countActiveGroups(groups: GroupResponse[]): number {
   const now = Date.now();
-  return groups.filter(
-    (g) => !g.endsAt || new Date(g.endsAt).getTime() >= now
-  ).length;
+  return groups.filter((g) => !g.endsAt || new Date(g.endsAt).getTime() >= now)
+    .length;
 }
 
 export default async function AdminDashboardPage() {
@@ -68,7 +67,7 @@ export default async function AdminDashboardPage() {
   const maxRoleCount = Math.max(1, ...usersByRole.map((x) => x.count));
 
   const recent = [...courses].sort(
-    (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+    (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
   );
 
   return (
@@ -228,7 +227,7 @@ export default async function AdminDashboardPage() {
                           {t(
                             settings.signupOpen
                               ? "superAdmin.signupOpen"
-                              : "superAdmin.signupClosed"
+                              : "superAdmin.signupClosed",
                           )}
                         </GlassChip>
                       </>

@@ -19,7 +19,14 @@ import {
 import { CSS } from "@dnd-kit/utilities";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useTransition,
+} from "react";
 import { useTranslations } from "next-intl";
 
 import {
@@ -119,7 +126,11 @@ function toDraftPage(p: CoursePage): DraftPage {
   return {
     localId: p.id,
     title: p.title ?? "",
-    blocks: p.blocks.map((b) => ({ localId: b.id, kind: b.kind, payload: { ...b.payload } })),
+    blocks: p.blocks.map((b) => ({
+      localId: b.id,
+      kind: b.kind,
+      payload: { ...b.payload },
+    })),
   };
 }
 
@@ -139,7 +150,8 @@ function toRenderBlock(d: DraftBlock): CourseBlock {
 function countWords(pages: DraftPage[]): number {
   let n = 0;
   const eat = (s: unknown) => {
-    if (typeof s === "string") n += s.trim().split(/\s+/).filter(Boolean).length;
+    if (typeof s === "string")
+      n += s.trim().split(/\s+/).filter(Boolean).length;
     else if (Array.isArray(s)) s.forEach(eat);
   };
   for (const page of pages) {
@@ -177,13 +189,13 @@ export function CourseEditor({
   const router = useRouter();
 
   const [mode, setMode] = useState<Mode>(() =>
-    hasAnyBlock(initialPages) ? "build" : "start"
+    hasAnyBlock(initialPages) ? "build" : "start",
   );
   const [pages, setPages] = useState<DraftPage[]>(() =>
-    initialPages.length > 0 ? initialPages.map(toDraftPage) : [emptyPage()]
+    initialPages.length > 0 ? initialPages.map(toDraftPage) : [emptyPage()],
   );
   const [currentPageId, setCurrentPageId] = useState<string>(
-    () => initialPages[0]?.id ?? ""
+    () => initialPages[0]?.id ?? "",
   );
   const [title, setTitle] = useState(initialTitle);
   const [status, setStatus] = useState<CourseStatus>(initialStatus);
@@ -202,7 +214,9 @@ export function CourseEditor({
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
-    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    }),
   );
 
   const currentPage =
@@ -218,7 +232,7 @@ export function CourseEditor({
   // ---- page ops ----
   function updateCurrentPage(fn: (p: DraftPage) => DraftPage) {
     setPages((prev) =>
-      prev.map((p) => (p.localId === currentPage?.localId ? fn(p) : p))
+      prev.map((p) => (p.localId === currentPage?.localId ? fn(p) : p)),
     );
     markDirty();
   }
@@ -268,7 +282,9 @@ export function CourseEditor({
     updateCurrentPage((p) => ({
       ...p,
       blocks: p.blocks.map((b) =>
-        b.localId === localId ? { ...b, payload: { ...b.payload, ...patch } } : b
+        b.localId === localId
+          ? { ...b, payload: { ...b.payload, ...patch } }
+          : b,
       ),
     }));
   }
@@ -281,7 +297,10 @@ export function CourseEditor({
     const draft: DraftBlock = {
       localId: nextId(),
       kind: entry.kind,
-      payload: { ...defaultPayloadFor(entry.kind), ...(entry.payloadPatch ?? {}) },
+      payload: {
+        ...defaultPayloadFor(entry.kind),
+        ...(entry.payloadPatch ?? {}),
+      },
     };
     updateCurrentPage((p) => {
       const blocks = [...p.blocks];
@@ -328,7 +347,7 @@ export function CourseEditor({
           payload: normalizePayload(b.kind, b.payload),
         })),
       })),
-    [pages]
+    [pages],
   );
 
   const persist = useCallback(async (): Promise<boolean> => {
@@ -412,7 +431,9 @@ export function CourseEditor({
       setError(r.error ?? tErr("unknown"));
       return;
     }
-    const blob = new Blob([JSON.stringify(r.data, null, 2)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify(r.data, null, 2)], {
+      type: "application/json",
+    });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -472,8 +493,10 @@ export function CourseEditor({
           const meta = parsed.course;
           const metaPatch: UpdateCoursePayload = {};
           if (meta.title) metaPatch.title = meta.title;
-          if (meta.description != null) metaPatch.description = meta.description ?? undefined;
-          if (meta.category != null) metaPatch.category = meta.category ?? undefined;
+          if (meta.description != null)
+            metaPatch.description = meta.description ?? undefined;
+          if (meta.category != null)
+            metaPatch.category = meta.category ?? undefined;
           if (meta.level) metaPatch.level = meta.level as CourseLevel;
           if (Object.keys(metaPatch).length > 0) {
             await updateCourse(courseId, metaPatch);
@@ -495,13 +518,13 @@ export function CourseEditor({
 
   const totalBlocks = useMemo(
     () => pages.reduce((acc, p) => acc + p.blocks.length, 0),
-    [pages]
+    [pages],
   );
   const words = useMemo(() => countWords(pages), [pages]);
   const minutes = Math.max(1, Math.ceil(words / 200));
   const pageWords = useMemo(
     () => (currentPage ? countWords([currentPage]) : 0),
-    [currentPage]
+    [currentPage],
   );
   const pageMinutes = Math.max(1, Math.ceil(pageWords / 200));
 
@@ -521,7 +544,9 @@ export function CourseEditor({
       <div className="mx-auto max-w-3xl">
         {fileInput}
         <div className="mb-7 text-center">
-          <h2 className="font-display text-[1.7rem] text-text">{t("start.title")}</h2>
+          <h2 className="font-display text-[1.7rem] text-text">
+            {t("start.title")}
+          </h2>
           <p className="mt-1 text-text-soft">{t("start.lead")}</p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -530,8 +555,12 @@ export function CourseEditor({
               <span className="flex h-11 w-11 items-center justify-center rounded-[var(--r)] bg-[color:var(--color-accent-soft)] text-[color:var(--color-accent)]">
                 <UploadIcon size={20} />
               </span>
-              <h3 className="font-display text-[1.3rem] text-text">{t("start.importTitle")}</h3>
-              <p className="flex-1 text-[0.92rem] text-text-soft">{t("start.importDesc")}</p>
+              <h3 className="font-display text-[1.3rem] text-text">
+                {t("start.importTitle")}
+              </h3>
+              <p className="flex-1 text-[0.92rem] text-text-soft">
+                {t("start.importDesc")}
+              </p>
               <div>
                 <GlassButton
                   type="button"
@@ -550,10 +579,18 @@ export function CourseEditor({
               <span className="flex h-11 w-11 items-center justify-center rounded-[var(--r)] bg-[color:var(--glass-bg-strong)] text-text-soft">
                 <PlusIcon size={20} />
               </span>
-              <h3 className="font-display text-[1.3rem] text-text">{t("start.composeTitle")}</h3>
-              <p className="flex-1 text-[0.92rem] text-text-soft">{t("start.composeDesc")}</p>
+              <h3 className="font-display text-[1.3rem] text-text">
+                {t("start.composeTitle")}
+              </h3>
+              <p className="flex-1 text-[0.92rem] text-text-soft">
+                {t("start.composeDesc")}
+              </p>
               <div>
-                <GlassButton type="button" variant="glass" onClick={() => setMode("build")}>
+                <GlassButton
+                  type="button"
+                  variant="glass"
+                  onClick={() => setMode("build")}
+                >
                   <PlusIcon size={15} /> {t("start.composeButton")}
                 </GlassButton>
               </div>
@@ -561,7 +598,10 @@ export function CourseEditor({
           </GlassCard>
         </div>
         {error && (
-          <p className="mt-4 text-center text-[0.85rem] text-[color:var(--color-danger)]" role="alert">
+          <p
+            className="mt-4 text-center text-[0.85rem] text-[color:var(--color-danger)]"
+            role="alert"
+          >
             {error}
           </p>
         )}
@@ -641,7 +681,10 @@ export function CourseEditor({
             aria-label={t("field.courseTitle")}
             className="min-w-[10rem] flex-1 font-display"
           />
-          <GlassChip variant={status === "PUBLISHED" ? "success" : "default"} size="sm">
+          <GlassChip
+            variant={status === "PUBLISHED" ? "success" : "default"}
+            size="sm"
+          >
             {t(`status.${status}`)}
           </GlassChip>
           <div className="inline-flex rounded-full border border-[color:var(--glass-border)] p-0.5">
@@ -655,7 +698,7 @@ export function CourseEditor({
                   "rounded-full px-3 py-1 text-[0.8rem] transition-colors",
                   view === v
                     ? "bg-[color:var(--color-accent)] text-[color:var(--color-accent-fg)]"
-                    : "text-text-soft hover:text-text"
+                    : "text-text-soft hover:text-text",
                 )}
               >
                 {t(`view.${v}`)}
@@ -747,13 +790,25 @@ export function CourseEditor({
             </div>
           </details>
 
-          <span className="ml-auto text-[0.78rem] text-muted" aria-live="polite">
-            {saving ? t("saving") : dirty ? t("unsaved") : savedAt ? t("saved") : ""}
+          <span
+            className="ml-auto text-[0.78rem] text-muted"
+            aria-live="polite"
+          >
+            {saving
+              ? t("saving")
+              : dirty
+                ? t("unsaved")
+                : savedAt
+                  ? t("saved")
+                  : ""}
           </span>
         </div>
 
         {error && (
-          <p className="text-[0.8rem] text-[color:var(--color-danger)]" role="alert">
+          <p
+            className="text-[0.8rem] text-[color:var(--color-danger)]"
+            role="alert"
+          >
             {error}
           </p>
         )}
@@ -774,13 +829,19 @@ export function CourseEditor({
               "rounded-full px-3 py-1 text-[0.8rem] transition-colors",
               p.localId === currentPage?.localId
                 ? "bg-[color:var(--color-accent)] text-[color:var(--color-accent-fg)]"
-                : "border border-[color:var(--glass-border)] text-text-soft hover:text-text"
+                : "border border-[color:var(--glass-border)] text-text-soft hover:text-text",
             )}
           >
             {p.title.trim() || t("pages.untitled", { n: i + 1 })}
           </button>
         ))}
-        <GlassButton type="button" variant="ghost" size="sm" onClick={addPage} aria-label={t("pages.add")}>
+        <GlassButton
+          type="button"
+          variant="ghost"
+          size="sm"
+          onClick={addPage}
+          aria-label={t("pages.add")}
+        >
           <PlusIcon size={14} /> {t("pages.add")}
         </GlassButton>
 
@@ -809,7 +870,9 @@ export function CourseEditor({
               variant="ghost"
               size="sm"
               onClick={() => movePage(currentPage.localId, 1)}
-              disabled={pages[pages.length - 1]?.localId === currentPage.localId}
+              disabled={
+                pages[pages.length - 1]?.localId === currentPage.localId
+              }
               aria-label={t("pages.moveRight")}
             >
               <ChevronRightIcon size={14} />
@@ -850,7 +913,11 @@ export function CourseEditor({
             {renderInserter(0)}
           </div>
         ) : (
-          <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
+          <DndContext
+            sensors={sensors}
+            collisionDetection={closestCenter}
+            onDragEnd={onDragEnd}
+          >
             <SortableContext
               items={currentBlocks.map((b) => b.localId)}
               strategy={verticalListSortingStrategy}
@@ -861,7 +928,9 @@ export function CourseEditor({
                   <div key={b.localId}>
                     <BlockCard
                       block={b}
-                      label={t(KIND_LABEL_KEY[b.kind] as Parameters<typeof t>[0])}
+                      label={t(
+                        KIND_LABEL_KEY[b.kind] as Parameters<typeof t>[0],
+                      )}
                       isFirst={i === 0}
                       isLast={i === currentBlocks.length - 1}
                       onPatch={(patch) => patchBlock(b.localId, patch)}
@@ -881,12 +950,13 @@ export function CourseEditor({
         )}
 
         <p className="mt-4 text-center font-mono text-[0.72rem] text-muted">
-          {currentBlocks.length} {t("stats.blocks")} · ~{pageMinutes} {t("stats.minutes")}
+          {currentBlocks.length} {t("stats.blocks")} · ~{pageMinutes}{" "}
+          {t("stats.minutes")}
           {pages.length > 1 && (
             <>
               {" · "}
-              {pages.length} {t("stats.pages")} · {totalBlocks} {t("stats.blocks")} · ~{minutes}{" "}
-              {t("stats.minutes")}
+              {pages.length} {t("stats.pages")} · {totalBlocks}{" "}
+              {t("stats.blocks")} · ~{minutes} {t("stats.minutes")}
             </>
           )}
         </p>
@@ -920,8 +990,15 @@ function BlockCard({
   removeLabel: string;
   dragLabel: string;
 }) {
-  const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } =
-    useSortable({ id: block.localId });
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    setActivatorNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({ id: block.localId });
   const mod = getModule(block.kind);
 
   const style = {

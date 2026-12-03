@@ -43,7 +43,11 @@ export function CourseCard({
     <GlassCard
       variant={cardVariant}
       interactive={!!href}
-      className={cn("h-full", variant === "completed" && "opacity-90", className)}
+      className={cn(
+        "h-full",
+        variant === "completed" && "opacity-90",
+        className,
+      )}
     >
       <GlassCardContent className="flex h-full flex-col gap-3 p-5">
         <div className="flex items-start justify-between gap-2">
@@ -88,7 +92,11 @@ export function CourseCard({
 
   if (!href) return content;
   return (
-    <Link href={link} aria-label={ariaLabel ?? course.title} className="block focus-visible:outline-none">
+    <Link
+      href={link}
+      aria-label={ariaLabel ?? course.title}
+      className="block focus-visible:outline-none"
+    >
       {content}
     </Link>
   );

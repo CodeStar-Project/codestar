@@ -37,7 +37,7 @@ function usePrefersReducedMotion() {
       return () => m.removeEventListener("change", cb);
     },
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-    () => false
+    () => false,
   );
 }
 
@@ -116,7 +116,7 @@ export function SlideToConfirm({
     if (usable <= 0) return 0;
     return Math.min(
       1,
-      Math.max(0, (clientX - rect.left - rect.height / 2) / usable)
+      Math.max(0, (clientX - rect.left - rect.height / 2) / usable),
     );
   };
 
@@ -170,7 +170,7 @@ export function SlideToConfirm({
           "inline-flex h-14 w-full items-center justify-center gap-2 rounded-full font-medium",
           "bg-[color:var(--color-accent)] text-[color:var(--color-accent-fg)]",
           "disabled:pointer-events-none disabled:opacity-50",
-          className
+          className,
         )}
       >
         {loading ? <Spinner /> : confirmed ? confirmedLabel : label}
@@ -188,7 +188,7 @@ export function SlideToConfirm({
         "relative h-14 w-full select-none overflow-hidden rounded-full",
         "border border-[color:var(--glass-border)] bg-[color:var(--glass-bg-strong)] backdrop-blur-md",
         locked && !confirmed && "opacity-50",
-        className
+        className,
       )}
       onPointerMove={onPointerMove}
       onPointerUp={endDrag}
@@ -199,7 +199,7 @@ export function SlideToConfirm({
       <div
         className={cn(
           "fx-track-flow absolute inset-y-0 left-0 rounded-full",
-          settle && "transition-[width] duration-300 ease-out"
+          settle && "transition-[width] duration-300 ease-out",
         )}
         style={{ width: `calc(${pct}% + 3.5rem)` }}
         aria-hidden
@@ -238,7 +238,7 @@ export function SlideToConfirm({
           "bg-[color:var(--color-accent)] text-[color:var(--color-accent-fg)] shadow-md",
           "touch-none cursor-grab active:cursor-grabbing",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-accent)] focus-visible:ring-offset-2",
-          settle && "transition-[left] duration-300 ease-out"
+          settle && "transition-[left] duration-300 ease-out",
         )}
         style={{ left: `calc(${pct}% * 0.86 + 0.25rem)` }}
       >

@@ -10,11 +10,18 @@ export function formatPercent(progress: string | number): string {
   return `${Math.round(parseProgress(progress) * 100)}%`;
 }
 
-export function formatDate(iso: string | null | undefined, locale = "fr"): string {
+export function formatDate(
+  iso: string | null | undefined,
+  locale = "fr",
+): string {
   if (!iso) return "";
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";
-  return d.toLocaleDateString(locale, { day: "2-digit", month: "short", year: "numeric" });
+  return d.toLocaleDateString(locale, {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
 }
 
 export function relativeDays(iso: string | null | undefined): number {
@@ -36,12 +43,18 @@ export const STATUS_LABELS: Record<CourseStatus, { fr: string; en: string }> = {
   ARCHIVED: { fr: "Archivé", en: "Archived" },
 };
 
-export function levelLabel(level: CourseLevel | null | undefined, locale: "fr" | "en" = "fr"): string {
+export function levelLabel(
+  level: CourseLevel | null | undefined,
+  locale: "fr" | "en" = "fr",
+): string {
   if (!level) return "";
   return LEVEL_LABELS[level]?.[locale] ?? level;
 }
 
-export function statusLabel(status: CourseStatus | null | undefined, locale: "fr" | "en" = "fr"): string {
+export function statusLabel(
+  status: CourseStatus | null | undefined,
+  locale: "fr" | "en" = "fr",
+): string {
   if (!status) return "";
   return STATUS_LABELS[status]?.[locale] ?? status;
 }

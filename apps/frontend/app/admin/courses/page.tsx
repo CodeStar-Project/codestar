@@ -28,7 +28,7 @@ export default async function AdminCoursesPage() {
     admin ? getAllCourses() : getMyAuthoredCourses(),
   ]);
   const sorted = [...courses].sort(
-    (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+    (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
   );
 
   return (

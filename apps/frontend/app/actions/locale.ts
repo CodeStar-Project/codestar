@@ -2,7 +2,7 @@
 
 /**
  * Change the locale via `LOCALE_COOKIE`.
-*/
+ */
 
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";

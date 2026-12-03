@@ -39,7 +39,7 @@ export function AuthProvider({ initialUser, children }: AuthProviderProps) {
         startTransition(() => router.refresh());
       },
     }),
-    [initialUser, router]
+    [initialUser, router],
   );
 
   // pending non exposé pour l'instant — disponible si besoin futur.

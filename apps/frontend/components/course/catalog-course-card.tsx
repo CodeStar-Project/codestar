@@ -46,7 +46,11 @@ export function CatalogCourseCard({
       aria-label={course.title}
       className="group block h-full focus-visible:outline-none"
     >
-      <GlassCard variant="default" interactive className="h-full overflow-hidden p-0">
+      <GlassCard
+        variant="default"
+        interactive
+        className="h-full overflow-hidden p-0"
+      >
         {/* Cover */}
         <div
           className="relative flex h-24 items-center justify-center"

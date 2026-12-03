@@ -4,7 +4,10 @@
 
 import { useState } from "react";
 
-import { CreateGroupModal, type CreateGroupModalLabels } from "@/components/admin/create-group-modal";
+import {
+  CreateGroupModal,
+  type CreateGroupModalLabels,
+} from "@/components/admin/create-group-modal";
 import { GlassButton } from "@/components/ui/glass-button";
 
 interface CreateGroupTriggerProps {
@@ -12,14 +15,21 @@ interface CreateGroupTriggerProps {
   form: CreateGroupModalLabels;
 }
 
-export function CreateGroupTrigger({ newGroup, form }: CreateGroupTriggerProps) {
+export function CreateGroupTrigger({
+  newGroup,
+  form,
+}: CreateGroupTriggerProps) {
   const [open, setOpen] = useState(false);
   return (
     <>
       <GlassButton variant="primary" onClick={() => setOpen(true)}>
         {newGroup}
       </GlassButton>
-      <CreateGroupModal open={open} onClose={() => setOpen(false)} labels={form} />
+      <CreateGroupModal
+        open={open}
+        onClose={() => setOpen(false)}
+        labels={form}
+      />
     </>
   );
 }

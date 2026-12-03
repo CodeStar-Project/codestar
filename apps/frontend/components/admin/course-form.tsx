@@ -57,7 +57,11 @@ function slugify(s: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-export function CourseForm({ course, labels, cancelHref = "/admin/courses" }: CourseFormProps) {
+export function CourseForm({
+  course,
+  labels,
+  cancelHref = "/admin/courses",
+}: CourseFormProps) {
   const router = useRouter();
   const isEdit = !!course;
   const [title, setTitle] = useState(course?.title ?? "");
@@ -66,7 +70,7 @@ export function CourseForm({ course, labels, cancelHref = "/admin/courses" }: Co
   const [description, setDescription] = useState(course?.description ?? "");
   const [category, setCategory] = useState(course?.category ?? "");
   const [level, setLevel] = useState<CourseLevel | "">(
-    (course?.level as CourseLevel | null) ?? ""
+    (course?.level as CourseLevel | null) ?? "",
   );
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);

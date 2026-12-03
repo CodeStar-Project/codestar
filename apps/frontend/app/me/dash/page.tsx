@@ -43,16 +43,18 @@ export default async function StudentDashPage() {
   for (const list of curricula) for (const c of list) courseById.set(c.id, c);
 
   const completed = enrollments.filter(
-    (e) => parseProgress(e.progress) >= 1 || e.completedAt
+    (e) => parseProgress(e.progress) >= 1 || e.completedAt,
   );
   const inProgress = enrollments.filter(
     (e) =>
       parseProgress(e.progress) > 0 &&
       parseProgress(e.progress) < 1 &&
-      !e.completedAt
+      !e.completedAt,
   );
   const enrolledIds = new Set(enrollments.map((e) => e.courseId));
-  const discoverCount = [...courseById.keys()].filter((id) => !enrolledIds.has(id)).length;
+  const discoverCount = [...courseById.keys()].filter(
+    (id) => !enrolledIds.has(id),
+  ).length;
 
   return (
     <StudentShell maxWidth="wide">
@@ -91,7 +93,10 @@ export default async function StudentDashPage() {
         <GlassCard variant="default">
           <GlassCardContent className="p-6">
             <div className="mb-3 flex items-center gap-3">
-              <ChartIcon size={18} className="text-[color:var(--color-accent)]" />
+              <ChartIcon
+                size={18}
+                className="text-[color:var(--color-accent)]"
+              />
               <h2 className="font-display text-xl text-text">
                 {t("activityTitle")}
               </h2>
@@ -105,7 +110,10 @@ export default async function StudentDashPage() {
         <GlassCard variant="default">
           <GlassCardContent className="p-6">
             <div className="mb-3 flex items-center gap-3">
-              <TrophyIcon size={18} className="text-[color:var(--color-accent)]" />
+              <TrophyIcon
+                size={18}
+                className="text-[color:var(--color-accent)]"
+              />
               <h2 className="font-display text-xl text-text">
                 {t("badgesTitle")}
               </h2>

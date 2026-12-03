@@ -11,9 +11,13 @@ export function blockSlug(block: CourseBlock): string {
   return `block-${block.id}`;
 }
 
-export function BlockToc({ blocks, className, label = "Sommaire" }: BlockTocProps) {
+export function BlockToc({
+  blocks,
+  className,
+  label = "Sommaire",
+}: BlockTocProps) {
   const headings = blocks.filter(
-    (b) => b.kind === "H1" || b.kind === "H2" || b.kind === "H3"
+    (b) => b.kind === "H1" || b.kind === "H2" || b.kind === "H3",
   );
 
   if (headings.length === 0) return null;
@@ -38,7 +42,7 @@ export function BlockToc({ blocks, className, label = "Sommaire" }: BlockTocProp
                 href={`#${blockSlug(h)}`}
                 className={cn(
                   "block rounded-[var(--r-sm)] py-1 text-text-soft transition-colors hover:bg-[color:var(--glass-bg)] hover:text-text",
-                  indent
+                  indent,
                 )}
               >
                 {text}

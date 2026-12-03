@@ -20,14 +20,8 @@ interface GlassNavProps extends React.HTMLAttributes<HTMLElement> {
 
 const GlassNav = React.forwardRef<HTMLElement, GlassNavProps>(
   (
-    {
-      className,
-      scrollThreshold = 8,
-      sticky = true,
-      children,
-      ...props
-    },
-    ref
+    { className, scrollThreshold = 8, sticky = true, children, ...props },
+    ref,
   ) => {
     const [scrolled, setScrolled] = React.useState(false);
 
@@ -58,14 +52,14 @@ const GlassNav = React.forwardRef<HTMLElement, GlassNavProps>(
           "data-[scrolled=true]:shadow-[0_4px_20px_rgba(31,38,135,0.06)]",
           // Safe area on iOS standalone PWA
           "pt-[env(safe-area-inset-top)]",
-          className
+          className,
         )}
         {...props}
       >
         {children}
       </header>
     );
-  }
+  },
 );
 GlassNav.displayName = "GlassNav";
 
@@ -77,15 +71,14 @@ const GlassNavInner = React.forwardRef<
     ref={ref}
     className={cn(
       "mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 md:px-8",
-      className
+      className,
     )}
     {...props}
   />
 ));
 GlassNavInner.displayName = "GlassNavInner";
 
-interface GlassNavLinkProps
-  extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
+interface GlassNavLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   active?: boolean;
   /** When passed, render as <button>. Use for in-app handlers without href. */
   asButton?: boolean;
@@ -100,7 +93,7 @@ const GlassNavLink = React.forwardRef<HTMLElement, GlassNavLinkProps>(
       active
         ? "bg-[color:var(--color-accent-soft)] text-[color:var(--color-accent)]"
         : "text-text-soft hover:text-text hover:bg-[color:var(--glass-bg)]",
-      className
+      className,
     );
 
     if (asButton) {
@@ -127,7 +120,7 @@ const GlassNavLink = React.forwardRef<HTMLElement, GlassNavLinkProps>(
         {children}
       </a>
     );
-  }
+  },
 );
 GlassNavLink.displayName = "GlassNavLink";
 

@@ -46,9 +46,7 @@ export function GlassToggle({
           <span
             className={cn(
               "text-[0.78rem] font-medium tabular-nums",
-              checked
-                ? "text-[color:var(--color-success)]"
-                : "text-muted"
+              checked ? "text-[color:var(--color-success)]" : "text-muted",
             )}
           >
             {checked ? stateLabel.on : stateLabel.off}
@@ -68,13 +66,13 @@ export function GlassToggle({
             "disabled:cursor-not-allowed disabled:opacity-60",
             checked
               ? "bg-[color:var(--color-accent)]"
-              : "bg-[color:var(--glass-bg-strong)]"
+              : "bg-[color:var(--glass-bg-strong)]",
           )}
         >
           <span
             className={cn(
               "inline-block h-4 w-4 transform rounded-full bg-white shadow-sm transition-transform duration-200",
-              checked ? "translate-x-6" : "translate-x-1"
+              checked ? "translate-x-6" : "translate-x-1",
             )}
           />
         </button>
@@ -132,9 +130,7 @@ export function ColorField({
           type="text"
           inputMode="text"
           spellCheck={false}
-          aria-label={
-            typeof label === "string" ? `${label} (hex)` : undefined
-          }
+          aria-label={typeof label === "string" ? `${label} (hex)` : undefined}
           aria-invalid={!valid || undefined}
           value={value}
           onChange={(e) => onChange(e.target.value)}
@@ -145,7 +141,7 @@ export function ColorField({
             "focus:border-[color:var(--color-accent)] focus:outline-none",
             "focus:shadow-[0_0_0_3px_var(--color-accent-soft)]",
             !valid &&
-              "border-[color:var(--color-danger)] focus:shadow-[0_0_0_3px_color-mix(in_oklab,var(--color-danger)_30%,transparent)]"
+              "border-[color:var(--color-danger)] focus:shadow-[0_0_0_3px_color-mix(in_oklab,var(--color-danger)_30%,transparent)]",
           )}
         />
       </div>

@@ -19,7 +19,11 @@ export const CalloutModule: BlockKindModule = {
           background: `color-mix(in oklab, ${spec.color} 12%, var(--glass-bg))`,
         }}
       >
-        <span className="mt-0.5 shrink-0" style={{ color: spec.color }} aria-hidden>
+        <span
+          className="mt-0.5 shrink-0"
+          style={{ color: spec.color }}
+          aria-hidden
+        >
           <Icon size={20} />
         </span>
         <div className="text-[0.95rem] leading-relaxed text-text">

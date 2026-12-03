@@ -43,17 +43,21 @@ export function InvitationsPanel({
   const [error, setError] = useState("");
   const [copied, setCopied] = useState<string | null>(null);
   // Local copy for optimistic updates
-  const [invitations, setInvitations] = useState<Invitation[]>(initialInvitations);
+  const [invitations, setInvitations] =
+    useState<Invitation[]>(initialInvitations);
 
   function handleCopy(code: string) {
-    navigator.clipboard.writeText(code).then(() => {
-      setCopied(code);
-      setTimeout(() => setCopied(null), 2000);
-    }).catch(() => {
-      // Fallback for non-secure contexts
-      setCopied(code);
-      setTimeout(() => setCopied(null), 2000);
-    });
+    navigator.clipboard
+      .writeText(code)
+      .then(() => {
+        setCopied(code);
+        setTimeout(() => setCopied(null), 2000);
+      })
+      .catch(() => {
+        // Fallback for non-secure contexts
+        setCopied(code);
+        setTimeout(() => setCopied(null), 2000);
+      });
   }
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -98,7 +102,10 @@ export function InvitationsPanel({
       {showForm && (
         <GlassCard variant="plain" className="mb-4">
           <GlassCardContent className="p-4">
-            <form onSubmit={handleSubmit} className="flex flex-wrap items-end gap-3">
+            <form
+              onSubmit={handleSubmit}
+              className="flex flex-wrap items-end gap-3"
+            >
               <GlassField
                 label={labels.invitationFormMaxUses}
                 htmlFor="maxUses"
@@ -157,7 +164,7 @@ export function InvitationsPanel({
                     {inv.expiresAt
                       ? labels.expires.replace(
                           "{date}",
-                          new Date(inv.expiresAt).toLocaleDateString()
+                          new Date(inv.expiresAt).toLocaleDateString(),
                         )
                       : labels.noExpiry}
                   </span>

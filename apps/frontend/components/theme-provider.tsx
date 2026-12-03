@@ -33,8 +33,7 @@ function systemResolved(): ResolvedTheme {
 }
 
 function applyResolved(theme: Theme): ResolvedTheme {
-  const resolved: ResolvedTheme =
-    theme === "system" ? systemResolved() : theme;
+  const resolved: ResolvedTheme = theme === "system" ? systemResolved() : theme;
   if (typeof document !== "undefined") {
     document.documentElement.dataset.theme = resolved;
   }
@@ -73,13 +72,13 @@ export function ThemeProvider({
     setTheme(
       (theme === "system" ? systemResolved() : theme) === "dark"
         ? "light"
-        : "dark"
+        : "dark",
     );
   }, [theme, setTheme]);
 
   const value = React.useMemo<ThemeContextValue>(
     () => ({ theme, resolved, setTheme, toggle }),
-    [theme, resolved, setTheme, toggle]
+    [theme, resolved, setTheme, toggle],
   );
 
   return (

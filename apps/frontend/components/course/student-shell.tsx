@@ -29,7 +29,7 @@ export function StudentShell({
         className={cn(
           "mx-auto px-6 py-12 md:px-8 md:py-16",
           MAX[maxWidth],
-          className
+          className,
         )}
       >
         {children}

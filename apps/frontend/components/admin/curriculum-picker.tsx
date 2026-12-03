@@ -42,7 +42,7 @@ export function CurriculumPicker({
 }: CurriculumPickerProps) {
   const router = useRouter();
   const [selectedIds, setSelectedIds] = useState<Set<string>>(
-    new Set(initialSelected.map((c) => c.id))
+    new Set(initialSelected.map((c) => c.id)),
   );
   const [query, setQuery] = useState("");
   const [pending, start] = useTransition();
@@ -54,7 +54,7 @@ export function CurriculumPicker({
     return allCourses.filter(
       (c) =>
         c.title.toLowerCase().includes(q) ||
-        (c.category ?? "").toLowerCase().includes(q)
+        (c.category ?? "").toLowerCase().includes(q),
     );
   }, [allCourses, query]);
 
@@ -111,7 +111,10 @@ export function CurriculumPicker({
             {labels.selected} ({selectedCourses.length})
           </h2>
           {selectedCourses.length === 0 ? (
-            <GlassCard variant="plain" className="p-6 text-center text-text-soft">
+            <GlassCard
+              variant="plain"
+              className="p-6 text-center text-text-soft"
+            >
               {labels.empty}
             </GlassCard>
           ) : (
@@ -134,7 +137,10 @@ export function CurriculumPicker({
             {labels.available}
           </h2>
           {availableCourses.length === 0 ? (
-            <GlassCard variant="plain" className="p-6 text-center text-text-soft">
+            <GlassCard
+              variant="plain"
+              className="p-6 text-center text-text-soft"
+            >
               {labels.emptyAvailable}
             </GlassCard>
           ) : (
@@ -176,7 +182,7 @@ function CourseRow({
           "flex w-full items-center justify-between gap-3 rounded-[var(--r-lg)] border p-4 text-left transition-colors",
           selected
             ? "border-[color:var(--color-accent)] bg-[color:var(--color-accent-soft)]"
-            : "border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] hover:bg-[color:var(--glass-bg-strong)]"
+            : "border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] hover:bg-[color:var(--glass-bg-strong)]",
         )}
       >
         <div className="min-w-0 flex-1">
@@ -196,7 +202,7 @@ function CourseRow({
             "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border",
             selected
               ? "border-[color:var(--color-accent)] bg-[color:var(--color-accent)] text-white"
-              : "border-[color:var(--glass-border)] text-muted"
+              : "border-[color:var(--glass-border)] text-muted",
           )}
           aria-hidden
         >

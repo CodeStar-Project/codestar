@@ -23,7 +23,9 @@ interface PageProps {
   searchParams: Promise<{ page?: string | string[] }>;
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const course = await getCourseBySlug(slug);
   if (!course) return {};
@@ -38,7 +40,10 @@ function clampPage(raw: string | string[] | undefined, total: number): number {
   return Math.min(n, Math.max(1, total));
 }
 
-export default async function CourseReaderPage({ params, searchParams }: PageProps) {
+export default async function CourseReaderPage({
+  params,
+  searchParams,
+}: PageProps) {
   await requireAuth();
   const [{ slug }, sp, t] = await Promise.all([
     params,
@@ -112,7 +117,7 @@ export default async function CourseReaderPage({ params, searchParams }: PagePro
                             "flex items-center gap-2 rounded-[var(--r-sm)] px-2 py-1 text-[0.85rem] transition-colors",
                             active
                               ? "bg-[color:var(--color-accent-soft)] text-text"
-                              : "text-text-soft hover:bg-[color:var(--glass-bg)] hover:text-text"
+                              : "text-text-soft hover:bg-[color:var(--glass-bg)] hover:text-text",
                           )}
                         >
                           <span className="font-mono text-[0.72rem] text-muted">
@@ -176,7 +181,8 @@ export default async function CourseReaderPage({ params, searchParams }: PagePro
           <footer className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-[color:var(--glass-border)] pt-6">
             <GlassButton asChild variant="ghost" size="sm">
               <Link href={prevHref}>
-                <ChevronLeftIcon size={14} /> {isFirst ? t("backToIntro") : t("prev")}
+                <ChevronLeftIcon size={14} />{" "}
+                {isFirst ? t("backToIntro") : t("prev")}
               </Link>
             </GlassButton>
             <GlassButton asChild variant="primary" size="sm">

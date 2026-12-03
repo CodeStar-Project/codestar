@@ -3,10 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
-import {
-  getAllCourses,
-  getMyAuthoredCourses,
-} from "@/app/actions/courses";
+import { getAllCourses, getMyAuthoredCourses } from "@/app/actions/courses";
 import { AdminBreadcrumb, AdminShell } from "@/components/admin/admin-shell";
 import { CourseForm } from "@/components/admin/course-form";
 import { requireRole } from "@/components/admin/role-guard";

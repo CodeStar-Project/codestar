@@ -20,9 +20,11 @@ function jwtSecretKey(): Uint8Array {
 }
 
 /**
- * Verifies the JWT signature against the shared backend secret and rejects disallowed algorithms 
+ * Verifies the JWT signature against the shared backend secret and rejects disallowed algorithms
  */
-async function verifyToken(token: string): Promise<"valid" | "expired" | "invalid"> {
+async function verifyToken(
+  token: string,
+): Promise<"valid" | "expired" | "invalid"> {
   const key = jwtSecretKey();
   try {
     await jwtVerify(token, key, {
@@ -41,7 +43,7 @@ const PUBLIC_EXACT = new Set(["/"]);
 function isPublic(pathname: string): boolean {
   if (PUBLIC_EXACT.has(pathname)) return true;
   return PUBLIC_PREFIXES.some(
-    (p) => pathname === p || pathname.startsWith(`${p}/`)
+    (p) => pathname === p || pathname.startsWith(`${p}/`),
   );
 }
 

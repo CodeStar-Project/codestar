@@ -52,7 +52,7 @@ export function BrandingPreview({
                 "cursor-pointer rounded-full px-3 py-1 text-[0.72rem] font-medium capitalize transition-colors duration-150",
                 theme === mode
                   ? "bg-[color:var(--color-accent)] text-[color:var(--color-accent-fg)]"
-                  : "text-text-soft hover:text-text"
+                  : "text-text-soft hover:text-text",
               )}
             >
               {t(mode)}
@@ -79,7 +79,11 @@ export function BrandingPreview({
           {/* Top bar */}
           <div className="flex items-center justify-between">
             <span className="flex items-center gap-2">
-              <BrandMark size={26} logo={branding.logo} accent={branding.accent} />
+              <BrandMark
+                size={26}
+                logo={branding.logo}
+                accent={branding.accent}
+              />
               <span
                 className="text-[0.95rem] font-semibold"
                 style={{ fontFamily: "var(--font-display)" }}

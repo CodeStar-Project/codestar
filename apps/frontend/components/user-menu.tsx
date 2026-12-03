@@ -26,7 +26,7 @@ export function UserMenu({ user }: { user: MeResponse }) {
     if (!open) return;
     const onDocClick = (e: MouseEvent) => {
       const target = e.target;
-      if(!(target instanceof Element)) return;
+      if (!(target instanceof Element)) return;
       if (!target.closest("[data-user-menu]")) setOpen(false);
     };
     const onEscape = (e: KeyboardEvent) => {
@@ -93,7 +93,9 @@ export function UserMenu({ user }: { user: MeResponse }) {
                 {user.groups.map((g) => (
                   <li key={g.id} className="text-[0.85rem] text-text-soft">
                     {g.name}{" "}
-                    <span className="text-muted">· {tGroupRole(g.roleInGroup)}</span>
+                    <span className="text-muted">
+                      · {tGroupRole(g.roleInGroup)}
+                    </span>
                   </li>
                 ))}
               </ul>

@@ -27,7 +27,9 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const course = await getCourseBySlug(slug);
   if (!course) return {};
@@ -62,22 +64,23 @@ export default async function CourseIntroPage({ params }: PageProps) {
   const ctaLabel = isCompleted
     ? t("review")
     : isStarted
-    ? t("resume")
-    : t("start");
+      ? t("resume")
+      : t("start");
 
   const sortedPages = [...(course.pages ?? [])].sort(
-    (a, b) => a.orderIndex - b.orderIndex
+    (a, b) => a.orderIndex - b.orderIndex,
   );
   const allBlocks = sortedPages.flatMap((p) => p.blocks);
   const blocksCount = allBlocks.length;
   const headings = allBlocks.filter((b) => ["H1", "H2"].includes(b.kind));
   // A page maps to a lesson; fall back to headings/blocks for legacy single-page courses.
-  const lessonCount = (course.pages?.length ?? 0) || headings.length || blocksCount;
+  const lessonCount =
+    (course.pages?.length ?? 0) || headings.length || blocksCount;
 
   // Course-level "save": anchored on the first block (cf. CourseSaveButton).
   const firstBlockId =
     [...(sortedPages[0]?.blocks ?? [])].sort(
-      (a, b) => a.orderIndex - b.orderIndex
+      (a, b) => a.orderIndex - b.orderIndex,
     )[0]?.id ?? null;
   const savedId = bookmarks[0]?.id ?? null;
 
@@ -88,7 +91,11 @@ export default async function CourseIntroPage({ params }: PageProps) {
       </GlassButton>
 
       <PageHeader
-        kicker={course.authorName ? t("byAuthor", { author: course.authorName }) : undefined}
+        kicker={
+          course.authorName
+            ? t("byAuthor", { author: course.authorName })
+            : undefined
+        }
         title={course.title}
         description={course.description}
         actions={

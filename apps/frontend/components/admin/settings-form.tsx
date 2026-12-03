@@ -64,11 +64,19 @@ export function SettingsForm({
       </GlassField>
 
       <div className="flex items-center gap-3">
-        <GlassButton type="button" variant="primary" onClick={save} loading={pending}>
+        <GlassButton
+          type="button"
+          variant="primary"
+          onClick={save}
+          loading={pending}
+        >
           {t("save")}
         </GlassButton>
         {saved && (
-          <span className="text-[0.85rem] text-[color:var(--color-success)]" role="status">
+          <span
+            className="text-[0.85rem] text-[color:var(--color-success)]"
+            role="status"
+          >
             {t("saved")}
           </span>
         )}

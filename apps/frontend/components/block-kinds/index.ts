@@ -42,13 +42,15 @@ export function getModule(kind: CourseBlockKind): BlockKindModule | null {
   return BLOCK_REGISTRY[kind] ?? null;
 }
 
-export function defaultPayloadFor(kind: CourseBlockKind): Record<string, unknown> {
+export function defaultPayloadFor(
+  kind: CourseBlockKind,
+): Record<string, unknown> {
   return BLOCK_REGISTRY[kind]?.defaultPayload?.() ?? {};
 }
 
 export function normalizePayload(
   kind: CourseBlockKind,
-  payload: Record<string, unknown>
+  payload: Record<string, unknown>,
 ): Record<string, unknown> {
   const mod = BLOCK_REGISTRY[kind];
   if (mod?.normalize) return mod.normalize(payload);

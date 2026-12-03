@@ -41,7 +41,11 @@ export function CatalogGrid({
     return allCourses.filter((c) => {
       if (scope === "mine" && !groupSet.has(c.id)) return false;
       if (category && c.category !== category) return false;
-      if (q && !c.title.toLowerCase().includes(q) && !(c.description ?? "").toLowerCase().includes(q))
+      if (
+        q &&
+        !c.title.toLowerCase().includes(q) &&
+        !(c.description ?? "").toLowerCase().includes(q)
+      )
         return false;
       return true;
     });
@@ -68,7 +72,7 @@ export function CatalogGrid({
                   "rounded-full px-4 py-1.5 text-[0.85rem] transition-colors",
                   scope === s.id
                     ? "bg-[color:var(--color-accent)] text-[color:var(--color-accent-fg)]"
-                    : "text-text-soft hover:text-text"
+                    : "text-text-soft hover:text-text",
                 )}
               >
                 {s.label}

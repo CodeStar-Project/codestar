@@ -58,13 +58,7 @@ const DEFAULT_SETTINGS: Pick<
   aiTemperature: 0.7,
 };
 
-type SectionId =
-  | "identity"
-  | "theme"
-  | "hero"
-  | "access"
-  | "media"
-  | "ai";
+type SectionId = "identity" | "theme" | "hero" | "access" | "media" | "ai";
 
 const SECTIONS: {
   id: SectionId;
@@ -82,7 +76,7 @@ const SECTIONS: {
 
 function brandingDiff(
   a: InstanceBranding,
-  b: InstanceBranding
+  b: InstanceBranding,
 ): UpdateBrandingPayload {
   const out: UpdateBrandingPayload = {};
   if (a.name !== b.name) out.name = b.name;
@@ -105,7 +99,7 @@ function brandingDiff(
 
 function settingsDiff(
   a: InstanceSettings,
-  b: InstanceSettings
+  b: InstanceSettings,
 ): UpdateSettingsPayload {
   const out: UpdateSettingsPayload = {};
   if (a.signupOpen !== b.signupOpen) out.signupOpen = b.signupOpen;
@@ -196,14 +190,14 @@ export function SettingsWorkspace({
       setSaved(false);
       setBranding((prev) => ({ ...prev, ...partial }));
     },
-    []
+    [],
   );
   const patchSettings = React.useCallback(
     (partial: Partial<InstanceSettings>) => {
       setSaved(false);
       setSettings((prev) => ({ ...prev, ...partial }));
     },
-    []
+    [],
   );
 
   function discard() {
@@ -310,10 +304,7 @@ export function SettingsWorkspace({
   return (
     <div className="lg:grid lg:grid-cols-[180px_minmax(0,1fr)] lg:gap-6">
       {/* ── Rail nav ── */}
-      <nav
-        aria-label={t("title")}
-        className="mb-4 lg:mb-0"
-      >
+      <nav aria-label={t("title")} className="mb-4 lg:mb-0">
         <ul className="flex gap-1 overflow-x-auto pb-1 lg:sticky lg:top-24 lg:flex-col lg:overflow-visible lg:pb-0">
           {SECTIONS.map(({ id, icon: Icon }) => {
             const isActive = active === id;
@@ -329,7 +320,7 @@ export function SettingsWorkspace({
                     "text-[0.9rem] font-medium transition-colors duration-150 cursor-pointer",
                     isActive
                       ? "bg-[color:var(--color-accent-soft)] text-[color:var(--color-accent)]"
-                      : "text-text-soft hover:bg-[color:var(--glass-bg)] hover:text-text"
+                      : "text-text-soft hover:bg-[color:var(--glass-bg)] hover:text-text",
                   )}
                 >
                   <Icon size={17} />
@@ -355,7 +346,7 @@ export function SettingsWorkspace({
             "sticky top-20 z-30 mb-5 rounded-[var(--r-lg)] bg-bg-base shadow-xl transition-all duration-200",
             dirty || saved || error
               ? "opacity-100"
-              : "pointer-events-none h-0 overflow-hidden opacity-0"
+              : "pointer-events-none h-0 overflow-hidden opacity-0",
           )}
         >
           <GlassCard variant="tinted">

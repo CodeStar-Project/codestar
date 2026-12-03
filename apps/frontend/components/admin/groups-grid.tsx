@@ -10,7 +10,12 @@ import { useState, useTransition } from "react";
 import { deleteGroup } from "@/app/actions/groups";
 import { GlassCard, GlassCardContent } from "@/components/ui/glass-card";
 import { GlassChip } from "@/components/ui/glass-chip";
-import { ArrowRightIcon, BookIcon, TrashIcon, UsersIcon } from "@/components/ui/icons";
+import {
+  ArrowRightIcon,
+  BookIcon,
+  TrashIcon,
+  UsersIcon,
+} from "@/components/ui/icons";
 
 interface GroupItem {
   id: string;
@@ -63,7 +68,7 @@ function formatDateRange(
   startsAt: string | null,
   endsAt: string | null,
   locale: string,
-  labels: Labels
+  labels: Labels,
 ) {
   const fmt = (d: string) =>
     new Date(d).toLocaleDateString(locale, { month: "short", year: "numeric" });
@@ -107,7 +112,9 @@ function GroupCard({ group: g, isAdmin, labels }: GroupCardProps) {
           </div>
 
           <div className="min-w-0 flex-1">
-            <p className="truncate font-semibold leading-snug text-text">{g.name}</p>
+            <p className="truncate font-semibold leading-snug text-text">
+              {g.name}
+            </p>
             <p className="font-mono text-[0.7rem] text-text-soft">/{g.slug}</p>
           </div>
 

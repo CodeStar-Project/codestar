@@ -70,7 +70,9 @@ export function UsersTable({
   const [users, setUsers] = useState(initialUsers);
   const [query, setQuery] = useState("");
   const [roleFilter, setRoleFilter] = useState<"" | Role>("");
-  const [stateFilter, setStateFilter] = useState<"all" | "active" | "disabled">("all");
+  const [stateFilter, setStateFilter] = useState<"all" | "active" | "disabled">(
+    "all",
+  );
   const [pending, start] = useTransition();
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -80,7 +82,11 @@ export function UsersTable({
       if (roleFilter && u.role !== roleFilter) return false;
       if (stateFilter === "active" && u.disabledAt) return false;
       if (stateFilter === "disabled" && !u.disabledAt) return false;
-      if (q && !u.email.toLowerCase().includes(q) && !u.displayName.toLowerCase().includes(q))
+      if (
+        q &&
+        !u.email.toLowerCase().includes(q) &&
+        !u.displayName.toLowerCase().includes(q)
+      )
         return false;
       return true;
     });
@@ -117,7 +123,9 @@ export function UsersTable({
 
   function toggleDisabled(user: UserSummary) {
     const willDisable = !user.disabledAt;
-    const confirmMsg = willDisable ? labels.confirmDisable : labels.confirmEnable;
+    const confirmMsg = willDisable
+      ? labels.confirmDisable
+      : labels.confirmEnable;
     if (!confirm(confirmMsg)) return;
     setErrorMsg(null);
     start(async () => {
@@ -164,7 +172,10 @@ export function UsersTable({
           <option value="disabled">{labels.stateDisabled}</option>
         </GlassSelect>
         {errorMsg && (
-          <span role="alert" className="text-[0.85rem] text-[color:var(--color-danger)]">
+          <span
+            role="alert"
+            className="text-[0.85rem] text-[color:var(--color-danger)]"
+          >
             {errorMsg}
           </span>
         )}
@@ -180,15 +191,21 @@ export function UsersTable({
             <table className="w-full text-left text-[0.92rem]">
               <thead className="border-b border-[color:var(--glass-border)] text-[0.72rem] uppercase tracking-[0.14em] text-muted">
                 <tr>
-                  <th className="px-4 py-3 font-medium">{labels.columns.user}</th>
-                  <th className="px-4 py-3 font-medium">{labels.columns.role}</th>
+                  <th className="px-4 py-3 font-medium">
+                    {labels.columns.user}
+                  </th>
+                  <th className="px-4 py-3 font-medium">
+                    {labels.columns.role}
+                  </th>
                   <th className="hidden px-4 py-3 font-medium md:table-cell">
                     {labels.columns.state}
                   </th>
                   <th className="hidden px-4 py-3 font-medium lg:table-cell">
                     {labels.columns.createdAt}
                   </th>
-                  <th className="px-4 py-3 text-right font-medium">{labels.columns.actions}</th>
+                  <th className="px-4 py-3 text-right font-medium">
+                    {labels.columns.actions}
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[color:var(--glass-border)]">
@@ -198,7 +215,10 @@ export function UsersTable({
                   const promote = nextRoleUp(u.role);
                   const demote = nextRoleDown(u.role);
                   const canPromote =
-                    manageable && promote && (currentUserRole === "SUPER_ADMIN" || PRIVILEGE[promote] < PRIVILEGE[currentUserRole]);
+                    manageable &&
+                    promote &&
+                    (currentUserRole === "SUPER_ADMIN" ||
+                      PRIVILEGE[promote] < PRIVILEGE[currentUserRole]);
                   const canDemote = manageable && demote;
 
                   return (
@@ -207,14 +227,22 @@ export function UsersTable({
                         <div className="font-medium text-text">
                           {u.displayName}
                           {isSelf && (
-                            <GlassChip variant="accent" size="sm" className="ml-2">
+                            <GlassChip
+                              variant="accent"
+                              size="sm"
+                              className="ml-2"
+                            >
                               {labels.self}
                             </GlassChip>
                           )}
                         </div>
-                        <div className="text-[0.82rem] text-muted">{u.email}</div>
+                        <div className="text-[0.82rem] text-muted">
+                          {u.email}
+                        </div>
                       </td>
-                      <td className="px-4 py-3 text-text-soft">{labels.roleLabels[u.role]}</td>
+                      <td className="px-4 py-3 text-text-soft">
+                        {labels.roleLabels[u.role]}
+                      </td>
                       <td className="hidden px-4 py-3 md:table-cell">
                         {u.disabledAt ? (
                           <GlassChip variant="danger" size="sm">
@@ -229,7 +257,7 @@ export function UsersTable({
                       <td
                         className={cn(
                           "hidden px-4 py-3 text-muted lg:table-cell",
-                          !u.createdAt && "text-muted/60"
+                          !u.createdAt && "text-muted/60",
                         )}
                       >
                         {u.createdAt
@@ -268,7 +296,8 @@ export function UsersTable({
                               onClick={() => toggleDisabled(u)}
                               className={cn(
                                 "text-[color:var(--color-danger)] hover:text-[color:var(--color-danger)]",
-                                u.disabledAt && "text-[color:var(--color-success)] hover:text-[color:var(--color-success)]"
+                                u.disabledAt &&
+                                  "text-[color:var(--color-success)] hover:text-[color:var(--color-success)]",
                               )}
                             >
                               {u.disabledAt ? labels.enable : labels.disable}

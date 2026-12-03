@@ -17,7 +17,9 @@ export const QuoteModule: BlockKindModule = {
         </blockquote>
         {(author || source) && (
           <figcaption className="mt-2 pl-5 text-[0.85rem] text-muted">
-            {author && <span className="font-medium text-text-soft">{author}</span>}
+            {author && (
+              <span className="font-medium text-text-soft">{author}</span>
+            )}
             {author && source && " — "}
             {source && <cite className="not-italic">{source}</cite>}
           </figcaption>

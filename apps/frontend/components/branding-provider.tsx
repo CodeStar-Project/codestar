@@ -29,7 +29,7 @@ export function useInstanceBranding(): InstanceBranding {
   const ctx = React.useContext(BrandingContext);
   if (!ctx)
     throw new Error(
-      "useInstanceBranding must be used within <BrandingProvider>"
+      "useInstanceBranding must be used within <BrandingProvider>",
     );
   return ctx;
 }

@@ -12,8 +12,7 @@ const glassChipVariants = cva(
   {
     variants: {
       variant: {
-        default:
-          "bg-[color:var(--glass-bg)] text-text-soft hover:text-text",
+        default: "bg-[color:var(--glass-bg)] text-text-soft hover:text-text",
         accent:
           "bg-[color:var(--color-accent-soft)] text-[color:var(--color-accent)] border-[color:color-mix(in_oklab,var(--color-accent)_25%,transparent)]",
         success:
@@ -40,11 +39,12 @@ const glassChipVariants = cva(
       size: "md",
       interactive: false,
     },
-  }
+  },
 );
 
 export interface GlassChipProps
-  extends Omit<React.HTMLAttributes<HTMLSpanElement>, "size">,
+  extends
+    Omit<React.HTMLAttributes<HTMLSpanElement>, "size">,
     VariantProps<typeof glassChipVariants> {
   asButton?: boolean;
 }
@@ -52,7 +52,7 @@ export interface GlassChipProps
 const GlassChip = React.forwardRef<HTMLElement, GlassChipProps>(
   (
     { className, variant, size, interactive, asButton = false, ...props },
-    ref
+    ref,
   ) => {
     if (asButton) {
       return (
@@ -65,7 +65,7 @@ const GlassChip = React.forwardRef<HTMLElement, GlassChipProps>(
               size,
               interactive: interactive ?? true,
             }),
-            className
+            className,
           )}
           {...(props as React.ButtonHTMLAttributes<HTMLButtonElement>)}
         />
@@ -76,12 +76,12 @@ const GlassChip = React.forwardRef<HTMLElement, GlassChipProps>(
         ref={ref as React.Ref<HTMLSpanElement>}
         className={cn(
           glassChipVariants({ variant, size, interactive }),
-          className
+          className,
         )}
         {...props}
       />
     );
-  }
+  },
 );
 GlassChip.displayName = "GlassChip";
 

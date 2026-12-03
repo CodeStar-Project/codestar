@@ -2,7 +2,7 @@
 
 /**
  * Auth server actions
-*/
+ */
 
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
@@ -48,7 +48,9 @@ async function setAuthCookie(token: string) {
   store.set(authCookieName(), token, COOKIE_OPTS);
 }
 
-export async function signInAction(input: SignInInput): Promise<AuthActionResult> {
+export async function signInAction(
+  input: SignInInput,
+): Promise<AuthActionResult> {
   const t = await getTranslations("login.errors");
   try {
     const data = await apiFetch<LoginResponse>("/api/v1/auth/login", {
@@ -65,7 +67,9 @@ export async function signInAction(input: SignInInput): Promise<AuthActionResult
   }
 }
 
-export async function signUpAction(input: SignUpInput): Promise<AuthActionResult> {
+export async function signUpAction(
+  input: SignUpInput,
+): Promise<AuthActionResult> {
   const t = await getTranslations("login.errors");
   try {
     const data = await apiFetch<LoginResponse>("/api/v1/auth/register", {
@@ -82,7 +86,9 @@ export async function signUpAction(input: SignUpInput): Promise<AuthActionResult
   }
 }
 
-export async function joinGroupAction(input: JoinGroupInput): Promise<AuthActionResult> {
+export async function joinGroupAction(
+  input: JoinGroupInput,
+): Promise<AuthActionResult> {
   const t = await getTranslations("login.errors");
   try {
     await apiFetch("/api/v1/groups/join", {
@@ -116,13 +122,14 @@ export async function signOutAction(): Promise<AuthActionResult> {
   return { ok: true };
 }
 
-
 export async function getMe(): Promise<MeResponse | null> {
   const store = await cookies();
   if (!store.get(authCookieName())) return null;
 
   try {
-    const response = await apiFetch<MeResponse>("/api/v1/auth/me", { method: "GET" });
+    const response = await apiFetch<MeResponse>("/api/v1/auth/me", {
+      method: "GET",
+    });
     return response ?? null;
   } catch (e) {
     if (e instanceof ApiError && (e.status === 401 || e.status === 403)) {
@@ -132,7 +139,10 @@ export async function getMe(): Promise<MeResponse | null> {
   }
 }
 
-function errorMessage(e: unknown, t: (key: "network" | "unknown" | "backendInvalid") => string): string {
+function errorMessage(
+  e: unknown,
+  t: (key: "network" | "unknown" | "backendInvalid") => string,
+): string {
   if (e instanceof ApiError) return e.message;
   if (e instanceof Error) return e.message;
   return t("network");

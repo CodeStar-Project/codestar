@@ -1,5 +1,5 @@
 /**
- * Resolves the locale from the `codestar_lang` cookie to load the message JSON file. 
+ * Resolves the locale from the `codestar_lang` cookie to load the message JSON file.
  * Fallbacks to DEFAULT_LOCALE if invalid.
  */
 import { cookies } from "next/headers";

@@ -62,7 +62,9 @@ export default async function AdminSettingsPage() {
           <h2 className="mb-4 font-display text-[1.2rem] text-text">
             {t("courseBuilderSection")}
           </h2>
-          <SettingsForm initialMaxBlocksPerPage={settings?.maxBlocksPerPage ?? 50} />
+          <SettingsForm
+            initialMaxBlocksPerPage={settings?.maxBlocksPerPage ?? 50}
+          />
         </GlassCardContent>
       </GlassCard>
     </AdminShell>

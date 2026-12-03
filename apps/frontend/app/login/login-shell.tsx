@@ -67,7 +67,7 @@ export function LoginShell({
       ? "taglines.signin"
       : mode === "signup"
         ? "taglines.signup"
-        : "taglines.join"
+        : "taglines.join",
   );
 
   return (
@@ -80,9 +80,7 @@ export function LoginShell({
             aria-label={tNav("homeAria", { name: branding.name })}
           >
             <BrandMark size={36} />
-            <span className="font-semibold text-text">
-              {branding.name}
-            </span>
+            <span className="font-semibold text-text">{branding.name}</span>
           </Link>
 
           <ModeTabs mode={mode} onChange={setMode} />
@@ -347,9 +345,7 @@ function LoginForm({
             required
             aria-invalid={!!errors.email}
             value={state.email}
-            onChange={(e) =>
-              setState((s) => ({ ...s, email: e.target.value }))
-            }
+            onChange={(e) => setState((s) => ({ ...s, email: e.target.value }))}
             className="pr-11"
           />
           <ValidCheck show={emailValid} />
@@ -398,9 +394,7 @@ function LoginForm({
           htmlFor="code"
           required={requireCode}
           helper={
-            requireCode
-              ? tFields("codeHelper")
-              : tFields("codeHelperOptional")
+            requireCode ? tFields("codeHelper") : tFields("codeHelperOptional")
           }
           error={errors.code}
         >

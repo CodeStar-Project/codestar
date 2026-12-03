@@ -19,12 +19,42 @@ interface ToneSpec {
 }
 
 export const TONES: Record<CalloutTone, ToneSpec> = {
-  neutral: { color: "var(--color-accent)", icon: InfoIcon, labelKey: "neutral", emoji: "📝" },
-  warning: { color: "var(--color-warning)", icon: AlertTriangleIcon, labelKey: "warning", emoji: "⚠️" },
-  danger: { color: "var(--color-danger)", icon: AlertCircleIcon, labelKey: "danger", emoji: "⛔" },
-  success: { color: "var(--color-success)", icon: CheckCircleIcon, labelKey: "success", emoji: "✅" },
-  green: { color: "var(--color-green)", icon: LeafIcon, labelKey: "green", emoji: "🌱" },
-  tip: { color: "var(--color-tip)", icon: LightbulbIcon, labelKey: "tip", emoji: "💡" },
+  neutral: {
+    color: "var(--color-accent)",
+    icon: InfoIcon,
+    labelKey: "neutral",
+    emoji: "📝",
+  },
+  warning: {
+    color: "var(--color-warning)",
+    icon: AlertTriangleIcon,
+    labelKey: "warning",
+    emoji: "⚠️",
+  },
+  danger: {
+    color: "var(--color-danger)",
+    icon: AlertCircleIcon,
+    labelKey: "danger",
+    emoji: "⛔",
+  },
+  success: {
+    color: "var(--color-success)",
+    icon: CheckCircleIcon,
+    labelKey: "success",
+    emoji: "✅",
+  },
+  green: {
+    color: "var(--color-green)",
+    icon: LeafIcon,
+    labelKey: "green",
+    emoji: "🌱",
+  },
+  tip: {
+    color: "var(--color-tip)",
+    icon: LightbulbIcon,
+    labelKey: "tip",
+    emoji: "💡",
+  },
 };
 
 export const TONE_ORDER: CalloutTone[] = [
@@ -37,5 +67,5 @@ export const TONE_ORDER: CalloutTone[] = [
 ];
 
 export function toneSpec(tone: string): ToneSpec {
-  return TONES[(tone as CalloutTone)] ?? TONES.neutral;
+  return TONES[tone as CalloutTone] ?? TONES.neutral;
 }

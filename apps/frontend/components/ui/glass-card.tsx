@@ -24,11 +24,12 @@ const glassCardVariants = cva(
       variant: "default",
       interactive: false,
     },
-  }
+  },
 );
 
 export interface GlassCardProps
-  extends React.HTMLAttributes<HTMLDivElement>,
+  extends
+    React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof glassCardVariants> {
   asChild?: boolean;
 }
@@ -43,7 +44,7 @@ const GlassCard = React.forwardRef<HTMLDivElement, GlassCardProps>(
         {...props}
       />
     );
-  }
+  },
 );
 GlassCard.displayName = "GlassCard";
 
@@ -67,7 +68,7 @@ const GlassCardKicker = React.forwardRef<
     ref={ref}
     className={cn(
       "font-mono text-[0.7rem] font-medium uppercase tracking-[0.18em] text-muted",
-      className
+      className,
     )}
     {...props}
   />

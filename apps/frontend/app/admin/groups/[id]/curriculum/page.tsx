@@ -39,7 +39,7 @@ export default async function CurriculumPage({ params }: PageProps) {
   const merged = new Map<string, CourseSummary>();
   for (const c of [...allList, ...current]) merged.set(c.id, c);
   const allCourses = [...merged.values()].sort((a, b) =>
-    a.title.localeCompare(b.title, locale)
+    a.title.localeCompare(b.title, locale),
   );
 
   return (
@@ -79,7 +79,10 @@ export default async function CurriculumPage({ params }: PageProps) {
   );
 }
 
-async function resolveGroupName(id: string, admin: boolean): Promise<string | null> {
+async function resolveGroupName(
+  id: string,
+  admin: boolean,
+): Promise<string | null> {
   if (admin) {
     const g = await getGroup(id);
     return g?.name ?? null;

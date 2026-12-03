@@ -45,15 +45,15 @@ export default async function LearnPage() {
       (e) =>
         parseProgress(e.progress) > 0 &&
         parseProgress(e.progress) < 1 &&
-        !e.completedAt
+        !e.completedAt,
     )
     .sort(
       (a, b) =>
         new Date(b.lastActivityAt).getTime() -
-        new Date(a.lastActivityAt).getTime()
+        new Date(a.lastActivityAt).getTime(),
     );
   const completed = enrollments.filter(
-    (e) => parseProgress(e.progress) >= 1 || e.completedAt
+    (e) => parseProgress(e.progress) >= 1 || e.completedAt,
   );
   const enrolledIds = new Set(enrollments.map((e) => e.courseId));
   const discover = [...courseById.values()]
@@ -158,7 +158,10 @@ export default async function LearnPage() {
           </p>
         </div>
         {discover.length === 0 ? (
-          <EmptyState icon={<BookIcon size={20} />} title={t("discoverEmpty")} />
+          <EmptyState
+            icon={<BookIcon size={20} />}
+            title={t("discoverEmpty")}
+          />
         ) : (
           <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {discover.map((c) => (

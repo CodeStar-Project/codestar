@@ -3,7 +3,6 @@ import "server-only";
 import pino from "pino";
 import { ecsFormat } from "@elastic/ecs-pino-format";
 
-
 const isProd = process.env.NODE_ENV === "production";
 const pretty = !isProd && process.env.LOG_PRETTY !== "false";
 
@@ -22,13 +21,30 @@ const root = pino({
   ...layout,
   redact: {
     paths: [
-      "authorization", "cookie", "token", "accessToken", "password", "secret", "email",
-      "*.authorization", "*.cookie", "*.token", "*.accessToken", "*.password", "*.secret", "*.email",
+      "authorization",
+      "cookie",
+      "token",
+      "accessToken",
+      "password",
+      "secret",
+      "email",
+      "*.authorization",
+      "*.cookie",
+      "*.token",
+      "*.accessToken",
+      "*.password",
+      "*.secret",
+      "*.email",
     ],
     censor: "[redacted]",
   },
   ...(pretty
-    ? { transport: { target: "pino-pretty", options: { colorize: true, translateTime: "SYS:standard" } } }
+    ? {
+        transport: {
+          target: "pino-pretty",
+          options: { colorize: true, translateTime: "SYS:standard" },
+        },
+      }
     : {}),
 });
 

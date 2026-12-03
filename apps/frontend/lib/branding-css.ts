@@ -34,7 +34,7 @@ export function themeTokensToVars(t: ThemeTokens): Record<string, string> {
  */
 export function brandingToCssVars(
   branding: InstanceBranding,
-  resolved: ResolvedTheme
+  resolved: ResolvedTheme,
 ): Record<string, string> {
   const tokens = branding.theme[resolved];
   const preset = resolveFontPreset(branding.fontPreset);

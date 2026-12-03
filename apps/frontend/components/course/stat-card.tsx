@@ -9,7 +9,13 @@ interface StatCardProps {
   className?: string;
 }
 
-export function StatCard({ label, value, hint, icon, className }: StatCardProps) {
+export function StatCard({
+  label,
+  value,
+  hint,
+  icon,
+  className,
+}: StatCardProps) {
   return (
     <GlassCard variant="default" className={cn("h-full", className)}>
       <GlassCardContent className="flex h-full flex-col gap-2 p-5">

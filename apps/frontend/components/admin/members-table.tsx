@@ -56,7 +56,7 @@ export function MembersTable({
     return members.filter(
       (m) =>
         m.email.toLowerCase().includes(q) ||
-        m.displayName.toLowerCase().includes(q)
+        m.displayName.toLowerCase().includes(q),
     );
   }, [members, query]);
 
@@ -69,7 +69,7 @@ export function MembersTable({
         return;
       }
       setMembers((prev) =>
-        prev.map((x) => (x.userId === m.userId ? r.member! : x))
+        prev.map((x) => (x.userId === m.userId ? r.member! : x)),
       );
     });
   }
@@ -98,7 +98,10 @@ export function MembersTable({
           className="max-w-sm"
         />
         {errorMsg && (
-          <span role="alert" className="text-[0.85rem] text-[color:var(--color-danger)]">
+          <span
+            role="alert"
+            className="text-[0.85rem] text-[color:var(--color-danger)]"
+          >
             {errorMsg}
           </span>
         )}
@@ -114,12 +117,18 @@ export function MembersTable({
             <table className="w-full text-left text-[0.92rem]">
               <thead className="border-b border-[color:var(--glass-border)] text-[0.72rem] uppercase tracking-[0.14em] text-muted">
                 <tr>
-                  <th className="px-4 py-3 font-medium">{labels.columns.user}</th>
-                  <th className="px-4 py-3 font-medium">{labels.columns.roleInGroup}</th>
+                  <th className="px-4 py-3 font-medium">
+                    {labels.columns.user}
+                  </th>
+                  <th className="px-4 py-3 font-medium">
+                    {labels.columns.roleInGroup}
+                  </th>
                   <th className="hidden px-4 py-3 font-medium md:table-cell">
                     {labels.columns.joinedAt}
                   </th>
-                  <th className="px-4 py-3 text-right font-medium">{labels.columns.actions}</th>
+                  <th className="px-4 py-3 text-right font-medium">
+                    {labels.columns.actions}
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[color:var(--glass-border)]">
@@ -129,8 +138,12 @@ export function MembersTable({
                   return (
                     <tr key={m.userId} className="align-middle">
                       <td className="px-4 py-3">
-                        <div className="font-medium text-text">{m.displayName}</div>
-                        <div className="text-[0.82rem] text-muted">{m.email}</div>
+                        <div className="font-medium text-text">
+                          {m.displayName}
+                        </div>
+                        <div className="text-[0.82rem] text-muted">
+                          {m.email}
+                        </div>
                       </td>
                       <td className="px-4 py-3">
                         <GlassChip

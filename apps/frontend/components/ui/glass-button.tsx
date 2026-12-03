@@ -52,11 +52,12 @@ const glassButtonVariants = cva(
       variant: "primary",
       size: "md",
     },
-  }
+  },
 );
 
 export interface GlassButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+  extends
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof glassButtonVariants> {
   asChild?: boolean;
   loading?: boolean;
@@ -100,7 +101,7 @@ const GlassButton = React.forwardRef<HTMLButtonElement, GlassButtonProps>(
       children,
       ...props
     },
-    ref
+    ref,
   ) => {
     const Comp = asChild ? Slot : "button";
     return (
@@ -121,7 +122,7 @@ const GlassButton = React.forwardRef<HTMLButtonElement, GlassButtonProps>(
         )}
       </Comp>
     );
-  }
+  },
 );
 GlassButton.displayName = "GlassButton";
 
