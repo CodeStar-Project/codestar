@@ -1,0 +1,9 @@
+# pnpm settings (pnpm 11+ no longer reads the "pnpm" field of package.json).
+# Dependencies whose install scripts must not run: all of them ship prebuilt
+# native binaries through optional dependencies, the scripts only build from
+# source as a fallback.
+allowBuilds:
+  "@parcel/watcher": false
+  "@swc/core": false
+  sharp: false
+  unrs-resolver: false

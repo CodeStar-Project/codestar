@@ -28,12 +28,6 @@
     "react-dom": "19.3.1",
     "tailwind-merge": "^3.7.3"
   },
-  "pnpm": {
-    "ignoredBuiltDependencies": [
-      "sharp",
-      "unrs-resolver"
-    ]
-  },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.11",

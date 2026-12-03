@@ -1,11 +1,11 @@
-ARG PNPM_VERSION=9.15.0
+ARG PNPM_VERSION=12.26.0
 
 # Install dependencies
 FROM node:26-alpine AS deps
 ARG PNPM_VERSION
 WORKDIR /app
 RUN npm install -g pnpm@${PNPM_VERSION}
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 
 # Build
