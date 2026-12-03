@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "engines": {
     "node": ">=26"
@@ -37,6 +39,7 @@
     "eslint": "^10.16.0",
     "eslint-config-next": "16.5.0",
     "pino-pretty": "^13.2.0",
+    "prettier": "3.10.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
   }
