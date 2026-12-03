@@ -38,6 +38,22 @@ updates:
       interval: weekly
     labels: [dependencies, docker]
 
+  # ── Docker Compose images (Postgres, monitoring stack) ───
+  # Covers docker-compose.yml and its overlays (docker-compose.*.yml).
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: weekly
+    labels: [dependencies, docker]
+    groups:
+      monitoring:
+        patterns: ["prom/*", "grafana/*", "*cadvisor*"]
+    ignore:
+      # A Postgres major waits until the Flyway version managed by Spring Boot
+      # verifies it (Flyway logs a warning on an unverified major).
+      - dependency-name: postgres
+        update-types: [version-update:semver-major]
+
   # ── GitHub Actions ───────────────────────────────────────
   - package-ecosystem: github-actions
     directory: /
