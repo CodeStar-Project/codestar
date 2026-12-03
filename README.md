@@ -59,11 +59,14 @@ docker compose down -v # stop + delete database
 With `make` (Linux / Mac) :
 
 ```bash
-make prod # build + strat everything
+make # list every target
+make up # build + start everything locally (no Caddy)
+make prod # production stack, with Caddy (same as install.sh)
 make dev # development mode (frontend hot-reload, DB Docker)
 make logs # real-time logs
 make down # stop everything
-make clean # stop + delete volumes
+make clean # stop + delete volumes (asks for confirmation)
+make check # what the CI runs: format, lint, type-check, tests, build
 ```
 
 ### Development Mode
